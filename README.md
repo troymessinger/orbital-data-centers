@@ -4,6 +4,8 @@ A first-principles, multidisciplinary model of an AI data center built from many
 ported from the interactive browser model (`reference/index.html`) and extended with better optimizers and
 uncertainty analysis.
 
+**[Try the interactive model in your browser](https://troymessinger.github.io/orbital-data-centers/reference/)**
+
 For one satellite the model sizes the solar array, radiator, coolant loops, cold plates, structure and deployable
 booms, attitude control, propulsion, comms, radiation shielding, launch packing and a bottom-up cost. Then it solves
 the coupled loop to a fixed point: pumps, thrusters and ADCS add load, which adds array, which adds heat, which adds
