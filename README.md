@@ -129,3 +129,21 @@ The static page keeps its onboard-only behavior. Stop the local server with Ctrl
 The table uses the spacecraft model's lifetime cost and launch assumptions. It excludes
 fleet replacements, workload utilization and additional packing reserves. Analysis 09
 optimizes each architecture separately, so its results can differ from this fixed-input comparison.
+
+## Thermal audit and coupled fleet sizing
+
+[Study 10](results/10_thermal_audit.md) compares refrigerant properties and published ISS
+ranges. Reproduce it from the repository root with the optional dependency
+`python -m pip install CoolProp==8.1.0`, then `python -m analyses.a10_thermal_audit`.
+The audit leaves the historical screening equations intact.
+
+In **Workload & orbit**, choose **Coupled ring** under Fleet sizing to resize the
+spacecraft used for fleet economics. Effective link is the provisioned rate in each
+direction. Paired terminals round up to whole units. Set switch energy for electronics
+beyond the optical terminals. Zero excludes this incremental load. The model assumes
+continuous full line rate for power sizing and a fixed beta angle for every orbit.
+The overview and optimizer keep the original spacecraft assumptions.
+
+In Python use `evaluate_system` from `odc.study` with `size_ring=True`, `nodes`,
+`link_Gbps`, `switch_pJ_bit` and `beta_deg`. The fleet model uses expected
+available capacity and does not simulate individual link outages or routing.

@@ -4,6 +4,7 @@ Screening assumptions are supplied explicitly rather than silently replacing
 the legacy reference IT kW-year objective.
 """
 import math
+from .constants import DEFAULTS
 from .architecture import eclipse_fraction, allreduce_efficiency, packing_with_growth
 from .model import evaluate
 from .fleet import simulate_fleet
@@ -13,17 +14,32 @@ def evaluate_system(design, *, beta_deg=None, nodes=1, gradient_bytes=0,
                     link_Gbps=None, compute_s=1, hop_latency_s=0,
                     contention=1, utilization=1, workload_efficiency=1,
                     mass_growth=0, volume_growth=0, fleet_months=None,
-                    production_per_month=None, replenish=True):
+                    production_per_month=None, replenish=True,
+                    size_ring=False, switch_pJ_bit=0):
     """Couple fixed-beta eclipse and operational assumptions to the existing MDO.
 
     Effective link bandwidth is user specified, or the modeled aggregate ISL
     bandwidth divided by two as a bidirectional screening proxy. Nominal
     delivered reference IT capacity is adjusted for workload and utilization.
     Fleet economics currently support onboard solar only.
+    size_ring replaces aggregate traffic with two dedicated directions.
+    Incremental switching dissipation is continuous at provisioned line rate.
     """
     if not 0 <= utilization <= 1 or not 0 <= workload_efficiency <= 1:
         raise ValueError("Utilization and workload efficiency must be fractions")
     p = dict(design)
+    switch_W = 0
+    if not math.isfinite(switch_pJ_bit) or switch_pJ_bit < 0 or (switch_pJ_bit and not size_ring):
+        raise ValueError("Switch energy requires ring sizing and a nonnegative value")
+    if size_ring:
+        if nodes < 2 or link_Gbps is None or not math.isfinite(link_Gbps) or link_Gbps <= 0:
+            raise ValueError("Ring sizing requires multiple nodes and positive bandwidth")
+        p['paired_ring'] = True
+        aggregate = 2 * link_Gbps
+        switch_W = aggregate * switch_pJ_bit / 1000
+        p['isl_Gbps_per_kW'] = aggregate / p.get('P_IT_kW', DEFAULTS['P_IT_kW'])
+        p['avionics_W'] = p.get('avionics_W', DEFAULTS['avionics_W']) + switch_W
+        p['isl_min_terms'] = max(2, p.get('isl_min_terms', DEFAULTS['isl_min_terms']))
     if beta_deg is not None:
         p['ecl_frac_override'] = eclipse_fraction(p.get('alt_km', 650), beta_deg)
     r = evaluate(p)
@@ -36,9 +52,9 @@ def evaluate_system(design, *, beta_deg=None, nodes=1, gradient_bytes=0,
     efficiency = utilization * workload_efficiency * network['efficiency']
     packed = packing_with_growth(r.payload_eff_t*1000, r.p.fairing_m3,
                                 r.m_wet, r.V_stow, mass_growth, volume_growth)
-    feasible = not r.viol and packed > 0 and efficiency > 0
+    feasible = not r.viol and packed > 0 and efficiency > 0 and nodes <= r.N
     adjusted_kWyr = r.kWyr * efficiency
-    result = dict(spacecraft=r, feasible=feasible, network=network,
+    result = dict(spacecraft=r, feasible=feasible, network=network, switch_W=switch_W,
                   effective_link_Gbps=effective_link,
                   workload_factor=efficiency, useful_ref_kWyr=adjusted_kWyr,
                   usd_per_useful_ref_kWyr=r.usd_sat/adjusted_kWyr if adjusted_kWyr and feasible else math.inf,

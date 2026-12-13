@@ -233,7 +233,8 @@ function evaluate(pin) {
   const R_link = P_rx / (H_PL * C / lam * p.isl_ppb);
   const cap_term = Math.min(R_link, p.isl_channels * p.isl_ch_Gbps * 1e9);
   const isl_bps = p.isl_Gbps_per_kW * p.P_IT_kW * 1e9;
-  const n_term = Math.max(p.isl_min_terms, Math.ceil(isl_bps / cap_term));
+  const requiredTerms = Math.max(p.isl_min_terms, Math.ceil(isl_bps / cap_term));
+  const n_term = p.paired_ring ? 2*Math.ceil(requiredTerms/2) : requiredTerms;
   const ch_used = Math.min(p.isl_channels, Math.ceil(isl_bps / n_term / (p.isl_ch_Gbps * 1e9)));
   const m_term = p.isl_kg_fixed + p.isl_kg_per_m2_ap * Dap * Dap;
   const P_term = p.isl_W_fixed + p.isl_W_per_ch * ch_used + p.isl_tx_W / p.isl_wallplug;
