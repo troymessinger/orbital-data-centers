@@ -23,17 +23,19 @@ def simulate_fleet(target_units, months, units_per_launch, launches_per_month,
     inventory = production_credit = launch_credit = 0.0
     total_launched = 0
     pv_cost = pv_output = 0.0
-    for month in range(months):
+    for month in range(int(months)):
         cohorts = [(born, n) for born, n in cohorts if month - born < lifetime_months]
         available = sum(n * math.exp(-annual_hazard * (month-born)/12) for born,n in cohorts)
         production_credit += production_per_month
-        produced = math.floor(production_credit)
-        production_credit -= produced
+        production_slots = math.floor(production_credit)
+        production_credit -= production_slots
+        need = max(0, math.ceil(target_units - (available if replenish else total_launched)))
+        # Make to demand: do not manufacture indefinitely once target is reached.
+        produced = min(production_slots, max(0, need - int(inventory)))
         inventory += produced
         launch_credit += launches_per_month
         slots = math.floor(launch_credit)
         launch_credit -= slots  # unused launch opportunities expire
-        need = max(0, math.ceil(target_units - (available if replenish else total_launched)))
         launched = min(need, int(inventory), slots * units_per_launch)
         launches = math.ceil(launched / units_per_launch)
         inventory -= launched
