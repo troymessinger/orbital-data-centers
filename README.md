@@ -51,11 +51,13 @@ Presets: `baseline` (the generic inputs) and `spacex` (aligned to SpaceX's publi
 | `results/` | Written results, one markdown report per analysis |
 | `figures/` | Charts |
 | `reference/index.html` | The interactive browser model; open it in any browser |
-| `reference/model.js` | Browser model source (the Python port reproduces it exactly) |
+| `reference/model.js` | Browser model source (onboard mode; cross-language parity must be reverified) |
 | `reference/js_reference_cases.json` | 302 designs evaluated by the browser model, used by analysis 01 |
 | `reference/notes/` | Earlier written findings: optimization review, literature comparison |
 
-## Results at a glance (SpaceX-aligned inputs)
+## Historical results at a glance (SpaceX-aligned inputs)
+
+**These results predate the engineering review upgrades and must be regenerated.** The original 302-case parity dataset is historical; corrected onboard physics intentionally changes its outputs. See [engineering review status](docs/engineering-review.md).
 
 | | Finding | Report |
 |---|---|---|

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Orbital AI Data Center — Multidisciplinary Concept Model</title>
+<title>Orbital Compute Lab — Engineering Design Studio</title>
 <style>
 :root{
   color-scheme: light;
@@ -89,12 +89,30 @@ code{font-family:var(--mono);font-size:12px}
 .row select{font:inherit;font-size:12.5px;padding:3px 6px;border-radius:5px;border:1px solid var(--border);background:var(--surface-0);color:var(--text-primary)}
 .chk{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:2px 12px;font-size:12.5px;margin:6px 0 10px}
 .copybox{width:100%;height:70px;font:11px var(--mono);background:var(--surface-0);color:var(--text-primary);border:1px solid var(--border);border-radius:6px;display:none;margin-top:6px}
+/* Engineering studio visual layer */
+:root{--surface-0:#edf2f8;--surface-1:#fff;--surface-2:#e7eef7;--border:#d3dfec;--text-primary:#17263a;--text-secondary:#455a73;--text-muted:#5f728a;--accent:#1766b4;--series-1:#287bc8;--series-2:#d47b36;--series-3:#178e83;--grid:#dce5ef}
+@media(prefers-color-scheme:dark){:root:where(:not([data-theme="light"])){--surface-0:#081320;--surface-1:#101e30;--surface-2:#192b41;--border:#30445e;--text-primary:#edf4ff;--text-secondary:#b6c9de;--text-muted:#9aafc7;--accent:#64b5ff;--series-1:#64b5ff;--series-2:#f0a565;--series-3:#50cbb6;--grid:#24374e}}
+:root[data-theme="dark"]{--surface-0:#081320;--surface-1:#101e30;--surface-2:#192b41;--border:#30445e;--text-primary:#edf4ff;--text-secondary:#b6c9de;--text-muted:#9aafc7;--accent:#64b5ff;--series-1:#64b5ff;--series-2:#f0a565;--series-3:#50cbb6;--grid:#24374e}
+header{position:relative;overflow:hidden;background:radial-gradient(ellipse at 85% 0%,#1e5276 0,transparent 48%),linear-gradient(120deg,#081727,#102b43);color:#f0f7ff;padding:36px clamp(20px,4vw,56px) 30px;border-bottom:1px solid #365875}
+header h1{font-size:clamp(26px,4vw,43px);letter-spacing:-.045em;line-height:1.12;margin:9px 0 12px;font-weight:750}
+header p{color:#bfd1e4;max-width:760px;font-size:14px}
+.eyebrow{font:600 11px var(--mono);letter-spacing:.17em;text-transform:uppercase;color:#83d6e8}
+.hero-meta{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px;color:#aec4dc;font-size:12px}.hero-meta span{border:1px solid #48637e;border-radius:20px;padding:5px 10px}
+.section-nav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}.section-nav a{color:var(--text-secondary);text-decoration:none;border:1px solid var(--border);border-radius:20px;padding:6px 12px;background:var(--surface-1);font-size:12px}.section-nav a:hover{border-color:var(--accent);color:var(--accent)}
+.card,.kpi{border-radius:14px;box-shadow:0 3px 14px #142d4810}.card{padding:20px}.card h2{letter-spacing:-.02em;font-size:17px}.kpi{padding:15px;border-top:3px solid var(--series-1)}.kpi .v{font-size:clamp(20px,2vw,27px);line-height:1.25;margin:5px 0}.kpi .l{font-weight:650}.kpis{gap:12px}.kpi .s{line-height:1.4}
+aside{padding:18px 14px 40px}details{border-radius:10px}details>summary{padding:10px 12px}button{border-radius:8px;padding:8px 12px}button.primary{color:#fff;background:#1766b4}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.studio-status{border-left:4px solid var(--good);background:var(--surface-1);padding:12px 16px;border-radius:8px;margin-bottom:12px;font-weight:600}.studio-status.bad-state{border-color:var(--bad)}
+.meter{height:9px;border-radius:10px;background:var(--surface-2);overflow:hidden;margin:5px 0 12px}.meter>span{display:block;height:100%;border-radius:10px;background:var(--series-1)}.metric-line{display:flex;justify-content:space-between;gap:8px;font-size:13px}.studio-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:12px 0}.studio-controls label{display:grid;gap:5px;font-size:12px;color:var(--text-secondary)}.studio-controls input{width:100%;padding:8px;border:1px solid var(--border);border-radius:7px;background:var(--surface-0);color:var(--text-primary);font:inherit}
+@media(max-width:600px){main{padding:14px 12px 36px}.card{padding:13px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi{padding:11px}.kpi .v{font-size:20px}.section-nav{gap:5px}header{padding:24px 18px}}
+html{scroll-behavior:smooth} @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <header>
-  <h1>Orbital AI Data Center — Multidisciplinary Concept Model</h1>
+  <div class="eyebrow">Systems engineering / Concept design / MDO</div>
+  <h1>Orbital Compute Lab</h1>
   <p>A swarm of identical free-flying compute satellites. The model sizes power, thermal and coolant, structure, attitude control, propulsion, comms, launch and cost from first principles, then solves the coupled loop. It iterates to a fixed point because pumps, heat pumps, thrusters and ADCS add load, which adds array, which adds heat, which adds radiator, and so on. Every input on the left is live.</p>
+<div class="hero-meta"><span>Live onboard-solar model</span><span>SI engineering calculations</span><span>Conceptual • not flight validated</span></div>
 </header>
 <div class="layout">
 <aside>
@@ -108,8 +126,23 @@ code{font-family:var(--mono);font-size:12px}
   <div id="inputs"></div>
 </aside>
 <main>
-  <div id="status"></div>
+  <nav class="section-nav" aria-label="Dashboard sections"><a href="#overview">Overview</a><a href="#architecture">Workload &amp; orbit</a><a href="#geometry">Spacecraft</a><a href="#economics">Economics</a><a href="#optimization">Optimize</a><a href="#assumptions">Assumptions</a></nav>
+  <div id="overview"></div>
+  <div id="status" role="status" aria-live="polite"></div>
   <div class="kpis" id="kpis"></div>
+  <div class="card" id="architecture">
+    <h2>Architecture explorer</h2>
+    <p class="sub">Independent screening calculations, not coupled optimizer constraints. Explore orbit illumination, ring collective communication and launch reserves. The spacecraft model retains its existing eclipse inputs.</p>
+    <div class="studio-controls">
+      <label>Solar beta angle (°)<input id="studioBeta" type="number" min="-90" max="90" value="75" step="1"></label>
+      <label>Compute nodes<input id="studioNodes" type="number" min="1" max="1000000" value="64" step="1"></label>
+      <label>Gradient size (GB)<input id="studioGradient" type="number" min="0" value="1" step=".1"></label>
+      <label>Effective link (Gbps)<input id="studioLink" type="number" min=".01" value="100" step="10"></label>
+      <label>Compute per step (s)<input id="studioStep" type="number" min=".001" value="1" step=".1"></label>
+      <label>Mass / volume growth (%)<input id="studioGrowth" type="number" min="0" max="100" value="10" step="1"></label>
+    </div>
+    <div id="studioResults" aria-live="polite"></div>
+  </div>
 
   <div class="card">
     <h2>Thermal chain: chip junction to deep space</h2>
@@ -118,7 +151,7 @@ code{font-family:var(--mono);font-size:12px}
   </div>
 
   <div class="card">
-    <h2>Satellite geometry (to scale)</h2>
+    <h2 id="geometry">Satellite geometry (to scale)</h2>
     <p class="sub" id="geomSub"></p>
     <div id="geomRender"></div>
     <div class="grid2" style="margin-top:10px"><div id="geomViews"></div><div id="geomTable"></div></div>
@@ -145,7 +178,7 @@ code{font-family:var(--mono);font-size:12px}
       <div id="constellation"></div>
     </div>
     <div class="card">
-      <h2>Economics vs. terrestrial</h2>
+      <h2 id="economics">Economics vs. terrestrial</h2>
       <p class="sub">Cost per delivered IT kW-year over the design life. Space has no repair, so failed hardware stays failed.</p>
       <div id="econ"></div>
     </div>
@@ -172,7 +205,7 @@ code{font-family:var(--mono);font-size:12px}
   </div>
 
   <div class="card">
-    <h2>Optimizer</h2>
+    <h2 id="optimization">Optimizer</h2>
     <p class="sub">Coordinate descent on shrinking 1-D grids. This is robust to the stepwise launch-packing cost. Constraints are handled as penalties: coolant limits, tube velocity, deployable area, and fit in one launch.</p>
     <div class="row">
       <span>Objective</span>
@@ -206,7 +239,7 @@ code{font-family:var(--mono);font-size:12px}
   </div>
 
   <div class="card">
-    <h2>Model equations & assumptions</h2>
+    <h2 id="assumptions">Model equations & assumptions</h2>
     <div class="note" id="notes"></div>
   </div>
 </main>
@@ -483,7 +516,8 @@ function evaluate(pin) {
   const fl_cp = fl, d = p.tube_ID_mm / 1e3, t_fin = p.fin_t_mm / 1e3;
   let P_pump = 0.01 * P_IT, P_thr = p.thr_W_min, P_adcs = 100, W_hp = 0, m_dry = 20 * p.P_IT_kW, dT_film = 0, tw = 1e-3;
   let r = {};
-  for (let it = 0; it < 60; it++) {
+  for (let it = 0; it < 120; it++) {
+    const previous = [m_dry, tw, dT_film, P_pump, P_thr, P_adcs, W_hp];
     const P_house = P_pump + W_hp + P_adcs + p.avionics_W + P_comms + P_thr;
     const P_loads = P_IT + P_house;
     const P_bus_in = P_loads / p.pmad_eff;
@@ -492,7 +526,7 @@ function evaluate(pin) {
     const P_array = P_gen + (P_ecl / p.pmad_eff) * (f_max / Math.max(1e-6, 1 - f_max)) / p.batt_rt_eff;
     const A_sa = P_array / q_array;
 
-    const Q_cold = P_bus_in - W_hp - P_thr * p.thr_eff;
+    const Q_cold = P_gen - W_hp - P_thr * p.thr_eff;
     const Q_rej = Q_cold + W_hp;
     W_hp = lift > 0 ? Q_cold / COP : 0;
 
@@ -618,12 +652,15 @@ function evaluate(pin) {
     const m_prop = m_dry_new * (Math.exp(dv_tot / (p.isp_s * G0)) - 1);
     sub['Propellant'] = m_prop; sub['Propellant tankage'] = m_prop * p.tank_frac;
     const m_wet = m_dry_new + m_prop * (1 + p.tank_frac);
-    const conv = Math.abs(m_dry_new - m_dry) / m_dry < 1e-7 && Math.abs(tw - tw_new) < 1e-7;
+    const current = [m_dry_new, tw_new, q_wall / h_in, P_pump, P_thr, P_adcs, W_hp];
+    const scales = [1, 1e-3, 1, 1, 1, 1, 1];
+    const residual = Math.max(...current.map((v, i) => Math.abs(v - previous[i]) / Math.max(Math.abs(v), Math.abs(previous[i]), scales[i])));
+    const conv = Number.isFinite(residual) && residual < 1e-7;
     m_dry = m_dry_new;
 
     r = {
       p, twoPhase, H, f_avg, f_max, t_max, duty, period, v, cyc_yr, DoD, Tj, dT_jc, T_hot, T_hbm, T_rin, T_rout, T_cond, lift, COP, W_hp, dT_film,
-      sepInner: !!sepInner, dT_hx_eff, cp_fluid_name: fin_.name, innerTwo, h_cp, R_conv, R_cp_total, q_wet, A_wet, q_chf: innerTwo ? kutateladze(fin_, T_hot) * p.wet_area_factor * 0.5 : Infinity, mdot_in,
+      sepInner: !!sepInner, dT_hx_eff, cp_fluid_name: fin_.name, innerTwo, h_cp, R_conv, R_cp_total, q_wet, A_wet, q_chf: innerTwo ? kutateladze(fin_, T_hot) * (p.chf_screen_factor ?? 0.5) : Infinity, mdot_in,
       leak, pw, runaway, acc, lam_cyc, afr_eff, dT_cyc, P_IT_ref, P_IT, P_house, P_loads, P_bus_in, P_gen, P_array, P_pump, P_thr, P_adcs, P_comms, Q_cold, Q_rej,
       T_arr, eta_op, q_array, eol, A_sa, A_rad, A_tot: A_sa + A_rad, qAbs, Fv, Fn, F_sides, eta_fin, eta_fin_raw,
       panel_kg_m2: m_rad_panel / A_rad, m_facesheet, m_tubes, tw, tw_driver, t_press, t_mmod, P_op, dcrit_cm,
@@ -632,11 +669,13 @@ function evaluate(pin) {
       shield_gcm2, x_req, mission_dose, altF,
       L_sa, L_rad, bs, br, m_boom_sa, m_boom_rad, m_pharness, I_max, tau_gg, tau_srp, tau_aero, H_req, D_mtq, m_wheels, m_mtq,
       rho, A_drag, F_drag, F_drag_peak, F_srp, dv_drag_yr, dv_deorbit, dv_tot, m_prop,
-      sub, m_dry, m_wet, conv, iters: it + 1, q_rad_net: Q_rej / A_rad, m_core,
+      sub, m_dry, m_wet, conv, convergence_residual: residual, iters: it + 1, q_rad_net: Q_rej / A_rad, m_core,
     };
     if (conv && it > 3) break;
   }
   if (r.infeasible) return { infeasible: r.infeasible, p, objective: Infinity };
+
+  if (!r.conv) return { infeasible: 'Coupled mass/power/thermal loop did not converge', p, objective: Infinity, viol: ['Nonconvergent coupled solver'], warn: [], iters: r.iters, convergence_residual: r.convergence_residual };
 
   // --- Checks / constraints ---
   r.viol = viol; r.warn = warn;
@@ -1159,12 +1198,29 @@ const MASS_GROUP = {'Compute boards':'Payload','Cold plates':'Thermal','Radiatio
  'Coolant inventory':'Thermal','Pumps & accumulators':'Thermal','Heat pump':'Thermal','ADCS':'GNC','Avionics':'Avionics','Comms (ISL + ground)':'Comms',
  'Propulsion hardware':'Propulsion','Core structure':'Structure','Signal harness':'Structure','System margin':'Margin','Propellant':'Propulsion','Propellant tankage':'Propulsion'};
 
+function renderStudio(r){
+  const read=id=>Number($(id).value);
+  const b=read('studioBeta'), n=read('studioNodes'), g=read('studioGradient'), link=read('studioLink'), step=read('studioStep'), growth=read('studioGrowth')/100;
+  if (![b,n,g,link,step,growth].every(Number.isFinite) || Math.abs(b)>90 || n<1 || !Number.isInteger(n) || g<0 || link<=0 || step<=0 || growth<0 || growth>1){
+    $('studioResults').textContent='Enter valid architecture inputs.'; return;
+  }
+  const ratio=6371/(6371+P.alt_km), beta=b*Math.PI/180;
+  const eclipse=Math.abs(Math.sin(beta))>=ratio?0:Math.acos(Math.min(1,Math.sqrt(1-ratio*ratio)/Math.cos(beta)))/Math.PI;
+  const comm=2*(n-1)/n*g*8/link, efficiency=step/(step+comm);
+  const packed=Math.floor(Math.min(r.payload_eff_t*1000/(r.m_wet*(1+growth)), P.fairing_m3/(r.V_stow*(1+growth))));
+  const bar=(label,value)=>`<div class="metric-line"><span>${label}</span><b>${fmt(value*100,1)}%</b></div><div class="meter"><span style="width:${Math.max(0,Math.min(100,value*100))}%"></span></div>`;
+  $('studioResults').innerHTML=bar('Sunlit orbit fraction',1-eclipse)+bar('Ring all-reduce efficiency (no overlap or latency)',efficiency)+
+    `<div class="grid2"><div class="kpi"><div class="l">Communication per step</div><div class="v">${fmt(comm,3)} s</div></div><div class="kpi"><div class="l">Satellites / launch with reserve</div><div class="v">${packed}</div><div class="s">vs ${r.sats_per_launch} nominal • mass and volume only</div></div></div>`;
+}
 function render(){
   const r = M.evaluate(P);
-  if(r.infeasible){ $('status').innerHTML=`<div class="msg bad">Infeasible: ${r.infeasible}</div>`; return; }
+  if(r.infeasible){ $('status').textContent='Infeasible: '+r.infeasible; $('status').className='studio-status bad-state'; $('kpis').innerHTML=''; $('studioResults').textContent='No converged design.'; document.querySelectorAll('main > .card, main > .grid2').forEach(el=>{if(el.id!=='architecture')el.hidden=true}); return; }
+  $('status').className='';
+  document.querySelectorAll('main > .card, main > .grid2').forEach(el=>el.hidden=false);
   const st=[]; r.viol.forEach(v=>st.push(`<div class="msg bad">Constraint violated: ${v}</div>`)); r.warn.forEach(v=>st.push(`<div class="msg warn">${v}</div>`));
   if(!r.conv) st.push('<div class="msg warn">Coupled solver did not fully converge.</div>');
-  $('status').innerHTML=st.join('');
+  $('status').innerHTML=`<div class="studio-status ${r.viol.length?'bad-state':''}">${r.viol.length?'Constraint violations: '+r.viol.length:'Passes implemented screening constraints'} · ${r.iters} solver iterations · residual ${r.convergence_residual.toExponential(2)}</div>`+st.join('');
+  renderStudio(r);
 
   const k=[
     ['Satellite wet mass', fmt(r.m_wet,0)+' kg', `${fmt(r.kg_per_kW,1)} kg/kW · ${fmt(r.W_per_kg,1)} W/kg`],
@@ -1526,6 +1582,7 @@ $('notes').innerHTML=`<ul>
 </ul>`;
 
 buildInputs(); buildVarChecks(); render();
+document.querySelectorAll('.studio-controls input').forEach(el=>el.addEventListener('input',()=>{const r=M.evaluate(P); if(!r.infeasible)renderStudio(r); }));
 })();
 </script>
 </body>

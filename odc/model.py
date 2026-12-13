@@ -293,7 +293,8 @@ def evaluate(pin=None, **kw):
     P_pump, P_thr, P_adcs, W_hp = 0.01 * P_IT, p.thr_W_min, 100.0, 0.0
     m_dry, dT_film, tw = 20 * p.P_IT_kW, 0.0, 1e-3
     r = None
-    for it in range(60):
+    for it in range(120):
+        previous = (m_dry, tw, dT_film, P_pump, P_thr, P_adcs, W_hp)
         P_house = P_pump + W_hp + P_adcs + p.avionics_W + P_comms + P_thr
         P_loads = P_IT + P_house
         P_bus_in = P_loads / p.pmad_eff
@@ -302,7 +303,8 @@ def evaluate(pin=None, **kw):
         P_array = P_gen + (P_ecl / p.pmad_eff) * (f_max / max(1e-6, 1 - f_max)) / p.batt_rt_eff
         A_sa = P_array / q_array
 
-        Q_cold = P_bus_in - W_hp - P_thr * p.thr_eff
+        # Conservatively assign harness dissipation to the managed thermal load.
+        Q_cold = P_gen - W_hp - P_thr * p.thr_eff
         Q_rej = Q_cold + W_hp
         W_hp = Q_cold / COP if lift > 0 else 0.0
 
@@ -445,15 +447,27 @@ def evaluate(pin=None, **kw):
         sub['Propellant'] = m_prop
         sub['Propellant tankage'] = m_prop * p.tank_frac
         m_wet = m_dry_new + m_prop * (1 + p.tank_frac)
-        conv = abs(m_dry_new - m_dry) / m_dry < 1e-7 and abs(tw - tw_new) < 1e-7
+        current = (m_dry_new, tw_new, q_wall / h_in, P_pump, P_thr, P_adcs, W_hp)
+        scales = (1.0, 1e-3, 1.0, 1.0, 1.0, 1.0, 1.0)
+        residual = max(abs(new - old) / max(abs(new), abs(old), scale)
+                       for new, old, scale in zip(current, previous, scales))
+        conv = math.isfinite(residual) and residual < 1e-7
         m_dry = m_dry_new
         r = AttrDict(locals_subset(locals()))
         r.update(p=p, sepInner=bool(sepInner), cp_fluid_name=fin_['name'], iters=it + 1,
-                 q_chf=kutateladze(fin_, T_hot) * p.wet_area_factor * 0.5 if innerTwo else INF,
+                 convergence_residual=residual,
+                  # Wetted-area enhancement is already in q_wet. This is only a
+                  # screening surrogate, not validated microgravity CHF.
+                  q_chf=kutateladze(fin_, T_hot) * p.get('chf_screen_factor', 0.5) if innerTwo else INF,
                  A_tot=A_sa + A_rad, panel_kg_m2=m_rad_panel / A_rad, isl_Gbps=isl_bps / 1e9,
                  E_batt_kWh=E_batt / 3.6e6, vol_fluid=(vol_rad + vol_cp) * p.plumbing_factor, q_rad_net=Q_rej / A_rad)
         if conv and it > 3:
             break
+
+    if not conv:
+        bad = _infeasible(p, 'Coupled mass/power/thermal loop did not converge')
+        bad.update(iters=it + 1, convergence_residual=residual)
+        return bad
 
     # --- Checks / constraints ---
     r.viol, r.warn = viol, warn
@@ -513,8 +527,22 @@ def evaluate(pin=None, **kw):
 
     # --- Power satellites (beamed / mirror modes): sizing and this compute satellite's share ---
     r.ps = power_sat_share(p, r, life, qAbs_single=(p.eps * Fv * Q_EARTH_IR + p.alpha_s * Fv * p.albedo * S0 * p.albedo_illum))
+    if r.ps and (not math.isfinite(r.ps['m_kg']) or not math.isfinite(r.ps['usd_hw'])):
+        return _infeasible(p, 'Power satellite sizing is nonfinite')
     if r.ps and r.ps['capture'] < 0.5:
         viol.append(f"Beam capture only {100 * r.ps['capture']:.0f} %: spot larger than the receiver wing")
+
+    # Dedicated power spacecraft: mass-only packing estimate. No stowed geometry
+    # is available yet; this is a lower bound on additional launch count.
+    N_ps, launches_ps, ps_per_launch = 0, 0, 0
+    if r.ps:
+        N_ps = math.ceil(N / p.ps_clients)
+        mass_ps = r.ps['m_kg'] * p.ps_clients
+        ps_per_launch = math.floor(payload_eff_t * 1000 / mass_ps) if mass_ps > 0 else 0
+        launches_ps = math.ceil(N_ps / ps_per_launch) if ps_per_launch else INF
+        if not ps_per_launch:
+            viol.append('Power satellite does not fit one launch by mass')
+    launches_total = launches + launches_ps
 
     # --- Reliability & economics ---
     lb = -math.log(1 - p.afr_bus)
@@ -530,8 +558,9 @@ def evaluate(pin=None, **kw):
     if r.ps:   # share of power-satellite capital, amortised straight-line over the power satellite's longer life
         lf_ps = bus['learning_factor']
         share = min(1.0, life / p.ps_life_yr)
-        usd_power_capex = share * (r.ps['usd_hw'] * lf_ps + r.ps['m_kg'] * p.launch_usd_kg)
-        usd_power_ops = p.ps_ops_usd_yr / p.ps_clients * life * r.ps['n_ps_per_client']
+        usd_power_capex = share * (r.ps['usd_hw'] * lf_ps * N_ps * p.ps_clients / N
+                                   + launches_ps * usd_per_launch / N)
+        usd_power_ops = p.ps_ops_usd_yr * life * N_ps / N
         r.ps.update(share=share, usd_capex_share=usd_power_capex, usd_ops_share=usd_power_ops, learning_factor=lf_ps)
     usd_sat = usd_compute + usd_bus + usd_launch + usd_ops + usd_power_capex + usd_power_ops
     kWyr = p.P_IT_kW * life * avail
@@ -545,6 +574,8 @@ def evaluate(pin=None, **kw):
 
     r.update(N=N, dv_raise=dv_raise, payload_eff_t=payload_eff_t, V_stow=V_stow, by_mass=by_mass, by_vol=by_vol,
              sats_per_launch=sats_per_launch, pack_limit=pack_limit, launches=launches, avail=avail,
+             N_power=N_ps, power_sats_per_launch=ps_per_launch, launches_power=launches_ps,
+             launches_total=launches_total,
              usd_compute=usd_compute, usd_bus=usd_bus, usd_launch=usd_launch, usd_ops=usd_ops, usd_sat=usd_sat,
              usd_power_capex=usd_power_capex, usd_power_ops=usd_power_ops,
              kg_per_kW_system=(r.m_wet + (r.ps['m_kg'] if r.ps else 0)) / p.P_IT_kW,
@@ -678,7 +709,7 @@ def time_econ(p, r):
     capex_s = (r.usd_compute + r.usd_bus + r.usd_launch + r.usd_power_capex) / P
     ops_yr = (p.ops_usd_sat_yr + r.usd_power_ops / L) / P
     T_s = (p.sp_license_months + p.sp_lead_months + p.sp_slip_months) / 12
-    D_s = r.launches / p.launch_cadence_yr if math.isfinite(r.launches) else INF
+    D_s = r.launches_total / p.launch_cadence_yr if math.isfinite(r.launches_total) else INF
     atPowerS = stream(p.value_usd_kWyr * r.duty, lam) - stream(ops_yr, 0) - capex_s
     npv_s = avgDF(T_s, D_s) * atPowerS if math.isfinite(D_s) else -INF
     lcoc_s = (capex_s + stream(ops_yr, 0)) / stream(r.duty, lam)
@@ -707,14 +738,14 @@ def time_econ(p, r):
             be = dict(kind='delay', months=hi * 12)
     kWhIT_yr = 1e6 * 8766
     co2_g_t = (p.gnd_btm_kgCO2_kWh if btm else p.gnd_grid_kgCO2_kWh) * p.gnd_pue * kWhIT_yr * L / 1000
-    launches_per_GW = r.launches / p.total_GW if math.isfinite(r.launches) else INF
+    launches_per_GW = r.launches_total / p.total_GW if math.isfinite(r.launches_total) else INF
     return AttrDict(T_g=T_g, T_g_exp=T_g_exp, D_g=D_g, T_s=T_s, D_s=D_s, T_s_full=T_s + D_s, T_g_full=T_g_exp + D_g,
                     powerLead=powerLead, price=price, npv_g=npv_g, npv_s=npv_s, lcoc_g=lcoc_g, lcoc_s=lcoc_s,
                     be_delay=be, ngd=ngd, atPowerG=atPowerG, atPowerS=atPowerS,
                     lost_value_per_month=p.value_usd_kWyr * p.gnd_avail / 12,
                     water_m3_yr=p.gnd_wue_L_kWh * kWhIT_yr / 1000, land_acres=p.gnd_land_acres_MW * 1000,
                     co2_g_t=co2_g_t, co2_s_t=launches_per_GW * p.launch_tCO2,
-                    deploy_GW_yr=r.sats_per_launch * P * p.launch_cadence_yr / 1e6)
+                    deploy_GW_yr=p.total_GW * p.launch_cadence_yr / r.launches_total if r.launches_total else 0.0)
 
 
 def bus_cost(p, r, fl, fm, N):
@@ -764,7 +795,7 @@ def objective_of(r):
         r.objective_raw = base
         return base + 1e5 * len(r.viol) if r.viol else base
     pen = 1 + 0.5 * len(r.viol)
-    base = r.kg_per_kW if obj == 'mass' else r.usd_per_kWyr
+    base = r.kg_per_kW_system if obj == 'mass' else r.usd_per_kWyr
     r.objective_raw = base
     return base * pen * 10 if r.viol else base
 

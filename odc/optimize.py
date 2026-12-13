@@ -32,7 +32,7 @@ def encode(p, keys):
     u = []
     for k in keys:
         v = VAR_BY_KEY[k]
-        x = min(max(p.get(k, DEFAULTS[k]), v['lo']), v['hi'])
+        x = min(max(p[k] if k in p else DEFAULTS[k], v['lo']), v['hi'])
         u.append((math.log(x) - math.log(v['lo'])) / (math.log(v['hi']) - math.log(v['lo'])) if v.get('log')
                  else (x - v['lo']) / (v['hi'] - v['lo']))
     return np.array(u)
@@ -99,8 +99,12 @@ def margins(r):
         g['mirror_array_temp'] = (p['mir_T_arr_max_C'] - (r.rx['T_arr'] - 273.15)) / 10
     if r.get('ps'):
         g['beam_capture'] = (r.ps['capture'] - 0.5) / 0.5
+    fi = FLUIDS[p['cp_fluid']] if r.sepInner else fl
+    g['compatible_coldplate'] = 1.0 if (fi['cu_ok'] or p['cp_mat'] != 'cu') else -1.0
+    g['safe_coolant'] = 1.0 if (fi is not FLUIDS['ammonia'] or p['allow_toxic_in_bay']) else -1.0
+    if r.get('ps'):
+        g['power_launch_fit'] = r.payload_eff_t * 1000 / (r.ps['m_kg'] * p['ps_clients']) - 1
     if r.sepInner:
-        fi = FLUIDS[p['cp_fluid']]
         g['inner_max_temp'] = (fi['Tmax'] - r.T_hot) / 10
         g['inner_min_temp'] = (r.T_hot - (0 if r.innerTwo else p['dT_cp_K']) - fi['Tmin']) / 10
     return g
@@ -111,13 +115,14 @@ def smooth_metric(r, objective):
     if r.get('infeasible'):
         return 1e9
     if objective == 'mass':
-        return r.kg_per_kW
+        return r.kg_per_kW_system
     if objective == 'npv':
         return -r.time.npv_s
     p = r.p
     spl = min(r.payload_eff_t * 1000 / r.m_wet, p['fairing_m3'] / r.V_stow)
     usd_launch = p['launch_usd_kg'] * p['launch_payload_t'] * 1000 / max(spl, 1e-3)
-    return (r.usd_compute + r.usd_bus + usd_launch + r.usd_ops) / r.kWyr
+    return (r.usd_compute + r.usd_bus + usd_launch + r.usd_ops
+            + r.usd_power_capex + r.usd_power_ops) / r.kWyr
 
 
 def is_feasible(r):
@@ -202,7 +207,16 @@ class _Problem:
     def __init__(self, base, keys, objective, h=1e-3, round_int=False):
         self.base, self.keys, self.obj, self.h, self.round_int = base, keys, objective, h, round_int
         self.cache, self.evals = {}, 0
-        self.ckeys = list(margins(evaluate(decode(encode(base, keys), base, keys, round_int))).keys())
+        self.ckeys = ['hbm_temp', 'thermal_runaway', 'boiling_limit', 'solar_boom_stiffness',
+                      'radiator_boom_stiffness', 'tube_velocity', 'deployed_area', 'bus_voltage',
+                      'coolant_max_temp', 'coolant_min_temp', 'launch_fit',
+                      'compatible_coldplate', 'safe_coolant']
+        if base.get('power_mode', 'onboard') != 'onboard':
+            self.ckeys += ['beam_capture', 'power_launch_fit']
+        if base.get('power_mode') == 'mirror':
+            self.ckeys += ['mirror_array_temp']
+        if base.get('cp_fluid', 'same') != 'same' and base.get('cp_fluid') != base.get('fluid'):
+            self.ckeys += ['inner_max_temp', 'inner_min_temp']
         self.evals += 1
 
     def _eval(self, u):
@@ -281,7 +295,7 @@ def slsqp_branch(base, keys=None, objective='cost', u0=None, maxiter=60, h=1e-3,
         x, _, res, prob, keys = best
     r = evaluate(x)
     mult = getattr(res, 'multipliers', None)
-    return dict(x=x, f=r.objective, result=r, evals=evals, success=bool(res.success), message=res.message,
+    return dict(x=x, f=r.objective, result=r, evals=evals, success=bool(res.success and is_feasible(r)), message=res.message,
                 multipliers=_named_multipliers(prob, mult), keys=keys)
 
 

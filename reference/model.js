@@ -267,7 +267,8 @@ function evaluate(pin) {
   const fl_cp = fl, d = p.tube_ID_mm / 1e3, t_fin = p.fin_t_mm / 1e3;
   let P_pump = 0.01 * P_IT, P_thr = p.thr_W_min, P_adcs = 100, W_hp = 0, m_dry = 20 * p.P_IT_kW, dT_film = 0, tw = 1e-3;
   let r = {};
-  for (let it = 0; it < 60; it++) {
+  for (let it = 0; it < 120; it++) {
+    const previous = [m_dry, tw, dT_film, P_pump, P_thr, P_adcs, W_hp];
     const P_house = P_pump + W_hp + P_adcs + p.avionics_W + P_comms + P_thr;
     const P_loads = P_IT + P_house;
     const P_bus_in = P_loads / p.pmad_eff;
@@ -276,7 +277,7 @@ function evaluate(pin) {
     const P_array = P_gen + (P_ecl / p.pmad_eff) * (f_max / Math.max(1e-6, 1 - f_max)) / p.batt_rt_eff;
     const A_sa = P_array / q_array;
 
-    const Q_cold = P_bus_in - W_hp - P_thr * p.thr_eff;
+    const Q_cold = P_gen - W_hp - P_thr * p.thr_eff;
     const Q_rej = Q_cold + W_hp;
     W_hp = lift > 0 ? Q_cold / COP : 0;
 
@@ -402,12 +403,15 @@ function evaluate(pin) {
     const m_prop = m_dry_new * (Math.exp(dv_tot / (p.isp_s * G0)) - 1);
     sub['Propellant'] = m_prop; sub['Propellant tankage'] = m_prop * p.tank_frac;
     const m_wet = m_dry_new + m_prop * (1 + p.tank_frac);
-    const conv = Math.abs(m_dry_new - m_dry) / m_dry < 1e-7 && Math.abs(tw - tw_new) < 1e-7;
+    const current = [m_dry_new, tw_new, q_wall / h_in, P_pump, P_thr, P_adcs, W_hp];
+    const scales = [1, 1e-3, 1, 1, 1, 1, 1];
+    const residual = Math.max(...current.map((v, i) => Math.abs(v - previous[i]) / Math.max(Math.abs(v), Math.abs(previous[i]), scales[i])));
+    const conv = Number.isFinite(residual) && residual < 1e-7;
     m_dry = m_dry_new;
 
     r = {
       p, twoPhase, H, f_avg, f_max, t_max, duty, period, v, cyc_yr, DoD, Tj, dT_jc, T_hot, T_hbm, T_rin, T_rout, T_cond, lift, COP, W_hp, dT_film,
-      sepInner: !!sepInner, dT_hx_eff, cp_fluid_name: fin_.name, innerTwo, h_cp, R_conv, R_cp_total, q_wet, A_wet, q_chf: innerTwo ? kutateladze(fin_, T_hot) * p.wet_area_factor * 0.5 : Infinity, mdot_in,
+      sepInner: !!sepInner, dT_hx_eff, cp_fluid_name: fin_.name, innerTwo, h_cp, R_conv, R_cp_total, q_wet, A_wet, q_chf: innerTwo ? kutateladze(fin_, T_hot) * (p.chf_screen_factor ?? 0.5) : Infinity, mdot_in,
       leak, pw, runaway, acc, lam_cyc, afr_eff, dT_cyc, P_IT_ref, P_IT, P_house, P_loads, P_bus_in, P_gen, P_array, P_pump, P_thr, P_adcs, P_comms, Q_cold, Q_rej,
       T_arr, eta_op, q_array, eol, A_sa, A_rad, A_tot: A_sa + A_rad, qAbs, Fv, Fn, F_sides, eta_fin, eta_fin_raw,
       panel_kg_m2: m_rad_panel / A_rad, m_facesheet, m_tubes, tw, tw_driver, t_press, t_mmod, P_op, dcrit_cm,
@@ -416,11 +420,13 @@ function evaluate(pin) {
       shield_gcm2, x_req, mission_dose, altF,
       L_sa, L_rad, bs, br, m_boom_sa, m_boom_rad, m_pharness, I_max, tau_gg, tau_srp, tau_aero, H_req, D_mtq, m_wheels, m_mtq,
       rho, A_drag, F_drag, F_drag_peak, F_srp, dv_drag_yr, dv_deorbit, dv_tot, m_prop,
-      sub, m_dry, m_wet, conv, iters: it + 1, q_rad_net: Q_rej / A_rad, m_core,
+      sub, m_dry, m_wet, conv, convergence_residual: residual, iters: it + 1, q_rad_net: Q_rej / A_rad, m_core,
     };
     if (conv && it > 3) break;
   }
   if (r.infeasible) return { infeasible: r.infeasible, p, objective: Infinity };
+
+  if (!r.conv) return { infeasible: 'Coupled mass/power/thermal loop did not converge', p, objective: Infinity, viol: ['Nonconvergent coupled solver'], warn: [], iters: r.iters, convergence_residual: r.convergence_residual };
 
   // --- Checks / constraints ---
   r.viol = viol; r.warn = warn;
