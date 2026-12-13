@@ -1,0 +1,27 @@
+name: Engineering checks
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m pip install -r requirements.txt
+      - run: python -m unittest discover -s tests -v
+      - run: node --check reference/model.js
+      - run: python analyses/a01_validate_against_js.py
+      - name: Verify inline browser script syntax
+        run: |
+          python -c "import re,pathlib; s=pathlib.Path('reference/index.html').read_text(); pathlib.Path('/tmp/browser.js').write_text('\n'.join(re.findall(r'<script>(.*?)</script>',s,re.S)))"
+          node --check /tmp/browser.js
