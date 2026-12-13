@@ -1,0 +1,1532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orbital AI Data Center — Multidisciplinary Concept Model</title>
+<style>
+:root{
+  color-scheme: light;
+  --surface-0:#f4f3f0; --surface-1:#fcfcfb; --surface-2:#efeee9; --border:#dcdad3;
+  --text-primary:#0b0b0b; --text-secondary:#52514e; --text-muted:#7a7873;
+  --series-1:#2a78d6; --series-2:#eb6834; --series-3:#1baf7a;
+  --grid:#e6e4de; --accent:#2a78d6; --bad:#c62f2e; --warn:#a86b00; --good:#0a7a3a;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:where(:not([data-theme="light"])){
+    color-scheme: dark;
+    --surface-0:#121211; --surface-1:#1a1a19; --surface-2:#242422; --border:#34342f;
+    --text-primary:#f0efec; --text-secondary:#c3c2b7; --text-muted:#8f8e86;
+    --series-1:#3987e5; --series-2:#d95926; --series-3:#199e70;
+    --grid:#2c2c29; --accent:#3987e5; --bad:#e66767; --warn:#e0a531; --good:#3cc36a;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --surface-0:#121211; --surface-1:#1a1a19; --surface-2:#242422; --border:#34342f;
+  --text-primary:#f0efec; --text-secondary:#c3c2b7; --text-muted:#8f8e86;
+  --series-1:#3987e5; --series-2:#d95926; --series-3:#199e70;
+  --grid:#2c2c29; --accent:#3987e5; --bad:#e66767; --warn:#e0a531; --good:#3cc36a;
+}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--surface-0);color:var(--text-primary)}
+header{padding:22px 28px 14px;border-bottom:1px solid var(--border);background:var(--surface-1)}
+header h1{margin:0 0 4px;font-size:21px;letter-spacing:-.01em}
+header p{margin:0;color:var(--text-secondary);max-width:980px}
+.layout{display:grid;grid-template-columns:360px 1fr;gap:0;min-height:calc(100vh - 80px)}
+@media (max-width:980px){.layout{grid-template-columns:1fr}}
+aside{border-right:1px solid var(--border);background:var(--surface-1);padding:12px 14px 40px;overflow:auto;max-height:calc(100vh - 0px);position:sticky;top:0}
+@media (max-width:980px){aside{position:static;max-height:none;border-right:0;border-bottom:1px solid var(--border)}}
+main{padding:18px 24px 60px;min-width:0}
+details{border:1px solid var(--border);border-radius:8px;margin:8px 0;background:var(--surface-1)}
+details>summary{cursor:pointer;padding:8px 10px;font-weight:600;font-size:13px;list-style:none;display:flex;justify-content:space-between}
+details>summary::after{content:"+";color:var(--text-muted)}
+details[open]>summary::after{content:"−"}
+.fields{padding:2px 10px 10px}
+.f{display:grid;grid-template-columns:1fr 96px;align-items:center;gap:8px;margin:4px 0}
+.f label{font-size:12.5px;color:var(--text-secondary)}
+.f label small{color:var(--text-muted)}
+.f input,.f select{width:100%;font:12.5px var(--mono);padding:4px 6px;border:1px solid var(--border);border-radius:5px;background:var(--surface-0);color:var(--text-primary)}
+.f select{font-family:inherit}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 10px}
+button{font:inherit;font-size:13px;padding:6px 11px;border-radius:6px;border:1px solid var(--border);background:var(--surface-2);color:var(--text-primary);cursor:pointer}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+button:disabled{opacity:.5;cursor:wait}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin-bottom:16px}
+.kpi{background:var(--surface-1);border:1px solid var(--border);border-radius:10px;padding:10px 12px}
+.kpi .l{font-size:12px;color:var(--text-secondary)}
+.kpi .v{font-size:22px;font-weight:650;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.kpi .s{font-size:11.5px;color:var(--text-muted)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:1250px){.grid2{grid-template-columns:1fr}}
+.card{background:var(--surface-1);border:1px solid var(--border);border-radius:10px;padding:14px 16px;margin-bottom:16px;min-width:0}
+.card h2{font-size:15px;margin:0 0 2px}
+.card .sub{font-size:12px;color:var(--text-muted);margin:0 0 10px}
+table{border-collapse:collapse;width:100%;font-size:12.5px}
+td,th{padding:4px 6px;border-bottom:1px solid var(--grid);text-align:left;vertical-align:top}
+th{color:var(--text-secondary);font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;font-family:var(--mono);font-size:12px}
+.msg{font-size:12.5px;padding:7px 10px;border-radius:6px;margin:6px 0;border:1px solid var(--border)}
+.msg.bad{border-color:var(--bad);color:var(--bad)} .msg.warn{border-color:var(--warn);color:var(--warn)} .msg.ok{border-color:var(--good);color:var(--good)}
+svg text{fill:var(--text-secondary);font-size:11px;font-family:system-ui,sans-serif}
+svg .t1{fill:var(--text-primary)}
+.tip{position:fixed;pointer-events:none;background:var(--surface-1);border:1px solid var(--border);border-radius:6px;padding:6px 8px;font-size:12px;box-shadow:0 4px 14px rgba(0,0,0,.15);display:none;z-index:9;max-width:280px}
+.chain{display:flex;flex-wrap:wrap;gap:0;align-items:stretch;margin:6px 0 4px}
+.node{background:var(--surface-2);border:1px solid var(--border);border-radius:8px;padding:7px 9px;min-width:104px}
+.node .a{font-size:11px;color:var(--text-muted)} .node .b{font:600 15px var(--mono)}
+.arr{display:flex;align-items:center;padding:0 6px;color:var(--text-muted);font-size:11px;text-align:center}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--text-secondary);margin:2px 0 6px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.dsm td{text-align:center;font-size:11.5px;padding:3px}
+.dsm th{font-size:11.5px}
+.dsm td.x{background:color-mix(in srgb,var(--series-1) 22%,transparent)}
+.dsm td.d{background:var(--surface-2);color:var(--text-muted)}
+.note{font-size:12.5px;color:var(--text-secondary)}
+.note li{margin:3px 0}
+code{font-family:var(--mono);font-size:12px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:12.5px;margin-bottom:8px}
+.row select{font:inherit;font-size:12.5px;padding:3px 6px;border-radius:5px;border:1px solid var(--border);background:var(--surface-0);color:var(--text-primary)}
+.chk{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:2px 12px;font-size:12.5px;margin:6px 0 10px}
+.copybox{width:100%;height:70px;font:11px var(--mono);background:var(--surface-0);color:var(--text-primary);border:1px solid var(--border);border-radius:6px;display:none;margin-top:6px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Orbital AI Data Center — Multidisciplinary Concept Model</h1>
+  <p>A swarm of identical free-flying compute satellites. The model sizes power, thermal and coolant, structure, attitude control, propulsion, comms, launch and cost from first principles, then solves the coupled loop. It iterates to a fixed point because pumps, heat pumps, thrusters and ADCS add load, which adds array, which adds heat, which adds radiator, and so on. Every input on the left is live.</p>
+</header>
+<div class="layout">
+<aside>
+  <div class="toolbar">
+    <select id="presetSel" title="Input preset"></select>
+    <button id="reset">Reset to preset</button>
+    <button id="export">Copy inputs (JSON)</button>
+    <button id="theme">Toggle theme</button>
+  </div>
+  <textarea class="copybox" id="copybox" readonly></textarea>
+  <div id="inputs"></div>
+</aside>
+<main>
+  <div id="status"></div>
+  <div class="kpis" id="kpis"></div>
+
+  <div class="card">
+    <h2>Thermal chain: chip junction to deep space</h2>
+    <p class="sub">The cold-plate resistance and coolant loop set the radiator temperature. Radiator area scales roughly with 1/T⁴, so every kelvin lost upstream costs area.</p>
+    <div class="chain" id="chain"></div>
+  </div>
+
+  <div class="card">
+    <h2>Satellite geometry (to scale)</h2>
+    <p class="sub" id="geomSub"></p>
+    <div id="geomRender"></div>
+    <div class="grid2" style="margin-top:10px"><div id="geomViews"></div><div id="geomTable"></div></div>
+  </div>
+
+
+  <div class="grid2">
+    <div class="card">
+      <h2>Satellite mass breakdown</h2>
+      <p class="sub" id="massSub"></p>
+      <div id="massChart"></div>
+    </div>
+    <div class="card">
+      <h2>Per-satellite design summary</h2>
+      <p class="sub">Areas, power budget, coolant loop and orbit maintenance</p>
+      <div id="summary"></div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h2>Constellation & launch</h2>
+      <p class="sub" id="constSub"></p>
+      <div id="constellation"></div>
+    </div>
+    <div class="card">
+      <h2>Economics vs. terrestrial</h2>
+      <p class="sub">Cost per delivered IT kW-year over the design life. Space has no repair, so failed hardware stays failed.</p>
+      <div id="econ"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Cold-plate fluid comparison</h2>
+    <p class="sub">The current design re-evaluated with each cold-plate fluid and regime. A separate inner loop is coupled to the radiator loop through the intermediate HX (at least 3 K). Convection is computed from fluid properties: Cooper nucleate boiling for two-phase, laminar microchannel Nu for single-phase. Sorted by the current objective.</p>
+    <div id="cpCompare"></div>
+  </div>
+
+  <div class="card">
+    <h2>Satellite cost breakdown (non-compute hardware)</h2>
+    <p class="sub" id="busSub"></p>
+    <div id="busChart"></div>
+  </div>
+
+  <div class="card">
+    <h2>Time to power, permitting risk &amp; NPV</h2>
+    <p class="sub">Both options are valued per kW of useful IT power, from a decision made today. Ground waits for permitting plus construction or its power source, whichever is longer, with a chance the site is blocked and restarted. Space waits for licensing, first-unit build and slip, then deploys at the launch cadence. Cash flows and revenue are discounted at the WACC; failed hardware in space stops earning.</p>
+    <div class="grid2"><div id="timeTable"></div><div><div id="timeMsg"></div><div class="legend"><span><i style="background:var(--series-1)"></i>Ground NPV</span><span><i style="background:var(--series-2)"></i>Space NPV</span></div><div id="delayChart"></div></div></div>
+    <h2 style="margin-top:14px">Other comparisons, per GW of IT</h2>
+    <div id="otherMetrics"></div>
+  </div>
+
+  <div class="card">
+    <h2>Optimizer</h2>
+    <p class="sub">Coordinate descent on shrinking 1-D grids. This is robust to the stepwise launch-packing cost. Constraints are handled as penalties: coolant limits, tube velocity, deployable area, and fit in one launch.</p>
+    <div class="row">
+      <span>Objective</span>
+      <select id="objSel"><option value="cost">Minimize $ / delivered kW-yr</option><option value="mass">Minimize wet kg / kW IT</option><option value="npv">Maximize space NPV / kW</option></select>
+      <label><input type="checkbox" id="discrete" checked> also search coolant, loop type & fin material</label>
+      <button class="primary" id="runOpt">Run optimization</button>
+    </div>
+    <div class="chk" id="varChecks"></div>
+    <div id="optOut"></div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h2>Design sweep</h2>
+      <div class="row"><span>Sweep</span><select id="sweepVar"></select><span id="sweepNote" class="note"></span></div>
+      <div id="sweepChart"></div>
+      <div id="sweepChart2"></div>
+    </div>
+    <div class="card">
+      <h2>Sensitivity (±20% on each input)</h2>
+      <p class="sub" id="sensSub"></p>
+      <div class="legend"><span><i style="background:var(--series-1)"></i>Input −20%</span><span><i style="background:var(--series-2)"></i>Input +20%</span></div>
+      <div id="sensChart"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Discipline coupling (design structure matrix)</h2>
+    <p class="sub">Row discipline produces an output that column discipline consumes. Entries above the diagonal are feed-forward; entries below are feedback loops that the fixed-point solver closes.</p>
+    <div id="dsm"></div>
+  </div>
+
+  <div class="card">
+    <h2>Model equations & assumptions</h2>
+    <div class="note" id="notes"></div>
+  </div>
+</main>
+</div>
+<div class="tip" id="tip"></div>
+
+<script>
+// Orbital AI data center: first-principles conceptual model (per-satellite + constellation), v2
+// SI internally unless the name says otherwise. Works in browser and node.
+(function (root) {
+'use strict';
+const SIGMA = 5.670374e-8, S0 = 1361, G0 = 9.80665, MU = 3.986004418e14, RE = 6371e3, YR = 3.15576e7, C = 2.998e8;
+const KB_EV = 8.617333e-5, R_GAS = 8.314, H_PL = 6.626e-34, Q_EARTH_IR = 237;
+
+// Working fluids. Liquid properties near operating temperature (approximate); Tb, M for Clausius–Clapeyron vapour pressure.
+const FLUIDS = {
+  ammonia: { name: 'Ammonia (NH3)', rho: 600, cp: 4750, hfg: 1.10e6, hcc: 1.37e6, mu: 1.3e-4, k: 0.47, Tmin: 200, Tmax: 395, Tb: 239.8, M: 0.01703, cu_ok: false, usd_kg: 3 , Pc: 113.3e5 , sigma: 0.016 },
+  water:   { name: 'Water', rho: 985, cp: 4180, hfg: 2.35e6, hcc: 2.26e6, mu: 5.0e-4, k: 0.64, Tmin: 278, Tmax: 420, Tb: 373.1, M: 0.01802, cu_ok: true, usd_kg: 1 , Pc: 220.6e5 , sigma: 0.066 },
+  pgw:     { name: 'Propylene glycol / water 50%', rho: 1030, cp: 3600, hfg: 0, hcc: 2.26e6, mu: 2.5e-3, k: 0.38, Tmin: 240, Tmax: 390, Tb: 379, M: 0.01802, cu_ok: true, usd_kg: 5 , Pc: 220.6e5 , sigma: 0.05 },
+  hfe:     { name: 'HFE / Galden-class dielectric', rho: 1480, cp: 1180, hfg: 1.12e5, hcc: 1.12e5, mu: 5.8e-4, k: 0.069, Tmin: 160, Tmax: 400, Tb: 334, M: 0.250, cu_ok: true, usd_kg: 120 , Pc: 22.3e5 , sigma: 0.012 },
+  r1234ze: { name: 'R-1234ze(E)', rho: 1080, cp: 1450, hfg: 1.50e5, hcc: 1.95e5, mu: 1.6e-4, k: 0.068, Tmin: 169, Tmax: 375, Tb: 254.2, M: 0.11404, cu_ok: true, usd_kg: 20, flam: 'A2L' , Pc: 36.4e5 , sigma: 0.006 },
+  r1233:   { name: 'R-1233zd(E)', rho: 1230, cp: 1250, hfg: 1.85e5, hcc: 1.94e5, mu: 3.4e-4, k: 0.08, Tmin: 200, Tmax: 430, Tb: 291.4, M: 0.1305, cu_ok: true, usd_kg: 30 , Pc: 35.7e5 , sigma: 0.01 },
+};
+const FIN_MATS = {
+  al:   { name: 'Aluminium 6061', k: 167, rho: 2700, usd_kg: 10 },
+  cfrp: { name: 'High-k pitch CFRP (K1100-class)', k: 450, rho: 1850, usd_kg: 400 },
+  apg:  { name: 'Encapsulated APG graphite', k: 1200, rho: 2300, usd_kg: 1500 },
+};
+const CP_MATS = { cu: { name: 'Copper', rho: 8960 }, al: { name: 'Aluminium', rho: 2700 } };
+
+// Thermosphere density, moderate solar activity (approx. NRLMSISE-class means), kg/m^3
+const RHO_TAB = [[300, 2.4e-11], [400, 3.0e-12], [500, 5.5e-13], [600, 1.3e-13], [700, 3.5e-14], [800, 1.1e-14], [900, 4.5e-15], [1000, 2.5e-15], [1200, 1.0e-15], [1500, 4.5e-16]];
+function atmRho(hkm) {
+  if (hkm <= RHO_TAB[0][0]) return RHO_TAB[0][1];
+  for (let i = 1; i < RHO_TAB.length; i++) {
+    const [h1, r1] = RHO_TAB[i - 1], [h2, r2] = RHO_TAB[i];
+    if (hkm <= h2) return Math.exp(Math.log(r1) + (Math.log(r2) - Math.log(r1)) * (hkm - h1) / (h2 - h1));
+  }
+  return RHO_TAB[RHO_TAB.length - 1][1];
+}
+// View factor from a flat plate to a sphere (Earth). H = r/RE.
+function F_vertical(H) { const s = Math.sqrt(H * H - 1); return (Math.atan(1 / s) - s / (H * H)) / Math.PI; } // plate normal ⟂ radial
+function F_nadir(H) { return 1 / (H * H); }                                                                  // plate facing nadir
+// Zuber/Kutateladze pool CHF (vapour density from ideal gas at Psat), W/m²; microchannel flow boiling typically exceeds this
+function kutateladze(fl, T) {
+  const P = psat(fl, T), rv = P * fl.M / (R_GAS * T), sigma = fl.sigma || 0.01;
+  return 0.131 * fl.hfg * Math.sqrt(rv) * Math.pow(sigma * 9.81 * (fl.rho - rv), 0.25);
+}
+function psat(fl, T) { return 101325 * Math.exp(fl.hcc * fl.M / R_GAS * (1 / fl.Tb - 1 / T)); }               // Clausius–Clapeyron
+
+const DEFAULTS = {
+  // Mission & orbit
+  P_IT_kW: 100, total_GW: 1, alt_km: 650, orbit: 'dawndusk', ecl_frac_override: -1, life_yr: 5,
+  ecl_strategy: 'throttle', dd_ecl_frac_avg: 0.02, dd_ecl_max_min: 20, dd_season_frac: 0.25,
+  // Compute & chip physics
+  compute_kg_per_kW: 5.0, power_density_kW_m3: 100, chip_TDP_W: 1000, IT_W_per_chip: 1400,
+  Tj_max_C: 90, R_coldplate_KW: 0.008, cp_fluid: 'r1234ze', cp_loop: 'twophase', dT_cp_K: 10, die_area_cm2: 16, wet_area_factor: 4, mc_Dh_mm: 0.3, mc_Nu: 6, Tj_ref_C: 90, leak_frac_ref: 0.10, leak_double_K: 25,
+  hbm_W_per_chip: 150, R_hbm_KW: 0.10, hbm_max_C: 95,
+  cp_mat: 'al', pkg_side_mm: 80, cp_thick_mm: 12, cp_solidity: 0.6, cp_manifold_factor: 1.5,
+  // Power
+  eta_cell: 0.30, packing: 0.90, tempco_rel: -0.0020, degr_per_yr: 0.010, pointing: 0.98,
+  array_alpha: 0.92, array_eps_front: 0.85, array_eps_back: 0.85,
+  blanket_kg_m2: 0.6, n_sa_wings: 2, sa_wing_width_m: 8, sa_sun_tilt_deg: 15, wing_mech_kg: 15,
+  pmad_eff: 0.95, pmad_kg_per_kW: 1.5, bus_voltage_V: 300, harness_loss_frac: 0.01, conductor: 'al', insulation_factor: 1.5, max_array_V: 400,
+  batt_Wh_kg: 180, batt_N_ref: 2000, batt_k: 2.0, batt_DoD_max: 0.8, batt_rt_eff: 0.92, batt_min_kWh: 1.0,
+  // Thermal: coolant loop
+  loop: 'single', fluid: 'ammonia', dT_loop: 15, dT_hx: 5, dP_coldplate_kPa: 60, pump_eff: 0.5,
+  tube_ID_mm: 6, tube_pitch_m: 0.12, tube_run_m: 4, plumbing_factor: 1.6, coldplate_L_per_kW: 0.15,
+  pump_kg_fixed: 4, pump_kg_per_kW_heat: 0.04, h_cond_2ph: 6000, x_exit_2ph: 0.85,
+  tube_min_wall_mm: 0.3, tube_yield_MPa: 240, burst_factor: 4, press_margin: 1.2,
+  // MMOD (tube ballistic limit)
+  pnp_target: 0.95, mmod_F1mm: 5e-4, mmod_slope: 2.6, mmod_v_kms: 10, bumper_factor: 3,
+  // Radiator & heat pump
+  eps: 0.90, alpha_s: 0.15, sides: 2, rad_orient: 'ram', F_earth_override: -1, albedo: 0.30, albedo_illum: 0.30, sun_cos_on_rad: 0.0,
+  fin_mat: 'al', fin_t_mm: 0.5, core_kg_m2: 0.6, rad_hinge_frac: 0.06, n_rad_wings: 2, rad_wing_width_m: 6, rad_panel_thick_m: 0.03,
+  hp_lift_K: 0, hp_carnot_frac: 0.5, hp_kg_per_kWe: 3.0,
+  // Deployable structure
+  f_min_Hz: 0.10, boom_D_m: 0.30, boom_E_GPa: 120, boom_rho: 1600, boom_tmin_mm: 0.5, booms_per_wing: 2,
+  // Radiation
+  tid_tol_krad: 2.0, rdm: 2.0, dose_e_rad_yr: 2.0e4, lam_e_gcm2: 0.25, dose_p_rad_yr: 100, lam_p_gcm2: 15, rad_alt_exp: 2.5, shield_min_g_cm2: 0.3,
+  // ADCS
+  cp_offset_frac: 0.02, gg_sin2theta: 0.5, H_margin: 1.5, wheel_Nms_per_kg: 8, wheel_W_fixed: 10, wheel_W_per_Nms: 0.05, mtq_Am2_per_kg: 40, mtq_W_per_Am2: 0.02,
+  adcs_kg_fixed: 8, adcs_W_fixed: 30,
+  // Avionics
+  avionics_kg: 25, avionics_W: 150,
+  // Comms: optical link physics
+  isl_Gbps_per_kW: 50, isl_range_km: 1, isl_lambda_nm: 1550, isl_aperture_cm: 5, isl_tx_W: 1, isl_ppb: 300, isl_optics_eff: 0.3,
+  isl_channels: 8, isl_ch_Gbps: 100, isl_min_terms: 4, isl_kg_fixed: 6, isl_kg_per_m2_ap: 400, isl_W_fixed: 60, isl_W_per_ch: 7, isl_wallplug: 0.2,
+  gnd_term_kg: 15, gnd_term_W: 200,
+  // Propulsion & orbit maintenance
+  Cd: 2.2, rho_mean_factor: 1.0, rho_peak_factor: 3.0, isp_s: 1500, thr_eff: 0.50, thr_W_min: 200, thr_kg_fixed: 5, thr_kg_per_kW: 6,
+  tank_frac: 0.10, ca_dv_per_yr: 10, deorbit_perigee_km: 200,
+  // System
+  core_struct_frac: 0.12, signal_harness_frac: 0.015, margin: 0.15, max_area_m2: 6000,
+  // Launch
+  launch_usd_kg: 500, launch_payload_t: 100, fairing_m3: 600, bus_vol_factor: 2.0, sa_stow_m: 0.004, stow_pack_factor: 1.4,
+  launch_park_km: 300, upper_isp_s: 380,
+  // Cost & reliability
+  compute_usd_per_kW: 25000, space_premium: 0.10, bus_usd_kg: 1000, ops_usd_sat_yr: 20000,
+  afr_compute: 0.05, Ea_eV: 0.7, afr_thermal_frac: 0.5, afr_bus: 0.02, afr_cyc_ref: 0.01, cyc_ref_per_yr: 5000, dT_cyc_ref_K: 40, cm_exp: 2.0,
+  cost_mode: 'bottomup', ref_qty: 1000, learning_rate: 0.90,
+  cell_usd_W: 2.0, array_usd_m2: 150, wing_usd: 20000, boom_usd_kg: 300,
+  pmad_usd_W: 0.5, batt_usd_kWh: 500,
+  rad_fab_usd_m2: 200, coat_usd_m2_side: 50, tube_usd_m: 30, panel_area_m2: 10, panel_hinge_usd: 5000,
+  pump_usd_fixed: 20000, pump_usd_per_kW: 200, hp_usd_kWe: 2000,
+  shield_usd_kg: 15, struct_usd_kg: 150, harness_usd_kg: 300,
+  adcs_usd_fixed: 30000, wheel_usd_per_Nms: 500, mtq_usd_per_Am2: 50, avionics_usd: 60000,
+  isl_usd_fixed: 40000, isl_usd_per_ch: 5000, gnd_term_usd: 40000,
+  thr_usd_fixed: 30000, thr_usd_W: 20, prop_usd_kg: 500,
+  ait_usd_fixed: 100000, ait_frac: 0.10, cost_reserve: 0.15,
+  // Terrestrial comparison
+  gnd_facility_usd_kW: 12000, gnd_facility_life_yr: 15, gnd_pue: 1.25, gnd_usd_kWh: 0.07, gnd_avail: 0.99,
+  // Terrestrial siting, permitting & schedule
+  gnd_power: 'grid', gnd_permit_months: 12, gnd_build_months: 22, gnd_interconnect_months: 48, gnd_turbine_months: 36, gnd_ramp_months: 12,
+  gnd_p_block: 0.30, gnd_block_delay_months: 24, gnd_dev_usd_kW: 500,
+  gnd_btm_usd_kWh: 0.10, gnd_btm_capex_usd_kW: 2000,
+  gnd_wue_L_kWh: 1.0, gnd_land_acres_MW: 0.5, gnd_grid_kgCO2_kWh: 0.37, gnd_btm_kgCO2_kWh: 0.45,
+  // Space schedule
+  sp_license_months: 18, sp_lead_months: 18, sp_slip_months: 12, launch_cadence_yr: 25, launch_tCO2: 2500,
+  // Finance
+  value_usd_kWyr: 12000, wacc: 0.10, allow_toxic_in_bay: false, hx_min_K: 3,
+  objective: 'cost',
+};
+
+function hohmannDv(r1, r2) {
+  const at = (r1 + r2) / 2;
+  return Math.abs(Math.sqrt(MU / r1) * (Math.sqrt(r2 / at) - 1)) + Math.abs(Math.sqrt(MU / r2) * (1 - Math.sqrt(r1 / at)));
+}
+function radiatorArea(Q, T_in, T_out, isothermal, qAbs, emitCoef) {
+  if (isothermal || T_in - T_out < 0.05) {
+    const net = emitCoef * Math.pow(T_in, 4) - qAbs;
+    return net <= 0 ? Infinity : Q / net;
+  }
+  const n = 120, dT = (T_in - T_out) / n, mcp = Q / (T_in - T_out);
+  let A = 0;
+  for (let i = 0; i < n; i++) {
+    const T = T_out + (i + 0.5) * dT, net = emitCoef * Math.pow(T, 4) - qAbs;
+    if (net <= 0) return Infinity;
+    A += mcp * dT / net;
+  }
+  return A;
+}
+// Cantilevered deployable wing on booms: size boom wall so the first bending mode ≥ f_min
+function boomSize(m_wing_payload, L, p) {
+  if (L <= 0) return { m: 0, a: 0, ok: true, f: Infinity };
+  const r = p.boom_D_m / 2, E = p.boom_E_GPa * 1e9, rho = p.boom_rho;
+  const k = Math.pow(2 * Math.PI * p.f_min_Hz / 3.516, 2);             // EI = k m' L^4 for a uniform cantilever
+  const mw = m_wing_payload / L / p.booms_per_wing;                    // distributed wing mass per boom, kg/m
+  const a = k * Math.pow(L, 4) * 2 * rho / (E * r * r);                 // m'_boom = a (m'_wing + m'_boom)
+  const mb_min = rho * 2 * Math.PI * r * p.boom_tmin_mm / 1e3;
+  const ok = a < 0.9, ae = Math.min(a, 0.9);   // beyond a≈0.9 the boom cannot carry itself: flag, keep mass finite for the solver
+  const mb = Math.max(ae * mw / (1 - ae), mb_min);
+  const EI = E * Math.PI * r ** 3 * (mb / (rho * 2 * Math.PI * r));
+  const f = 3.516 / (2 * Math.PI) * Math.sqrt(EI / ((mw + mb) * Math.pow(L, 4)));
+  return { m: mb * L * p.booms_per_wing, a, ok, f };
+}
+
+function evaluate(pin) {
+  const p = Object.assign({}, DEFAULTS, pin);
+  const fl = FLUIDS[p.fluid], fm = FIN_MATS[p.fin_mat], cpm = CP_MATS[p.cp_mat] || CP_MATS.al;
+  const twoPhase = p.loop === 'twophase' && fl.hfg > 0;
+  const warn = [], viol = [];
+  const a = RE + p.alt_km * 1e3, H = a / RE, v = Math.sqrt(MU / a), period = 2 * Math.PI * Math.sqrt(a ** 3 / MU);
+  const life = p.life_yr, orbits_yr = YR / period;
+
+  // --- Eclipse geometry & strategy ---
+  let f_avg, t_max, cyc_yr;
+  if (p.ecl_frac_override >= 0) { f_avg = p.ecl_frac_override; t_max = f_avg * period; cyc_yr = f_avg > 0 ? orbits_yr : 0; }
+  else if (p.orbit === 'dawndusk') { f_avg = p.dd_ecl_frac_avg; t_max = p.dd_ecl_max_min * 60; cyc_yr = orbits_yr * p.dd_season_frac; }
+  else { f_avg = Math.asin(1 / H) / Math.PI; t_max = f_avg * period; cyc_yr = orbits_yr; }
+  const f_max = Math.min(0.6, t_max / period);
+  const ride = p.ecl_strategy === 'ride';
+  const duty = ride ? 1 : 1 - f_avg;   // fraction of time compute runs
+
+  // --- Chip physics: leakage & junction chain ---
+  const Tj = p.Tj_max_C + 273.15, Tref = p.Tj_ref_C + 273.15;
+  const leak = p.leak_frac_ref * Math.pow(2, (p.Tj_max_C - p.Tj_ref_C) / p.leak_double_K);
+  const pw = 1 - p.leak_frac_ref + leak;                 // electrical power per unit of work, relative to reference temperature
+  const P_IT_ref = p.P_IT_kW * 1e3;                      // "useful" IT power at reference temperature (sets chip count, compute $ & mass)
+  const P_IT = P_IT_ref * pw;                            // actual electrical draw at design junction temperature
+  const chipQ = p.chip_TDP_W * pw;
+  // Cold-plate loop fluid: same as radiator loop, or a separate inner loop behind the intermediate HX
+  const sepInner = p.cp_fluid !== 'same' && !!FLUIDS[p.cp_fluid] && p.cp_fluid !== p.fluid;
+  const fin_ = sepInner ? FLUIDS[p.cp_fluid] : fl;
+  const innerTwo = sepInner ? (p.cp_loop === 'twophase' && fin_.hfg > 0) : twoPhase;
+  // Junction-to-coolant resistance = conduction (TIM, lid, base: input) + convection (fluid physics)
+  const A_wet = p.die_area_cm2 * 1e-4 * p.wet_area_factor;
+  const q_wet = chipQ / A_wet;
+  let T_cool = Tj - 20, h_cp = 0, R_conv = 0, dT_jc = 0;
+  for (let i = 0; i < 6; i++) {
+    if (innerTwo) {   // Cooper nucleate-boiling correlation (q in W/m², M in g/mol)
+      const pr = Math.min(0.9, Math.max(1e-4, psat(fin_, T_cool) / fin_.Pc));
+      h_cp = 55 * Math.pow(pr, 0.12) * Math.pow(-Math.log10(pr), -0.55) * Math.pow(fin_.M * 1000, -0.5) * Math.pow(q_wet, 0.67);
+    } else {          // laminar developed microchannel flow
+      h_cp = p.mc_Nu * fin_.k / (p.mc_Dh_mm / 1e3);
+    }
+    R_conv = 1 / (h_cp * A_wet);
+    dT_jc = (p.R_coldplate_KW + R_conv) * chipQ;
+    T_cool = Tj - dT_jc;
+  }
+  const R_cp_total = p.R_coldplate_KW + R_conv;
+  const T_hot = Tj - dT_jc;
+  const T_hbm = T_hot + p.R_hbm_KW * p.hbm_W_per_chip;
+  const runaway = chipQ * leak / pw * Math.LN2 / p.leak_double_K * R_cp_total; // dP/dT · R loop gain
+  const dT_hx_eff = sepInner ? Math.max(p.dT_hx, p.hx_min_K) : p.dT_hx;   // two separate loops always need a real HX approach
+  let T_rin = T_hot - dT_hx_eff;
+  let T_rout = twoPhase ? T_rin : T_rin - p.dT_loop;
+  const lift = Math.max(0, p.hp_lift_K);
+  const T_evap = (T_rin + T_rout) / 2, T_cond = T_evap + lift;
+  const COP = lift > 0 ? p.hp_carnot_frac * T_evap / lift : Infinity;
+
+  // --- Reliability physics ---
+  const acc = Math.exp(p.Ea_eV / KB_EV * (1 / Tref - 1 / Tj));
+  const lam_ref = -Math.log(1 - p.afr_compute);
+  const dT_cyc = ride ? 0 : dT_jc + 10;                  // junction swing when compute throttles in eclipse
+  const lam_cyc = cyc_yr > 0 && dT_cyc > 0 ? p.afr_cyc_ref * (cyc_yr / p.cyc_ref_per_yr) * Math.pow(dT_cyc / p.dT_cyc_ref_K, p.cm_exp) : 0;
+  const lam_c = lam_ref * (p.afr_thermal_frac * acc + 1 - p.afr_thermal_frac) + lam_cyc;
+  const afr_eff = 1 - Math.exp(-lam_c);
+
+  // --- Compute enclosure, cold plates, shielding (dose–depth) ---
+  const n_chips = P_IT_ref / p.IT_W_per_chip;
+  const V_enc = p.P_IT_kW / p.power_density_kW_m3, s_enc = Math.cbrt(V_enc), A_enc = 6 * s_enc * s_enc;
+  const m_compute = p.compute_kg_per_kW * p.P_IT_kW;
+  const m_coldplate = n_chips * (p.pkg_side_mm / 1e3) ** 2 * (p.cp_thick_mm / 1e3) * cpm.rho * p.cp_solidity * p.cp_manifold_factor;
+  const altF = Math.pow(p.alt_km / 650, p.rad_alt_exp);
+  const doseRate = x => altF * (p.dose_e_rad_yr * Math.exp(-x / p.lam_e_gcm2) + p.dose_p_rad_yr * Math.exp(-x / p.lam_p_gcm2));
+  const doseLimit = p.tid_tol_krad * 1000 / (p.rdm * life);
+  let x_req;
+  if (doseRate(0) <= doseLimit) x_req = 0;
+  else if (doseRate(40) > doseLimit) { x_req = 40; viol.push('Radiation: TID tolerance cannot be met with < 40 g/cm² shielding'); }
+  else { let lo = 0, hi = 40; for (let i = 0; i < 50; i++) { const mid = (lo + hi) / 2; if (doseRate(mid) > doseLimit) lo = mid; else hi = mid; } x_req = hi; }
+  const shield_gcm2 = Math.max(p.shield_min_g_cm2, x_req);
+  const m_shield = shield_gcm2 * 10 * A_enc;
+  const mission_dose = doseRate(shield_gcm2) * life;
+
+  // --- Comms: optical link budget ---
+  const lam = p.isl_lambda_nm * 1e-9, Dap = p.isl_aperture_cm / 100, rng = p.isl_range_km * 1e3;
+  const G = (Math.PI * Dap / lam) ** 2, Lfs = (lam / (4 * Math.PI * rng)) ** 2;
+  const P_rx = Math.min(p.isl_tx_W * G * G * Lfs, p.isl_tx_W) * p.isl_optics_eff;
+  const R_link = P_rx / (H_PL * C / lam * p.isl_ppb);
+  const cap_term = Math.min(R_link, p.isl_channels * p.isl_ch_Gbps * 1e9);
+  const isl_bps = p.isl_Gbps_per_kW * p.P_IT_kW * 1e9;
+  const n_term = Math.max(p.isl_min_terms, Math.ceil(isl_bps / cap_term));
+  const ch_used = Math.min(p.isl_channels, Math.ceil(isl_bps / n_term / (p.isl_ch_Gbps * 1e9)));
+  const m_term = p.isl_kg_fixed + p.isl_kg_per_m2_ap * Dap * Dap;
+  const P_term = p.isl_W_fixed + p.isl_W_per_ch * ch_used + p.isl_tx_W / p.isl_wallplug;
+  const m_comms = n_term * m_term + p.gnd_term_kg, P_comms = n_term * P_term + p.gnd_term_W;
+
+  // --- Battery depth of discharge from cycle life ---
+  const cycles = Math.max(1, cyc_yr * life);
+  const DoD = Math.min(p.batt_DoD_max, Math.pow(p.batt_N_ref / cycles, 1 / p.batt_k));
+
+  // --- View factors ---
+  const Fv = F_vertical(H), Fn = F_nadir(H);
+  let F_sides;
+  if (p.F_earth_override >= 0) F_sides = Array(p.sides).fill(p.F_earth_override);
+  else if (p.rad_orient === 'nadir') F_sides = p.sides >= 2 ? [Fn, 0] : [Fn];
+  else F_sides = Array(p.sides).fill(Fv);
+  const qAbs = F_sides.reduce((s, F) => s + p.eps * F * Q_EARTH_IR + p.alpha_s * F * p.albedo * S0 * p.albedo_illum, 0) + p.alpha_s * S0 * p.sun_cos_on_rad;
+
+  // --- Solar array performance with energy-balance temperature ---
+  const degr = 1 - Math.min(0.99, p.degr_per_yr * altF) ;
+  const eol = Math.pow(degr, life);
+  const S_inc = S0 * p.pointing;
+  let T_arr = 330, eta_op = 0;
+  for (let i = 0; i < 6; i++) {
+    eta_op = p.eta_cell * (1 + p.tempco_rel * (T_arr - 301.15)) * p.packing;
+    const qin = p.array_alpha * S_inc - eta_op * S_inc + (p.array_eps_front + p.array_eps_back) * Fv * Q_EARTH_IR + p.array_alpha * Fv * p.albedo * S0 * p.albedo_illum;
+    T_arr = Math.pow(qin / ((p.array_eps_front + p.array_eps_back) * SIGMA), 0.25);
+  }
+  const q_array = S_inc * eta_op * eol;
+
+  // --- Coupled fixed point ---
+  const fl_cp = fl, d = p.tube_ID_mm / 1e3, t_fin = p.fin_t_mm / 1e3;
+  let P_pump = 0.01 * P_IT, P_thr = p.thr_W_min, P_adcs = 100, W_hp = 0, m_dry = 20 * p.P_IT_kW, dT_film = 0, tw = 1e-3;
+  let r = {};
+  for (let it = 0; it < 60; it++) {
+    const P_house = P_pump + W_hp + P_adcs + p.avionics_W + P_comms + P_thr;
+    const P_loads = P_IT + P_house;
+    const P_bus_in = P_loads / p.pmad_eff;
+    const P_gen = P_bus_in / (1 - p.harness_loss_frac);
+    const P_ecl = ride ? P_loads : P_house;              // load carried by battery through eclipse
+    const P_array = P_gen + (P_ecl / p.pmad_eff) * (f_max / Math.max(1e-6, 1 - f_max)) / p.batt_rt_eff;
+    const A_sa = P_array / q_array;
+
+    const Q_cold = P_bus_in - W_hp - P_thr * p.thr_eff;
+    const Q_rej = Q_cold + W_hp;
+    W_hp = lift > 0 ? Q_cold / COP : 0;
+
+    // radiator
+    const T_surf_ref = (lift > 0 ? T_cond : (T_rin + T_rout) / 2) - dT_film;
+    const Lf = Math.max(1e-4, (p.tube_pitch_m - d - 2 * tw) / 2);
+    const mL = Math.sqrt(4 * p.eps * SIGMA * T_surf_ref ** 3 / (fm.k * t_fin)) * Lf;
+    const eta_fin_raw = Math.tanh(mL) / mL;
+    const eta_fin = ((d + 2 * tw) + 2 * Lf * eta_fin_raw) / p.tube_pitch_m;
+    const emitCoef = p.sides * eta_fin * p.eps * SIGMA;
+    const A_rad = lift > 0 ? radiatorArea(Q_rej, T_cond - dT_film, T_cond - dT_film, true, qAbs, emitCoef)
+                           : radiatorArea(Q_rej, T_rin - dT_film, T_rout - dT_film, twoPhase, qAbs, emitCoef);
+    if (!isFinite(m_dry) || m_dry > 1e8) { r = { infeasible: 'Coupled mass/power loop diverges: deployables too long to stiffen and to control. Add wings, widen them, or use a smaller satellite.' }; break; }
+    if (!isFinite(A_rad)) { r = { infeasible: 'Radiator cannot reject heat: absorbed environment flux exceeds emission at this temperature.' }; break; }
+
+    // hydraulics
+    const mdot = twoPhase ? Q_cold / (fl.hfg * p.x_exit_2ph) : Q_cold / (fl.cp * p.dT_loop);
+    const mdot_in = sepInner ? (innerTwo ? Q_cold / (fin_.hfg * p.x_exit_2ph) : Q_cold / (fin_.cp * p.dT_cp_K)) : 0;
+    const Vdot = mdot / fl.rho;
+    const L_tube = A_rad / p.tube_pitch_m, n_par = Math.max(1, L_tube / p.tube_run_m);
+    const A_x = Math.PI * d * d / 4, vel = Vdot / n_par / A_x;
+    const Re = fl.rho * vel * d / fl.mu, Pr = fl.mu * fl.cp / fl.k;
+    const f = Re < 2300 ? 64 / Math.max(Re, 1) : 0.316 * Math.pow(Re, -0.25);
+    const dP_rad = (twoPhase ? 2 : 1) * f * (p.tube_run_m / d) * fl.rho * vel * vel / 2;
+    const dP_cp = p.dP_coldplate_kPa * 1e3 * (sepInner ? 0 : 1);
+    const dP_tot = (dP_rad + dP_cp) * 1.3;
+    const P_pump_in = sepInner ? (mdot_in / fin_.rho) * p.dP_coldplate_kPa * 1e3 * (innerTwo ? 2 : 1) * 1.3 / p.pump_eff : 0;
+    P_pump = Vdot * dP_tot / p.pump_eff + P_pump_in;
+    const Nu = Re < 2300 ? 4.36 : 0.023 * Math.pow(Re, 0.8) * Math.pow(Pr, 0.4);
+    const h_in = twoPhase ? p.h_cond_2ph : Nu * fl.k / d;
+    const q_wall = (Q_rej / A_rad) * p.tube_pitch_m / (Math.PI * d);
+    dT_film = 0.5 * dT_film + 0.5 * (q_wall / h_in);
+
+    // tube wall: pressure containment vs MMOD ballistic limit vs minimum gauge
+    const T_max_loop = lift > 0 ? T_cond : T_rin;
+    const P_op = Math.max(2e5, psat(fl, T_max_loop) * p.press_margin);
+    const t_press = p.burst_factor * P_op * (d / 2) / (p.tube_yield_MPa * 1e6);
+    const A_vuln = L_tube * (d + 2 * tw) * 2;
+    const F_req = -Math.log(p.pnp_target) / (A_vuln * life);
+    const dcrit_cm = 0.1 * Math.pow(F_req / p.mmod_F1mm, -1 / p.mmod_slope);
+    const vn_ratio = (p.mmod_v_kms * Math.SQRT1_2) / 5.1;
+    const t_mmod = 0.01 * 1.8 * 5.24 * Math.pow(dcrit_cm, 19 / 18) * Math.pow(95, -0.25) * Math.pow(vn_ratio, 2 / 3) / p.bumper_factor;
+    const tw_new = Math.max(p.tube_min_wall_mm / 1e3, t_press, t_mmod);
+    const tw_driver = tw_new === t_mmod ? 'MMOD' : tw_new === t_press ? 'pressure' : 'min gauge';
+    tw = 0.5 * tw + 0.5 * tw_new;
+
+    // masses: thermal
+    const vol_rad = A_x * L_tube, vol_cp = p.coldplate_L_per_kW / 1e3 * p.P_IT_kW;
+    const m_fluid = sepInner
+      ? vol_rad * p.plumbing_factor * fl.rho * (twoPhase ? 0.55 : 1) + vol_cp * p.plumbing_factor * fin_.rho * (innerTwo ? 0.55 : 1)
+      : (vol_rad + vol_cp) * p.plumbing_factor * fl.rho * (twoPhase ? 0.55 : 1);
+    const m_facesheet = 2 * fm.rho * t_fin * A_rad;
+    const m_tubes = 2700 * Math.PI * (d + tw) * tw / p.tube_pitch_m * A_rad;
+    const m_rad_panel = m_facesheet + m_tubes + p.core_kg_m2 * A_rad;
+    const m_rad_hinge = m_rad_panel * p.rad_hinge_frac;
+    const m_pump = p.pump_kg_fixed + p.pump_kg_per_kW_heat * Q_cold / 1e3;
+    const m_hp = W_hp / 1e3 * p.hp_kg_per_kWe;
+    // power
+    const m_blanket = A_sa * p.blanket_kg_m2;
+    const m_pmad = p.pmad_kg_per_kW * P_bus_in / 1e3;
+    const E_batt = Math.max(p.batt_min_kWh * 3.6e6, P_ecl * t_max / (DoD * Math.sqrt(p.batt_rt_eff)));
+    const m_batt = E_batt / 3600 / p.batt_Wh_kg;
+
+    // deployables: geometry and stiffness-driven booms
+    const r0 = s_enc / 2 + 1;
+    const L_sa = A_sa / p.n_sa_wings / p.sa_wing_width_m;
+    const L_rad = A_rad / p.n_rad_wings / p.rad_wing_width_m;
+    const bs = boomSize((m_blanket) / p.n_sa_wings, L_sa, p);
+    const br = boomSize((m_rad_panel + m_rad_hinge + m_fluid * vol_rad / Math.max(1e-9, vol_rad + vol_cp)) / p.n_rad_wings, L_rad, p);
+    const m_boom_sa = bs.m * p.n_sa_wings, m_boom_rad = br.m * p.n_rad_wings;
+    const m_sa_mech = p.wing_mech_kg * p.n_sa_wings, m_rad_mech = p.wing_mech_kg * p.n_rad_wings;
+    const m_array = m_blanket + m_boom_sa + m_sa_mech;
+    const m_rad = m_rad_panel + m_rad_hinge + m_boom_rad + m_rad_mech;
+
+    // power harness from I²R budget: m = ρm ρe L² P / (f V²)
+    const cond = p.conductor === 'cu' ? { rm: 8960, re: 1.72e-8 } : { rm: 2700, re: 2.82e-8 };
+    const L_rt = 2 * (L_sa + r0 + 2);
+    const m_pharness = cond.rm * cond.re * L_rt * L_rt * P_gen / (p.harness_loss_frac * p.bus_voltage_V ** 2) * p.insulation_factor;
+
+    // orbit environment, drag & propulsion
+    const rho = atmRho(p.alt_km);
+    const tilt = Math.sin(p.sa_sun_tilt_deg * Math.PI / 180);
+    const A_drag = A_sa * tilt + (p.rad_orient === 'ram' ? A_rad : A_rad * 0.035) + s_enc * s_enc;
+    const F_drag = 0.5 * rho * p.rho_mean_factor * v * v * p.Cd * A_drag;
+    const F_drag_peak = F_drag / p.rho_mean_factor * p.rho_peak_factor;
+    const F_srp = S0 / C * 1.3 * A_sa;
+    const dv_drag_yr = F_drag / m_dry * YR;
+    const r_p = RE + p.deorbit_perigee_km * 1e3;
+    const dv_deorbit = Math.sqrt(MU / a) * (1 - Math.sqrt(2 * r_p / (a + r_p)));
+    const dv_tot = (dv_drag_yr + p.ca_dv_per_yr) * life + dv_deorbit;
+    P_thr = Math.max(p.thr_W_min, F_drag_peak * p.isp_s * G0 / (2 * p.thr_eff));
+    const m_thr = p.thr_kg_fixed + p.thr_kg_per_kW * P_thr / 1e3;
+
+    // ADCS: gravity-gradient, solar-pressure and aero torques -> momentum -> wheels & torquers
+    const Iw = (m, L) => m * (L * L / 3 + L * r0 + r0 * r0);
+    const I_sa = p.n_sa_wings * Iw(m_array / p.n_sa_wings, L_sa), I_rad = p.n_rad_wings * Iw(m_rad / p.n_rad_wings, L_rad);
+    const I_max = Math.max(I_sa, I_rad) + 0.1 * m_dry * s_enc * s_enc;
+    const tau_gg = 1.5 * MU / a ** 3 * I_max * p.gg_sin2theta;
+    const tau_srp = F_srp * p.cp_offset_frac * L_sa;
+    const tau_aero = F_drag_peak * p.cp_offset_frac * Math.max(L_sa, L_rad);
+    const H_req = p.H_margin * (tau_gg * period / (4 * Math.PI) + (tau_srp + tau_aero) * period / 2);
+    const m_wheels = 4 * Math.max(1, H_req / 2 / p.wheel_Nms_per_kg);
+    const B = 3.0e-5 * Math.pow(RE / a, 3);
+    const D_mtq = (tau_srp + tau_aero) / (0.5 * B);
+    const m_mtq = 3 * Math.max(0.5, D_mtq / p.mtq_Am2_per_kg);
+    const m_adcs = p.adcs_kg_fixed + m_wheels + m_mtq;
+    P_adcs = p.adcs_W_fixed + 4 * (p.wheel_W_fixed + p.wheel_W_per_Nms * H_req / 2) + 3 * D_mtq * p.mtq_W_per_Am2;
+
+    const core = { 'Compute boards': m_compute, 'Cold plates': m_coldplate, 'Radiation shield': m_shield, 'PMAD': m_pmad, 'Battery': m_batt,
+      'Coolant inventory': m_fluid, 'Pumps & accumulators': m_pump, 'Heat pump': m_hp, 'ADCS': m_adcs, 'Avionics': p.avionics_kg,
+      'Comms (ISL + ground)': m_comms, 'Propulsion hardware': m_thr };
+    const m_core = Object.values(core).reduce((s, x) => s + x, 0);
+    const sub = Object.assign({}, core, {
+      'Solar array blanket': m_blanket, 'Array booms & mechanisms': m_boom_sa + m_sa_mech,
+      'Radiator panels': m_rad_panel + m_rad_hinge, 'Radiator booms & mechanisms': m_boom_rad + m_rad_mech,
+      'Core structure': m_core * p.core_struct_frac, 'Power harness': m_pharness,
+    });
+    const m_sub_all = Object.values(sub).reduce((s, x) => s + x, 0);
+    sub['Signal harness'] = m_sub_all * p.signal_harness_frac;
+    const m_basic = m_sub_all + sub['Signal harness'];
+    sub['System margin'] = m_basic * p.margin;
+    const m_dry_new = m_basic * (1 + p.margin);
+    const m_prop = m_dry_new * (Math.exp(dv_tot / (p.isp_s * G0)) - 1);
+    sub['Propellant'] = m_prop; sub['Propellant tankage'] = m_prop * p.tank_frac;
+    const m_wet = m_dry_new + m_prop * (1 + p.tank_frac);
+    const conv = Math.abs(m_dry_new - m_dry) / m_dry < 1e-7 && Math.abs(tw - tw_new) < 1e-7;
+    m_dry = m_dry_new;
+
+    r = {
+      p, twoPhase, H, f_avg, f_max, t_max, duty, period, v, cyc_yr, DoD, Tj, dT_jc, T_hot, T_hbm, T_rin, T_rout, T_cond, lift, COP, W_hp, dT_film,
+      sepInner: !!sepInner, dT_hx_eff, cp_fluid_name: fin_.name, innerTwo, h_cp, R_conv, R_cp_total, q_wet, A_wet, q_chf: innerTwo ? kutateladze(fin_, T_hot) * p.wet_area_factor * 0.5 : Infinity, mdot_in,
+      leak, pw, runaway, acc, lam_cyc, afr_eff, dT_cyc, P_IT_ref, P_IT, P_house, P_loads, P_bus_in, P_gen, P_array, P_pump, P_thr, P_adcs, P_comms, Q_cold, Q_rej,
+      T_arr, eta_op, q_array, eol, A_sa, A_rad, A_tot: A_sa + A_rad, qAbs, Fv, Fn, F_sides, eta_fin, eta_fin_raw,
+      panel_kg_m2: m_rad_panel / A_rad, m_facesheet, m_tubes, tw, tw_driver, t_press, t_mmod, P_op, dcrit_cm,
+      mdot, Vdot, vel, Re, dP_tot, h_in, n_par, L_tube, vol_fluid: (vol_rad + vol_cp) * p.plumbing_factor, m_fluid,
+      E_batt_kWh: E_batt / 3.6e6, n_chips, n_term, ch_used, cap_term, R_link, isl_Gbps: isl_bps / 1e9, m_term, P_term, V_enc, A_enc, s_enc,
+      shield_gcm2, x_req, mission_dose, altF,
+      L_sa, L_rad, bs, br, m_boom_sa, m_boom_rad, m_pharness, I_max, tau_gg, tau_srp, tau_aero, H_req, D_mtq, m_wheels, m_mtq,
+      rho, A_drag, F_drag, F_drag_peak, F_srp, dv_drag_yr, dv_deorbit, dv_tot, m_prop,
+      sub, m_dry, m_wet, conv, iters: it + 1, q_rad_net: Q_rej / A_rad, m_core,
+    };
+    if (conv && it > 3) break;
+  }
+  if (r.infeasible) return { infeasible: r.infeasible, p, objective: Infinity };
+
+  // --- Checks / constraints ---
+  r.viol = viol; r.warn = warn;
+  if (r.sepInner) {
+    const fi = FLUIDS[p.cp_fluid];
+    if (r.T_hot > fi.Tmax) viol.push(`Cold-plate coolant above ${fi.name} critical/limit temperature`);
+    if (r.T_hot - (r.innerTwo ? 0 : p.dT_cp_K) < fi.Tmin) viol.push(`Cold-plate coolant below ${fi.name} freeze/limit`);
+  }
+  if (r.cp_fluid_name === FLUIDS.ammonia.name && !p.allow_toxic_in_bay) viol.push('Ammonia in the electronics bay (set an intermediate HX with a safe cold-plate fluid, or allow it)');
+  if (r.T_rout < fl.Tmin) viol.push(`Coolant below ${fl.name} freeze/limit (${(fl.Tmin - 273.15).toFixed(0)} °C)`);
+  if ((r.lift > 0 ? r.T_cond : r.T_rin) > fl.Tmax) viol.push(`Coolant above ${fl.name} critical/limit temperature`);
+  if (r.T_hbm - 273.15 > p.hbm_max_C) viol.push(`HBM at ${(r.T_hbm - 273.15).toFixed(0)} °C exceeds ${p.hbm_max_C} °C limit`);
+  if (r.runaway >= 0.5) viol.push('Thermal runaway risk: leakage–temperature loop gain ≥ 0.5');
+  if (!fin_.cu_ok && p.cp_mat === 'cu') viol.push(`${fin_.name} in copper cold plates: chemically incompatible`);
+  if (fin_ === FLUIDS.ammonia) warn.push('Ammonia in the cold plates puts a toxic, electrically conductive, ~20–35 bar fluid in the electronics bay: a leak is not survivable.');
+  if (p.cp_loop === 'twophase' && sepInner && !(fin_.hfg > 0)) warn.push('Cold-plate fluid has no two-phase data; modelled single-phase.');
+  if (r.innerTwo && r.q_wet > 0.8 * r.q_chf) viol.push(`Cold-plate heat flux ${(r.q_wet/1e3).toFixed(0)} kW/m² is above 80% of estimated CHF ${(r.q_chf/1e3).toFixed(0)} kW/m²`);
+  if (!r.bs.ok || !r.br.ok) viol.push('Deployable wing too long to reach the minimum structural frequency: widen wings, add wings, or increase boom diameter');
+  if (p.bus_voltage_V > p.max_array_V) viol.push(`Bus voltage ${p.bus_voltage_V} V above ${p.max_array_V} V plasma-arcing limit`);
+  else if (p.bus_voltage_V > 160) warn.push('Array voltage above 160 V in LEO plasma needs arc mitigation (ISS heritage is 160 V).');
+  if (p.loop === 'twophase' && !(fl.hfg > 0)) warn.push('Selected fluid is not used two-phase; modelled as single-phase.');
+  if (fl.flam) warn.push(`${fl.name} is mildly flammable (ASHRAE ${fl.flam}): no hazard in vacuum, but ground handling and launch-site safety review apply.`);
+  if (r.vel > 3.5) viol.push(`Tube velocity ${r.vel.toFixed(1)} m/s > 3.5 m/s (erosion/ΔP)`);
+  if (r.Re < 2300 && !r.twoPhase) warn.push('Laminar flow in radiator tubes: large film ΔT.');
+  if (r.A_tot > p.max_area_m2) viol.push(`Deployed area ${r.A_tot.toFixed(0)} m² > max ${p.max_area_m2} m² (stowage)`);
+  if (r.F_srp > 20 * r.F_drag && p.orbit === 'dawndusk') warn.push('Solar pressure dominates drag: momentum management & eccentricity control sized for SRP.');
+
+  // --- Constellation & launch (mass and fairing volume) ---
+  const p_ = p;
+  const N = Math.ceil(p_.total_GW * 1e6 / p_.P_IT_kW);
+  const r_park = RE + p_.launch_park_km * 1e3;
+  const a_ = RE + p_.alt_km * 1e3;
+  const dv_raise = a_ > r_park ? hohmannDv(r_park, a_) : 0;
+  const payload_eff_t = p_.launch_payload_t * Math.exp(-dv_raise / (p_.upper_isp_s * G0));
+  const V_stow = r.V_enc * p_.bus_vol_factor + r.A_sa * p_.sa_stow_m + r.A_rad * p_.rad_panel_thick_m * p_.stow_pack_factor;
+  const by_mass = Math.floor(payload_eff_t * 1000 / r.m_wet), by_vol = Math.floor(p_.fairing_m3 / V_stow);
+  const sats_per_launch = Math.max(0, Math.min(by_mass, by_vol));
+  const pack_limit = by_vol < by_mass ? 'fairing volume' : 'mass';
+  const launches = sats_per_launch > 0 ? Math.ceil(N / sats_per_launch) : Infinity;
+  if (sats_per_launch === 0) viol.push('Satellite does not fit one launch (mass or volume)');
+  const usd_per_launch = p_.launch_usd_kg * p_.launch_payload_t * 1000;
+
+  // --- Reliability & economics ---
+  const lb = -Math.log(1 - p_.afr_bus), lt = r.afr_eff > 0 ? -Math.log(1 - r.afr_eff) + lb : lb;
+  const avail = (lt * life > 1e-9 ? (1 - Math.exp(-lt * life)) / (lt * life) : 1) * r.duty;
+  const usd_compute = p_.P_IT_kW * p_.compute_usd_per_kW * (1 + p_.space_premium);
+  const m_noncompute = r.m_dry - r.sub['Compute boards'] - r.sub['Cold plates'];
+  const bus = busCost(p_, r, fl, fm, N);
+  const usd_bus = p_.cost_mode === 'bottomup' ? bus.total : m_noncompute * p_.bus_usd_kg;
+  const usd_launch = isFinite(launches) ? launches * usd_per_launch / N : Infinity;
+  const usd_ops = p_.ops_usd_sat_yr * life;
+  const usd_sat = usd_compute + usd_bus + usd_launch + usd_ops;
+  const kWyr = p_.P_IT_kW * life * avail;
+  const usd_per_kWyr = usd_sat / kWyr;
+  const g_capex = p_.P_IT_kW * (p_.compute_usd_per_kW + p_.gnd_facility_usd_kW * Math.min(1, life / p_.gnd_facility_life_yr));
+  const g_energy = p_.P_IT_kW * p_.gnd_pue * 8766 * life * p_.gnd_usd_kWh;
+  const g_kWyr = p_.P_IT_kW * life * p_.gnd_avail;
+  const g_usd_per_kWyr = (g_capex + g_energy) / g_kWyr;
+  const kg_cap_per_sat = isFinite(launches) ? launches * p_.launch_payload_t * 1000 / N : Infinity;
+  const be_launch = (g_usd_per_kWyr * kWyr - (usd_compute + usd_bus + usd_ops)) / kg_cap_per_sat;
+
+  Object.assign(r, {
+    N, dv_raise, payload_eff_t, V_stow, by_mass, by_vol, sats_per_launch, pack_limit, launches, avail,
+    usd_compute, usd_bus, usd_launch, usd_ops, usd_sat, usd_per_kWyr, kWyr, g_usd_per_kWyr, be_launch,
+    busCost: bus, bus_usd_per_kg: usd_bus / m_noncompute, m_noncompute,
+    kg_per_kW: r.m_wet / p_.P_IT_kW, W_per_kg: r.P_IT_ref / r.m_wet,
+    tot_mass_t: N * r.m_wet / 1000, tot_rad_km2: N * r.A_rad / 1e6, tot_sa_km2: N * r.A_sa / 1e6,
+    tot_fluid_t: N * r.m_fluid / 1000, tot_chips: N * r.n_chips, tot_prop_t: N * r.m_prop / 1000,
+    usd_per_gpu_hr: usd_per_kWyr / 8766 * p_.IT_W_per_chip / 1000,
+  });
+  r.time = timeEcon(p_, r);
+  r.objective = objectiveOf(r);
+  return r;
+}
+
+// Schedule, permitting risk and time-value economics (per kW of useful IT power, from today's decision)
+function timeEcon(p, r) {
+  const rho = Math.log(1 + p.wacc), L = p.life_yr;
+  const stream = (rate, lam) => rate * (1 - Math.exp(-(rho + lam) * L)) / (rho + lam);  // PV at start of operation
+  const avgDF = (T0, D) => D > 1e-6 ? Math.exp(-rho * T0) * (1 - Math.exp(-rho * D)) / (rho * D) : Math.exp(-rho * T0);
+  // ---- Ground ----
+  const btm = p.gnd_power === 'btm', existing = p.gnd_power === 'existing';
+  const price = btm ? p.gnd_btm_usd_kWh : p.gnd_usd_kWh;
+  const powerLead = existing ? 0 : btm ? p.gnd_turbine_months : p.gnd_interconnect_months;
+  const T_g = Math.max(p.gnd_permit_months + p.gnd_build_months, powerLead) / 12;     // months → years, to first power
+  const D_g = p.gnd_ramp_months / 12;
+  const shareL = (1 - Math.exp(-rho * L)) / (1 - Math.exp(-rho * Math.max(L, p.gnd_facility_life_yr)));  // facility value used within this compute life
+  const capex_fac = (p.gnd_facility_usd_kW + (btm ? p.gnd_btm_capex_usd_kW : 0)) * shareL;
+  const energy_yr = p.gnd_pue * 8766 * price;
+  const facDF = Math.exp(rho * p.gnd_build_months / 24);                               // facility spend centred mid-build
+  const atPowerG = stream(p.value_usd_kWyr * p.gnd_avail, 0) - stream(energy_yr, 0) - p.compute_usd_per_kW - capex_fac * facDF;
+  const npvG = T => avgDF(T, D_g) * atPowerG - p.gnd_dev_usd_kW;
+  const Tblk = T_g + p.gnd_block_delay_months / 12;
+  const npv_g = (1 - p.gnd_p_block) * npvG(T_g) + p.gnd_p_block * (npvG(Tblk) - p.gnd_dev_usd_kW);
+  const T_g_exp = (1 - p.gnd_p_block) * T_g + p.gnd_p_block * Tblk;
+  const pvCostG = T => avgDF(T, D_g) * (stream(energy_yr, 0) + p.compute_usd_per_kW + capex_fac * facDF) + p.gnd_dev_usd_kW;
+  const pvKwyrG = T => avgDF(T, D_g) * stream(p.gnd_avail, 0);
+  const lcoc_g = ((1 - p.gnd_p_block) * pvCostG(T_g) + p.gnd_p_block * (pvCostG(Tblk) + p.gnd_dev_usd_kW)) /
+                 ((1 - p.gnd_p_block) * pvKwyrG(T_g) + p.gnd_p_block * pvKwyrG(Tblk));
+  // ---- Space ----
+  const P = p.P_IT_kW;
+  const lb = -Math.log(1 - p.afr_bus), lam = (r.afr_eff > 0 ? -Math.log(1 - r.afr_eff) : 0) + lb;
+  const capex_s = (r.usd_compute + r.usd_bus + r.usd_launch) / P, ops_yr = p.ops_usd_sat_yr / P;
+  const T_s = (p.sp_license_months + p.sp_lead_months + p.sp_slip_months) / 12;
+  const D_s = isFinite(r.launches) ? r.launches / p.launch_cadence_yr : Infinity;
+  const atPowerS = stream(p.value_usd_kWyr * r.duty, lam) - stream(ops_yr, 0) - capex_s;
+  const npv_s = isFinite(D_s) ? avgDF(T_s, D_s) * atPowerS : -Infinity;
+  const lcoc_s = (capex_s + stream(ops_yr, 0)) / stream(r.duty, lam);
+  // ---- Break-even: extra ground delay that makes ground NPV = space NPV ----
+  let be_delay;
+  if (atPowerG <= 0) be_delay = { kind: 'ground_unprofitable' };
+  else if (npv_s >= npv_g) be_delay = { kind: 'space_wins', months: 0 };
+  else {
+    const f = x => (1 - p.gnd_p_block) * npvG(T_g + x) + p.gnd_p_block * (npvG(Tblk + x) - p.gnd_dev_usd_kW) - npv_s;
+    if (f(40) > 0) be_delay = { kind: 'never', months: Infinity };
+    else { let lo = 0, hi = 40; for (let i = 0; i < 60; i++) { const m = (lo + hi) / 2; if (f(m) > 0) lo = m; else hi = m; } be_delay = { kind: 'delay', months: hi * 12 }; }
+  }
+  const ngd = x => (1 - p.gnd_p_block) * npvG(T_g + x / 12) + p.gnd_p_block * (npvG(Tblk + x / 12) - p.gnd_dev_usd_kW);
+  // ---- Other metrics, per GW of IT ----
+  const kWhIT_yr = 1e6 * 8766;
+  const water_m3_yr = p.gnd_wue_L_kWh * kWhIT_yr / 1000;
+  const co2_g_t = (btm ? p.gnd_btm_kgCO2_kWh : existing ? p.gnd_grid_kgCO2_kWh : p.gnd_grid_kgCO2_kWh) * p.gnd_pue * kWhIT_yr * L / 1000;
+  const launches_per_GW = isFinite(r.launches) ? r.launches / p.total_GW : Infinity;
+  const co2_s_t = launches_per_GW * p.launch_tCO2;
+  const deploy_GW_yr = r.sats_per_launch * P * p.launch_cadence_yr / 1e6;
+  return {
+    T_g, T_g_exp, D_g, T_s, D_s, T_s_full: T_s + D_s, T_g_full: T_g_exp + D_g, powerLead, price,
+    npv_g, npv_s, lcoc_g, lcoc_s, be_delay, ngd, atPowerG, atPowerS,
+    lost_value_per_month: p.value_usd_kWyr * p.gnd_avail / 12,
+    water_m3_yr, land_acres: p.gnd_land_acres_MW * 1000, co2_g_t, co2_s_t, deploy_GW_yr,
+    rad_km2_per_GW: r.A_rad / P * 1e6 / 1e6, sa_km2_per_GW: r.A_sa / P * 1e6 / 1e6,
+  };
+}
+
+// Bottom-up cost of everything except compute boards & cold plates (those are in compute $/kW)
+function busCost(p, r, fl, fm, N) {
+  const P_BOL_W = r.A_sa * S0 * p.eta_cell * p.packing;
+  const n_panels = Math.ceil(r.A_rad / p.panel_area_m2);
+  const k = x => (x / 1e3).toFixed(0) + 'k';
+  const items = [
+    ['Solar cells', P_BOL_W * p.cell_usd_W, `${(P_BOL_W / 1e3).toFixed(0)} kW BOL × $${p.cell_usd_W}/W`, 'Power'],
+    ['Array blanket & deployment', r.A_sa * p.array_usd_m2 + p.n_sa_wings * p.wing_usd + r.m_boom_sa * p.boom_usd_kg, `${r.A_sa.toFixed(0)} m² × $${p.array_usd_m2}/m² + ${p.n_sa_wings} wings × $${k(p.wing_usd)} + ${r.m_boom_sa.toFixed(0)} kg boom × $${p.boom_usd_kg}/kg`, 'Power'],
+    ['PMAD', r.P_bus_in * p.pmad_usd_W, `${(r.P_bus_in / 1e3).toFixed(0)} kW × $${p.pmad_usd_W}/W`, 'Power'],
+    ['Power harness', r.m_pharness * p.harness_usd_kg, `${r.m_pharness.toFixed(0)} kg (I²R-sized at ${p.bus_voltage_V} V) × $${p.harness_usd_kg}/kg`, 'Power'],
+    ['Battery', r.E_batt_kWh * p.batt_usd_kWh, `${r.E_batt_kWh.toFixed(1)} kWh × $${p.batt_usd_kWh}/kWh`, 'Power'],
+    ['Radiator panel fabrication', r.A_rad * (p.rad_fab_usd_m2 + p.sides * p.coat_usd_m2_side), `${r.A_rad.toFixed(0)} m² × ($${p.rad_fab_usd_m2} fab + ${p.sides}×$${p.coat_usd_m2_side} coating)/m²`, 'Thermal'],
+    ['Radiator fin material', r.m_facesheet * fm.usd_kg, `${r.m_facesheet.toFixed(0)} kg ${fm.name} × $${fm.usd_kg}/kg`, 'Thermal'],
+    ['Radiator tubes & joints', r.L_tube * p.tube_usd_m, `${r.L_tube.toFixed(0)} m of tube × $${p.tube_usd_m}/m`, 'Thermal'],
+    ['Radiator deployment', n_panels * p.panel_hinge_usd + p.n_rad_wings * p.wing_usd + r.m_boom_rad * p.boom_usd_kg, `${n_panels} panels × $${k(p.panel_hinge_usd)} + ${p.n_rad_wings} wings × $${k(p.wing_usd)} + ${r.m_boom_rad.toFixed(0)} kg boom`, 'Thermal'],
+    ['Coolant, pumps & valves', p.pump_usd_fixed + p.pump_usd_per_kW * r.Q_cold / 1e3 + r.m_fluid * fl.usd_kg, `$${k(p.pump_usd_fixed)} + ${(r.Q_cold / 1e3).toFixed(0)} kW × $${p.pump_usd_per_kW}/kW + ${r.m_fluid.toFixed(0)} kg fluid × $${fl.usd_kg}/kg`, 'Thermal'],
+    ['Heat pump', r.W_hp / 1e3 * p.hp_usd_kWe, `${(r.W_hp / 1e3).toFixed(1)} kWe × $${p.hp_usd_kWe}/kWe`, 'Thermal'],
+    ['Radiation shielding', r.sub['Radiation shield'] * p.shield_usd_kg, `${r.sub['Radiation shield'].toFixed(0)} kg × $${p.shield_usd_kg}/kg`, 'Payload'],
+    ['Core structure', r.sub['Core structure'] * p.struct_usd_kg, `${r.sub['Core structure'].toFixed(0)} kg × $${p.struct_usd_kg}/kg`, 'Structure'],
+    ['Signal harness', r.sub['Signal harness'] * p.harness_usd_kg, `${r.sub['Signal harness'].toFixed(0)} kg × $${p.harness_usd_kg}/kg`, 'Structure'],
+    ['ADCS', p.adcs_usd_fixed + p.wheel_usd_per_Nms * r.H_req * 2 + p.mtq_usd_per_Am2 * r.D_mtq * 3, `$${k(p.adcs_usd_fixed)} + ${r.H_req.toFixed(0)} N·m·s wheels + ${r.D_mtq.toFixed(0)} A·m² torquers`, 'GNC'],
+    ['Avionics', p.avionics_usd, 'fixed per satellite', 'Avionics'],
+    ['Comms terminals', r.n_term * (p.isl_usd_fixed + p.isl_usd_per_ch * r.ch_used) + p.gnd_term_usd, `${r.n_term} optical × ($${k(p.isl_usd_fixed)} + ${r.ch_used} ch × $${k(p.isl_usd_per_ch)}) + ground $${k(p.gnd_term_usd)}`, 'Comms'],
+    ['Propulsion & propellant', p.thr_usd_fixed + p.thr_usd_W * r.P_thr + r.m_prop * p.prop_usd_kg, `$${k(p.thr_usd_fixed)} + ${r.P_thr.toFixed(0)} W × $${p.thr_usd_W}/W + ${r.m_prop.toFixed(0)} kg × $${p.prop_usd_kg}/kg`, 'Propulsion'],
+  ];
+  const hw = items.reduce((s, x) => s + x[1], 0);
+  const ait = p.ait_usd_fixed + p.ait_frac * hw;
+  items.push(['Integration & test', ait, `$${k(p.ait_usd_fixed)} + ${(p.ait_frac * 100).toFixed(0)}% of hardware`, 'AI&T']);
+  const reserve = p.cost_reserve * (hw + ait);
+  items.push(['Cost reserve', reserve, `${(p.cost_reserve * 100).toFixed(0)}% of hardware + AI&T`, 'Margin']);
+  const b = Math.log(Math.min(0.999, p.learning_rate)) / Math.log(2);
+  const lf = Math.pow(N / p.ref_qty, b) / (1 + b);
+  const out = items.map(([key, val, drv, grp]) => ({ k: key, v: val * lf, drv, grp }));
+  return { items: out, learning_factor: lf, total: (hw + ait + reserve) * lf, hw: hw * lf };
+}
+
+function objectiveOf(r) {
+  if (r.infeasible) return Infinity;
+  if (r.p.objective === 'npv') {           // maximise space NPV per kW (minimise its negative)
+    const base = -r.time.npv_s; r.objective_raw = base;
+    return r.viol.length ? base + 1e5 * r.viol.length : base;
+  }
+  const pen = 1 + 0.5 * r.viol.length;
+  const base = r.p.objective === 'mass' ? r.kg_per_kW : r.usd_per_kWyr;
+  r.objective_raw = base;
+  return r.viol.length ? base * pen * 10 : base;
+}
+
+const DESIGN_VARS = [
+  { key: 'P_IT_kW', label: 'IT power per satellite (kW)', lo: 10, hi: 3000, log: true },
+  { key: 'Tj_max_C', label: 'Design junction temperature (°C)', lo: 55, hi: 115 },
+  { key: 'dT_loop', label: 'Radiator loop ΔT (K)', lo: 2, hi: 50 },
+  { key: 'dT_hx', label: 'Intermediate HX ΔT (K)', lo: 0, hi: 15 },
+  { key: 'hp_lift_K', label: 'Heat-pump lift (K)', lo: 0, hi: 80 },
+  { key: 'tube_pitch_m', label: 'Radiator tube pitch (m)', lo: 0.04, hi: 0.5, log: true },
+  { key: 'tube_ID_mm', label: 'Radiator tube ID (mm)', lo: 3, hi: 20, log: true },
+  { key: 'fin_t_mm', label: 'Fin / facesheet thickness (mm)', lo: 0.2, hi: 2.0, log: true },
+  { key: 'sa_wing_width_m', label: 'Solar wing width (m)', lo: 2, hi: 9 },
+  { key: 'rad_wing_width_m', label: 'Radiator wing width (m)', lo: 2, hi: 9 },
+  { key: 'n_sa_wings', label: 'Solar array wings (#)', lo: 2, hi: 8, int: true },
+  { key: 'n_rad_wings', label: 'Radiator wings (#)', lo: 2, hi: 8, int: true },
+  { key: 'boom_D_m', label: 'Boom diameter (m)', lo: 0.1, hi: 1.0, log: true },
+  { key: 'bus_voltage_V', label: 'Bus voltage (V)', lo: 28, hi: 400, log: true },
+  { key: 'alt_km', label: 'Altitude (km)', lo: 450, hi: 1200 },
+];
+
+function gridVals(v, lo, hi, n) {
+  const out = [];
+  for (let i = 0; i < n; i++) {
+    const t = i / (n - 1);
+    out.push(v.log ? Math.exp(Math.log(lo) + t * (Math.log(hi) - Math.log(lo))) : lo + t * (hi - lo));
+  }
+  return v.int ? [...new Set(out.map(Math.round))] : out;
+}
+
+function discreteSet() {
+  const fluidLoops = [
+    ...Object.keys(FLUIDS).map(f => ({ fluid: f, loop: 'single' })),
+    ...Object.keys(FLUIDS).filter(f => FLUIDS[f].hfg > 0).map(f => ({ fluid: f, loop: 'twophase' })),
+  ];
+  const out = [];
+  const cpOpts = [{ cp_fluid: 'same', cp_loop: 'twophase' }, { cp_fluid: 'r1234ze', cp_loop: 'twophase' }, { cp_fluid: 'r1233', cp_loop: 'twophase' }, { cp_fluid: 'water', cp_loop: 'single' }];
+  for (const fL of fluidLoops) for (const fin of Object.keys(FIN_MATS)) for (const ori of ['ram', 'nadir']) for (const cp of cpOpts)
+    out.push(Object.assign({}, fL, cp, { fin_mat: fin, rad_orient: ori, cp_mat: 'al' }));
+  return out;
+}
+
+// Coordinate descent on shrinking 1-D grids, optional enumeration of discrete choices (two-stage: screen, then refine best few)
+function optimize(pin, active, opts = {}) {
+  const vars = DESIGN_VARS.filter(v => active.includes(v.key));
+  const descend = (x0, sweeps, n) => {
+    let x = x0, f = evaluate(x).objective, ev = 1;
+    const span = {}; vars.forEach(v => span[v.key] = [v.lo, v.hi]);
+    for (let s = 0; s < sweeps; s++) for (const v of vars) {
+      const [lo, hi] = span[v.key];
+      for (const val of gridVals(v, lo, hi, n)) {
+        const y = Object.assign({}, x, { [v.key]: val }); const fy = evaluate(y).objective; ev++;
+        if (fy < f) { f = fy; x = y; }
+      }
+      const c = x[v.key];
+      if (v.int) { span[v.key] = [Math.max(v.lo, c - 2), Math.min(v.hi, c + 2)]; }
+      else if (v.log) { const w = Math.sqrt(hi / lo) ** 0.5; span[v.key] = [Math.max(v.lo, c / w), Math.min(v.hi, c * w)]; }
+      else { const w = (hi - lo) / 4; span[v.key] = [Math.max(v.lo, c - w), Math.min(v.hi, c + w)]; }
+    }
+    return { x, f, ev };
+  };
+  const base = Object.assign({}, DEFAULTS, pin);
+  let evals = 0;
+  if (!opts.discrete) { const o = descend(base, 4, 21); return { x: o.x, f: o.f, evals: o.ev, result: evaluate(o.x) }; }
+  const screened = discreteSet().map(dsc => { const o = descend(Object.assign({}, base, dsc), 1, 9); evals += o.ev; return o; })
+    .sort((a, b) => a.f - b.f).slice(0, 4);
+  let best = null;
+  for (const s of screened) { const o = descend(s.x, 3, 17); evals += o.ev; if (!best || o.f < best.f) best = o; }
+  // multi-start: random restarts of the continuous variables around the best discrete choice
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  for (let k = 0; k < (opts.restarts ?? 4); k++) {
+    const x0 = Object.assign({}, best.x);
+    for (const v of vars) { const t = rnd(); x0[v.key] = v.log ? Math.exp(Math.log(v.lo) + t * (Math.log(v.hi) - Math.log(v.lo))) : v.lo + t * (v.hi - v.lo); if (v.int) x0[v.key] = Math.round(x0[v.key]); }
+    const o = descend(x0, 3, 17); evals += o.ev; if (o.f < best.f) best = o;
+  }
+  return { x: best.x, f: best.f, evals, result: evaluate(best.x) };
+}
+
+function sensitivity(pin0, keys, frac = 0.2) {
+  const pin = Object.assign({}, DEFAULTS, pin0);
+  // Raw metric (no constraint penalty); flags when a perturbation violates a constraint
+  const raw = q => q.infeasible ? Infinity : q.objective_raw;
+  const r0 = evaluate(pin), base = raw(r0), nv0 = r0.viol ? r0.viol.length : 0;
+  return keys.map(k => {
+    const ql = evaluate(Object.assign({}, pin, { [k]: pin[k] * (1 - frac) }));
+    const qh = evaluate(Object.assign({}, pin, { [k]: pin[k] * (1 + frac) }));
+    const vl = ql.infeasible || (ql.viol.length > nv0) ? (ql.infeasible || ql.viol[ql.viol.length - 1]) : '';
+    const vh = qh.infeasible || (qh.viol.length > nv0) ? (qh.infeasible || qh.viol[qh.viol.length - 1]) : '';
+    return { key: k, lo: (raw(ql) - base) / Math.abs(base), hi: (raw(qh) - base) / Math.abs(base), vl, vh };
+  });
+}
+
+// Input presets. Each overrides DEFAULTS. 'spacex' follows SpaceX's published AI1 figures (Jun 2026):
+// 150 kW peak / 120 kW avg, 600 km, ~250 W/m2 silicon (HJT) array, ~1,400 W/m2 double-sided pumped-liquid radiators,
+// 70 m span, 70 kW/t, Starlink-style mass production, Starship launch, GB300-class compute. Items SpaceX has not
+// published (fluid, Tj, HBM limit, margins, costs) are our best reading of their design choices.
+const PRESETS = {
+  baseline: { _name: 'Generic baseline' },
+  spacex: { _name: 'SpaceX AI1-aligned',
+    P_IT_kW: 150, alt_km: 600, total_GW: 1,
+    chip_TDP_W: 1400, IT_W_per_chip: 1950, hbm_W_per_chip: 200, compute_kg_per_kW: 3.5,
+    Tj_max_C: 95, hbm_max_C: 105,
+    eta_cell: 0.23, tempco_rel: -0.0025, cell_usd_W: 0.5, n_sa_wings: 2, sa_wing_width_m: 10,
+    fluid: 'r1234ze', loop: 'twophase', cp_fluid: 'same', dT_hx: 0, eps: 0.92,
+    fin_mat: 'cfrp', fin_t_mm: 0.2, tube_ID_mm: 3.5, tube_pitch_m: 0.131, n_rad_wings: 2, rad_wing_width_m: 6, boom_D_m: 0.15,
+    bus_voltage_V: 400, margin: 0.05, core_struct_frac: 0.08,
+    space_premium: 0, ops_usd_sat_yr: 5000, learning_rate: 0.85,
+    launch_usd_kg: 200, launch_cadence_yr: 100,
+  },
+};
+
+const API = { DEFAULTS, PRESETS, FLUIDS, FIN_MATS, CP_MATS, DESIGN_VARS, evaluate, optimize, sensitivity, atmRho, gridVals, F_vertical, F_nadir, psat };
+if (typeof module !== 'undefined' && module.exports) module.exports = API; else root.ODC = API;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>
+(function(){
+const M = window.ODC, D = M.DEFAULTS;
+const $ = id => document.getElementById(id);
+const tip = $('tip');
+const PR = M.PRESETS; let presetKey = 'spacex';
+const presetVals = k => { const o = Object.assign({}, D, PR[k]); delete o._name; return o; };
+let P = presetVals(presetKey);
+
+// ---------- input spec ----------
+const G = [
+ ['Mission & orbit', [
+  ['total_GW','Total constellation IT power','GW'],['P_IT_kW','Useful IT power per satellite (at reference Tj)','kW'],
+  ['alt_km','Altitude','km'],['orbit','Orbit type','',{dawndusk:'Dawn–dusk SSO',leo:'Inclined LEO (β=0 worst case)'}],
+  ['ecl_strategy','Eclipse strategy','',{throttle:'Throttle compute in eclipse',ride:'Ride through on battery'}],
+  ['dd_ecl_frac_avg','Dawn–dusk: annual-average eclipse fraction','-'],['dd_ecl_max_min','Dawn–dusk: longest seasonal eclipse','min'],['dd_season_frac','Dawn–dusk: fraction of orbits in eclipse season','-'],
+  ['ecl_frac_override','Eclipse fraction override (−1 = from geometry)','-'],['life_yr','Design life','yr']]],
+ ['Chip physics & reliability', [
+  ['Tj_max_C','Design junction temperature','°C'],['R_coldplate_KW','Cold-plate conduction resistance (TIM + lid + base)','K/W'],['chip_TDP_W','Accelerator TDP at reference Tj','W'],['IT_W_per_chip','IT power per accelerator (all-in)','W'],
+  ['Tj_ref_C','Reference junction temperature','°C'],['leak_frac_ref','Leakage share of chip power at reference','-'],['leak_double_K','Leakage doubling interval','K'],
+  ['hbm_W_per_chip','HBM power per accelerator','W'],['R_hbm_KW','HBM-to-coolant resistance','K/W'],['hbm_max_C','HBM temperature limit','°C'],
+  ['afr_compute','Compute failure rate at reference Tj (no repair)','1/yr'],['Ea_eV','Wear-out activation energy','eV'],['afr_thermal_frac','Thermally activated share of failures','-'],
+  ['afr_cyc_ref','Thermal-cycling failure rate at reference cycling','1/yr'],['cyc_ref_per_yr','Reference cycles','1/yr'],['dT_cyc_ref_K','Reference junction swing','K'],['cm_exp','Coffin–Manson exponent','-'],
+  ['afr_bus','Bus failure rate (loss of satellite)','1/yr']]],
+ ['Compute payload & cold plates', [
+  ['compute_kg_per_kW','Compute boards specific mass','kg/kW'],['power_density_kW_m3','Compute volumetric density','kW/m³'],
+  ['cp_fluid','Cold-plate fluid (inner loop)','',Object.assign({same:'Same as radiator loop'},Object.fromEntries(Object.entries(M.FLUIDS).map(([k,v])=>[k,v.name])))],
+  ['cp_loop','Cold-plate loop type','',{twophase:'Pumped two-phase (flow boiling)',single:'Single-phase liquid'}],['dT_cp_K','Inner loop ΔT (single-phase)','K'],
+  ['die_area_cm2','Heated die area per accelerator','cm²'],['wet_area_factor','Microchannel wetted-area enhancement','×'],['mc_Dh_mm','Microchannel hydraulic diameter','mm'],['mc_Nu','Single-phase Nusselt number','-'],
+  ['cp_mat','Cold-plate material','',{al:'Aluminium',cu:'Copper'}],['hx_min_K','Minimum HX approach between separate loops','K'],['allow_toxic_in_bay','Allow ammonia in the electronics bay','',{false:'No (constraint)',true:'Yes'}],['pkg_side_mm','Accelerator package side','mm'],['cp_thick_mm','Cold-plate thickness','mm'],
+  ['cp_solidity','Cold-plate solidity (1 − channel void)','-'],['cp_manifold_factor','Cold-plate manifold/fitting multiplier','-']]],
+ ['Power: solar array', [
+  ['eta_cell','Cell efficiency (BOL, 28 °C)','-'],['packing','Cell packing factor','-'],['tempco_rel','Efficiency temp. coefficient (relative)','1/K'],
+  ['degr_per_yr','Array degradation at 650 km','1/yr'],['pointing','Pointing / cosine factor','-'],
+  ['array_alpha','Array front solar absorptivity','-'],['array_eps_front','Array front emissivity','-'],['array_eps_back','Array back emissivity','-'],
+  ['blanket_kg_m2','Blanket areal mass (cells, wiring, substrate)','kg/m²'],['sa_sun_tilt_deg','Mean array tilt into velocity','deg']]],
+ ['Power: PMAD, harness, battery', [
+  ['pmad_eff','PMAD efficiency','-'],['pmad_kg_per_kW','PMAD specific mass','kg/kW'],
+  ['bus_voltage_V','Array / bus voltage','V'],['max_array_V','Plasma-arcing voltage limit','V'],['harness_loss_frac','Harness I²R loss budget','-'],['conductor','Conductor','',{al:'Aluminium',cu:'Copper'}],['insulation_factor','Insulation/connector mass multiplier','-'],
+  ['batt_Wh_kg','Battery pack specific energy','Wh/kg'],['batt_N_ref','Cycle life at 100% DoD','cycles'],['batt_k','Cycle-life exponent (N ∝ DoD^−k)','-'],['batt_DoD_max','Maximum DoD','-'],
+  ['batt_rt_eff','Battery round-trip efficiency','-'],['batt_min_kWh','Minimum battery (safe mode)','kWh']]],
+ ['Thermal: coolant loop', [
+  ['loop','Loop type','',{single:'Pumped single-phase',twophase:'Pumped two-phase'}],
+  ['fluid','Radiator-loop working fluid','',Object.fromEntries(Object.entries(M.FLUIDS).map(([k,v])=>[k,v.name]))],
+  ['dT_loop','Radiator loop ΔT (single-phase)','K'],['dT_hx','Intermediate HX ΔT (0 = one loop)','K'],['dP_coldplate_kPa','Cold-plate ΔP','kPa'],['pump_eff','Pump efficiency','-'],
+  ['tube_ID_mm','Radiator tube inner diameter','mm'],['tube_pitch_m','Radiator tube pitch','m'],['tube_run_m','Parallel tube run length','m'],
+  ['plumbing_factor','Plumbing inventory multiplier','-'],['coldplate_L_per_kW','Cold-plate fluid volume','L/kW'],
+  ['pump_kg_fixed','Pump package fixed mass','kg'],['pump_kg_per_kW_heat','Pump/accumulator mass per kW heat','kg/kW'],
+  ['h_cond_2ph','Two-phase condensation h','W/m²K'],['x_exit_2ph','Two-phase evaporator exit quality','-']]],
+ ['Thermal: tube wall (pressure & MMOD)', [
+  ['tube_min_wall_mm','Minimum gauge','mm'],['tube_yield_MPa','Tube yield strength','MPa'],['burst_factor','Burst safety factor','-'],['press_margin','Operating pressure over saturation','-'],
+  ['pnp_target','Probability of no penetration over life','-'],['mmod_F1mm','MMOD flux ≥ 1 mm','1/m²/yr'],['mmod_slope','MMOD flux size exponent','-'],['mmod_v_kms','MMOD impact speed','km/s'],['bumper_factor','Facesheet bumper effectiveness','-']]],
+ ['Thermal: radiator & heat pump', [
+  ['eps','IR emissivity','-'],['alpha_s','Solar absorptivity','-'],['sides','Radiating sides','-'],
+  ['rad_orient','Radiator orientation','',{ram:'Normal along velocity (min Earth view, max drag)',nadir:'Normal to nadir (min drag, one face sees Earth)'}],
+  ['F_earth_override','Earth view factor override (−1 = geometry)','-'],
+  ['albedo','Earth albedo','-'],['albedo_illum','Albedo illumination factor','-'],['sun_cos_on_rad','Sun incidence cosine on radiator','-'],
+  ['fin_mat','Fin / facesheet material','',Object.fromEntries(Object.entries(M.FIN_MATS).map(([k,v])=>[k,v.name]))],
+  ['fin_t_mm','Facesheet thickness','mm'],['core_kg_m2','Core + bond areal mass','kg/m²'],['rad_hinge_frac','Panel hinges & flex lines (fraction)','-'],['rad_panel_thick_m','Panel thickness (stowed)','m'],
+  ['hp_lift_K','Heat-pump temperature lift (0 = none)','K'],['hp_carnot_frac','Heat-pump fraction of Carnot COP','-'],['hp_kg_per_kWe','Heat-pump specific mass','kg/kWe']]],
+ ['Deployable structure', [
+  ['n_sa_wings','Solar array wings','#'],['sa_wing_width_m','Solar wing width','m'],['n_rad_wings','Radiator wings','#'],['rad_wing_width_m','Radiator wing width','m'],
+  ['wing_mech_kg','Deploy mechanism + drive per wing','kg'],['f_min_Hz','Minimum deployed bending frequency','Hz'],['boom_D_m','Boom diameter','m'],['booms_per_wing','Booms per wing','#'],
+  ['boom_E_GPa','Boom modulus','GPa'],['boom_rho','Boom density','kg/m³'],['boom_tmin_mm','Boom minimum wall','mm'],
+  ['core_struct_frac','Core (bus) structure fraction','-'],['signal_harness_frac','Signal harness fraction','-'],['margin','System mass growth margin','-'],['max_area_m2','Max deployed area (stowage)','m²']]],
+ ['Radiation shielding (dose–depth)', [
+  ['tid_tol_krad','Weakest-part TID tolerance','krad(Si)'],['rdm','Radiation design margin','-'],
+  ['dose_e_rad_yr','Electron dose rate at 0 g/cm², 650 km','rad/yr'],['lam_e_gcm2','Electron attenuation length','g/cm²'],
+  ['dose_p_rad_yr','Proton dose rate at 0 g/cm², 650 km','rad/yr'],['lam_p_gcm2','Proton attenuation length','g/cm²'],['rad_alt_exp','Dose altitude exponent','-'],['shield_min_g_cm2','Minimum enclosure wall','g/cm²']]],
+ ['ADCS (torque-derived)', [
+  ['gg_sin2theta','Gravity-gradient attitude factor sin 2θ','-'],['cp_offset_frac','Centre-of-pressure offset (fraction of wing length)','-'],['H_margin','Momentum margin','-'],
+  ['wheel_Nms_per_kg','Wheel specific momentum','N·m·s/kg'],['wheel_W_fixed','Wheel base power','W'],['wheel_W_per_Nms','Wheel power per N·m·s','W/N·m·s'],
+  ['mtq_Am2_per_kg','Magnetorquer specific dipole','A·m²/kg'],['mtq_W_per_Am2','Magnetorquer power per A·m²','W/A·m²'],['adcs_kg_fixed','Sensors & electronics mass','kg'],['adcs_W_fixed','Sensors & electronics power','W'],
+  ['avionics_kg','Avionics mass','kg'],['avionics_W','Avionics power','W']]],
+ ['Comms: optical link physics', [
+  ['isl_Gbps_per_kW','Scale-out bandwidth needed','Gbps/kW'],['isl_range_km','Link range','km'],['isl_lambda_nm','Wavelength','nm'],['isl_aperture_cm','Aperture diameter','cm'],
+  ['isl_tx_W','Optical transmit power','W'],['isl_ppb','Receiver sensitivity','photons/bit'],['isl_optics_eff','Optics + pointing efficiency','-'],
+  ['isl_channels','Wavelength channels per terminal','#'],['isl_ch_Gbps','Rate per channel','Gbps'],['isl_min_terms','Minimum terminals','#'],
+  ['isl_kg_fixed','Terminal base mass','kg'],['isl_kg_per_m2_ap','Telescope/gimbal mass per aperture area','kg/m²'],['isl_W_fixed','Terminal base power','W'],['isl_W_per_ch','Power per channel','W'],['isl_wallplug','Laser wall-plug efficiency','-'],
+  ['gnd_term_kg','Ground-link terminal mass','kg'],['gnd_term_W','Ground-link terminal power','W']]],
+ ['Propulsion & orbit maintenance', [
+  ['Cd','Drag coefficient','-'],['rho_mean_factor','Mean density vs moderate-activity table','-'],['rho_peak_factor','Solar-max density factor (thruster sizing)','-'],
+  ['isp_s','Thruster Isp','s'],['thr_eff','Thruster efficiency','-'],['thr_W_min','Minimum thruster power','W'],['thr_kg_fixed','Thruster + PPU fixed mass','kg'],['thr_kg_per_kW','Thruster + PPU specific mass','kg/kW'],
+  ['tank_frac','Tankage fraction of propellant','-'],['ca_dv_per_yr','Collision-avoidance Δv','m/s/yr'],['deorbit_perigee_km','Disposal perigee','km']]],
+ ['Launch', [
+  ['launch_usd_kg','Launch price (of capacity)','$/kg'],['launch_payload_t','Payload to parking orbit','t'],['fairing_m3','Usable fairing volume','m³'],
+  ['bus_vol_factor','Bus volume ÷ compute volume','-'],['sa_stow_m','Stowed array thickness per m² deployed','m'],['stow_pack_factor','Radiator stowage packing factor','-'],
+  ['launch_park_km','Parking orbit altitude','km'],['upper_isp_s','Orbit-raise stage Isp','s']]],
+ ['Cost: compute & operations', [
+  ['compute_usd_per_kW','Compute hardware cost','$/kW'],['space_premium','Space-hardening premium on compute','-'],['ops_usd_sat_yr','Operations per satellite','$/yr']]],
+ ['Cost: satellite (bottom-up)', [
+  ['cost_mode','Satellite cost method','',{bottomup:'Bottom-up from physical drivers',simple:'Single $/kg (bus hardware cost)'}],['bus_usd_kg','Single $/kg (if selected)','$/kg'],
+  ['ref_qty','Reference quantity for unit costs','units'],['learning_rate','Learning rate per doubling','-'],
+  ['cell_usd_W','Solar cells (BOL)','$/W'],['array_usd_m2','Array blanket, wiring, substrate','$/m²'],['wing_usd','Wing deploy mechanism + drive','$/wing'],['boom_usd_kg','Booms','$/kg'],
+  ['pmad_usd_W','PMAD electronics','$/W'],['batt_usd_kWh','Battery','$/kWh'],
+  ['rad_fab_usd_m2','Radiator panel fabrication','$/m²'],['coat_usd_m2_side','Radiator coating per side','$/m²'],['tube_usd_m','Radiator tube + bonding/brazing','$/m'],
+  ['panel_area_m2','Radiator panel size','m²'],['panel_hinge_usd','Hinges, locks, flex lines per panel','$/panel'],
+  ['pump_usd_fixed','Pump package','$'],['pump_usd_per_kW','Loop hardware per kW heat','$/kW'],['hp_usd_kWe','Heat pump','$/kWe'],
+  ['shield_usd_kg','Shielding (formed Al)','$/kg'],['struct_usd_kg','Core structure','$/kg'],['harness_usd_kg','Harness','$/kg'],
+  ['adcs_usd_fixed','ADCS base','$'],['wheel_usd_per_Nms','Reaction wheels','$/N·m·s'],['mtq_usd_per_Am2','Magnetorquers','$/A·m²'],['avionics_usd','Avionics','$'],
+  ['isl_usd_fixed','Optical terminal base','$/unit'],['isl_usd_per_ch','Optical terminal per channel','$/channel'],['gnd_term_usd','Ground-link terminal','$/unit'],
+  ['thr_usd_fixed','Thruster + PPU base','$'],['thr_usd_W','Thruster + PPU per W','$/W'],['prop_usd_kg','Propellant (krypton)','$/kg'],
+  ['ait_usd_fixed','Integration & test per satellite','$'],['ait_frac','Integration & test, fraction of hardware','-'],['cost_reserve','Cost reserve','-']]],
+ ['Terrestrial comparison', [
+  ['gnd_facility_usd_kW','Facility capex','$/kW'],['gnd_facility_life_yr','Facility life (power, cooling, shell)','yr'],['gnd_pue','PUE','-'],['gnd_usd_kWh','Grid electricity price','$/kWh'],['gnd_avail','Availability with repair','-']]],
+ ['Terrestrial siting, permitting & schedule', [
+  ['gnd_power','Ground power source','',{grid:'New grid interconnection',btm:'Behind-the-meter gas turbines',existing:'Existing powered site (brownfield)'}],
+  ['gnd_permit_months','Zoning & permitting','months'],['gnd_build_months','Construction to first power','months'],['gnd_interconnect_months','Grid interconnection wait','months'],
+  ['gnd_turbine_months','Turbine / generator lead time (BTM)','months'],['gnd_ramp_months','Ramp from first power to full site','months'],
+  ['gnd_p_block','Probability site is blocked by local opposition','-'],['gnd_block_delay_months','Delay to restart at a new site','months'],['gnd_dev_usd_kW','Development cost sunk per attempt','$/kW'],
+  ['gnd_btm_usd_kWh','BTM gas energy cost','$/kWh'],['gnd_btm_capex_usd_kW','BTM generation capex','$/kW'],
+  ['gnd_wue_L_kWh','Water use (WUE)','L/kWh IT'],['gnd_land_acres_MW','Land use','acres/MW'],['gnd_grid_kgCO2_kWh','Grid carbon intensity','kg CO₂/kWh'],['gnd_btm_kgCO2_kWh','BTM gas carbon intensity','kg CO₂/kWh']]],
+ ['Space schedule', [
+  ['sp_license_months','Licensing (FCC, ITU, export)','months'],['sp_lead_months','First-unit build & qualification','months'],['sp_slip_months','Expected schedule slip','months'],
+  ['launch_cadence_yr','Launches available per year','#/yr'],['launch_tCO2','CO₂ per launch','t']]],
+ ['Finance', [
+  ['value_usd_kWyr','Revenue per delivered IT kW-year','$/kW-yr'],['wacc','Discount rate (WACC)','-']]],
+];
+const LABEL = {}; G.forEach(g=>g[1].forEach(f=>LABEL[f[0]]=f[1]+(f[2]&&f[2]!=='-'?` (${f[2]})`:'')));
+
+function buildInputs(){
+  const host = $('inputs'); host.innerHTML='';
+  G.forEach(([title, fields], gi)=>{
+    const d=document.createElement('details'); if(gi<2) d.open=true;
+    d.innerHTML=`<summary>${title}</summary><div class="fields"></div>`;
+    const fh=d.querySelector('.fields');
+    fields.forEach(([k,lab,u,opts])=>{
+      const w=document.createElement('div'); w.className='f';
+      const id='in_'+k;
+      w.innerHTML=`<label for="${id}">${lab}${u&&u!=='-'?` <small>${u}</small>`:''}</label>`;
+      let el;
+      if(opts){ el=document.createElement('select'); Object.entries(opts).forEach(([v,t])=>{const o=document.createElement('option');o.value=v;o.textContent=t;el.appendChild(o);}); el.value=P[k]; }
+      else { el=document.createElement('input'); el.type='number'; el.step='any'; el.value=P[k]; }
+      el.id=id;
+      el.addEventListener('input',()=>{ if(opts) P[k]=(el.value==='true'?true:el.value==='false'?false:el.value); else { const v=parseFloat(el.value); if(isFinite(v)) P[k]=v; } schedule(); });
+      w.appendChild(el); fh.appendChild(w);
+    });
+    host.appendChild(d);
+  });
+}
+function syncInputs(){ Object.keys(P).forEach(k=>{const el=$('in_'+k); if(el) el.value=P[k];}); }
+
+// ---------- formatting ----------
+const fmt=(x,d=0)=>{ if(x===Infinity) return '∞'; if(!isFinite(x)) return '—'; return x.toLocaleString(undefined,{minimumFractionDigits:d,maximumFractionDigits:d}); };
+const sig=(x)=>{ if(!isFinite(x)) return '—'; if(x===0) return '0'; const a=Math.abs(x); return a>=1000?fmt(x,0):a>=100?fmt(x,0):a>=10?fmt(x,1):a>=1?fmt(x,2):fmt(x,3); };
+const C=k=>k-273.15;
+const usd=x=>{ if(!isFinite(x)) return '—'; const a=Math.abs(x); return (x<0?'−':'')+(a>=1e9?'$'+fmt(a/1e9,2)+'B':a>=1e6?'$'+fmt(a/1e6,2)+'M':a>=1e3?'$'+fmt(a/1e3,1)+'k':'$'+fmt(a,0)); };
+function table(rows, head){ return `<table>${head?`<tr>${head.map((h,i)=>`<th class="${i?'n':''}">${h}</th>`).join('')}</tr>`:''}${rows.map(r=>`<tr>${r.map((c,i)=>`<td class="${i?'n':''}">${c}</td>`).join('')}</tr>`).join('')}</table>`; }
+
+// ---------- tooltip ----------
+function bindTip(svg){
+  svg.querySelectorAll('[data-tip]').forEach(el=>{
+    el.addEventListener('mousemove',e=>{tip.innerHTML=el.getAttribute('data-tip');tip.style.display='block';tip.style.left=Math.min(e.clientX+14,innerWidth-290)+'px';tip.style.top=(e.clientY+12)+'px';});
+    el.addEventListener('mouseleave',()=>tip.style.display='none');
+  });
+}
+
+// ---------- charts ----------
+function hbar(host, items, unit){
+  const W=Math.max(320,host.clientWidth||520), rowH=21, lw=180, rw=128, H=items.length*rowH+8;
+  const max=Math.max(...items.map(i=>i.v))||1, pw=W-lw-rw;
+  let s=`<svg width="${W}" height="${H}" role="img" aria-label="Horizontal bar chart">`;
+  items.forEach((it,i)=>{
+    const y=i*rowH+4, w=Math.max(1,it.v/max*pw);
+    s+=`<g data-tip="<b>${it.k}</b><br>${it.tipv}">`;
+    s+=`<rect x="0" y="${y-1}" width="${W}" height="${rowH}" fill="transparent"/>`;
+    s+=`<text x="${lw-8}" y="${y+13}" text-anchor="end">${it.k}</text>`;
+    s+=`<path d="M${lw},${y+3} h${Math.max(0,w-4)} a4,4 0 0 1 4,4 v6 a4,4 0 0 1 -4,4 h-${Math.max(0,w-4)} z" fill="${it.c||'var(--series-1)'}"/>`;
+    s+=`<text class="t1" x="${lw+w+6}" y="${y+13}">${it.lab}</text></g>`;
+  });
+  host.innerHTML=s+'</svg>'; bindTip(host.querySelector('svg'));
+}
+function lineChart(host, xs, series, o){
+  const W=Math.max(320,host.clientWidth||520), H=o.h||210, m={l:62,r:14,t:10,b:34};
+  const pw=W-m.l-m.r, ph=H-m.t-m.b;
+  const ys=series.flatMap(s=>s.y.filter(isFinite));
+  if(!ys.length){host.innerHTML='<p class="note">No feasible points in range.</p>';return;}
+  let y0=Math.min(...ys), y1=Math.max(...ys); if(o.zero) y0=Math.min(0,y0); const pad=(y1-y0)*0.08||1; y1+=pad; if(!o.zero) y0-=pad;
+  const xl=o.log, xa=xl?Math.log(xs[0]):xs[0], xb=xl?Math.log(xs[xs.length-1]):xs[xs.length-1];
+  const X=x=>m.l+((xl?Math.log(x):x)-xa)/(xb-xa)*pw, Y=y=>m.t+(1-(y-y0)/(y1-y0))*ph;
+  let s=`<svg width="${W}" height="${H}" role="img" aria-label="${o.title||'line chart'}">`;
+  for(let i=0;i<=4;i++){const yv=y0+(y1-y0)*i/4, y=Y(yv); s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y}" y2="${y}" stroke="var(--grid)"/><text x="${m.l-6}" y="${y+4}" text-anchor="end">${o.yfmt(yv)}</text>`;}
+  for(let i=0;i<=5;i++){const xv=xl?Math.exp(xa+(xb-xa)*i/5):xa+(xb-xa)*i/5; s+=`<text x="${X(xv)}" y="${H-16}" text-anchor="middle">${sig(xv)}</text>`;}
+  s+=`<text x="${m.l+pw/2}" y="${H-2}" text-anchor="middle">${o.xlabel}</text>`;
+  s+=`<text x="${m.l}" y="${m.t-1}" class="t1" style="font-size:11px"></text>`;
+  series.forEach(sr=>{
+    let d='',pen=false; xs.forEach((x,i)=>{const y=sr.y[i]; if(isFinite(y)){d+=(pen?'L':'M')+X(x).toFixed(1)+','+Y(y).toFixed(1);pen=true;} else pen=false;});
+    s+=`<path d="${d}" fill="none" stroke="${sr.c}" stroke-width="2" stroke-linejoin="round"/>`;
+    xs.forEach((x,i)=>{ if(sr.bad&&sr.bad[i]&&isFinite(sr.y[i])) s+=`<circle cx="${X(x)}" cy="${Y(sr.y[i])}" r="2.5" fill="var(--bad)"/>`; });
+  });
+  if(o.mark!=null){ const xm=X(o.mark); s+=`<line x1="${xm}" x2="${xm}" y1="${m.t}" y2="${m.t+ph}" stroke="var(--text-muted)" stroke-dasharray="3 3"/><text x="${xm+4}" y="${m.t+11}">current</text>`; }
+  s+=`<line class="xh" x1="0" x2="0" y1="${m.t}" y2="${m.t+ph}" stroke="var(--text-secondary)" visibility="hidden"/>`;
+  s+=`<rect class="hit" x="${m.l}" y="${m.t}" width="${pw}" height="${ph}" fill="transparent"/>`;
+  host.innerHTML=s+'</svg>';
+  const svg=host.querySelector('svg'), xh=svg.querySelector('.xh'), hit=svg.querySelector('.hit');
+  hit.addEventListener('mousemove',e=>{
+    const r=svg.getBoundingClientRect(), px=e.clientX-r.left; let bi=0,bd=1e9; xs.forEach((x,i)=>{const dd=Math.abs(X(x)-px); if(dd<bd){bd=dd;bi=i;}});
+    xh.setAttribute('x1',X(xs[bi]));xh.setAttribute('x2',X(xs[bi]));xh.setAttribute('visibility','visible');
+    tip.innerHTML=`<b>${o.xlabel}: ${sig(xs[bi])}</b><br>`+series.map(sr=>`<span style="color:${sr.c}">■</span> ${sr.n}: ${isFinite(sr.y[bi])?o.yfmt(sr.y[bi]):'infeasible'}${sr.bad&&sr.bad[bi]?' <span style="color:var(--bad)">(violates constraint)</span>':''}`).join('<br>');
+    tip.style.display='block'; tip.style.left=Math.min(e.clientX+14,innerWidth-290)+'px'; tip.style.top=(e.clientY+12)+'px';
+  });
+  hit.addEventListener('mouseleave',()=>{tip.style.display='none';xh.setAttribute('visibility','hidden');});
+}
+function tornado(host, rows, base){
+  const W=Math.max(320,host.clientWidth||520), rowH=22, lw=240, H=rows.length*rowH+26, pw=W-lw-16;
+  const mx=Math.max(0.01,...rows.flatMap(r=>[Math.abs(r.lo),Math.abs(r.hi)]));
+  const cx=lw+pw/2, sc=v=>v/mx*(pw/2-4);
+  let s=`<svg width="${W}" height="${H}" role="img" aria-label="Sensitivity tornado chart">`;
+  s+=`<line x1="${cx}" x2="${cx}" y1="0" y2="${H-20}" stroke="var(--text-muted)"/>`;
+  [-mx,-mx/2,mx/2,mx].forEach(v=>s+=`<text x="${cx+sc(v)}" y="${H-6}" text-anchor="middle">${(v*100).toFixed(1)}%</text>`);
+  rows.forEach((r,i)=>{
+    const y=i*rowH+3;
+    s+=`<g data-tip="<b>${LABEL[r.key]||r.key}</b><br>−20% → ${(r.lo*100>=0?'+':'')}${(r.lo*100).toFixed(2)}%${r.vl?` <span style='color:var(--bad)'>(violates: ${r.vl})</span>`:''}<br>+20% → ${(r.hi*100>=0?'+':'')}${(r.hi*100).toFixed(2)}%${r.vh?` <span style='color:var(--bad)'>(violates: ${r.vh})</span>`:''}">`;
+    s+=`<rect x="0" y="${y-2}" width="${W}" height="${rowH}" fill="transparent"/>`;
+    s+=`<text x="${lw-8}" y="${y+12}" text-anchor="end">${(r.vl||r.vh)?'⚠ ':''}${(LABEL[r.key]||r.key).replace(/ \(.*\)$/,'').slice(0,34)}</text>`;
+    [[r.lo,'var(--series-1)',0],[r.hi,'var(--series-2)',8]].forEach(([v,c,dy])=>{ const w=sc(v); s+=`<rect x="${w<0?cx+w:cx}" y="${y+dy}" width="${Math.max(1,Math.abs(w))}" height="7" rx="2" fill="${c}"/>`; });
+    s+='</g>';
+  });
+  host.innerHTML=s+'</svg>'; bindTip(host.querySelector('svg'));
+}
+
+// ---------- render ----------
+const MASS_GROUP = {'Compute boards':'Payload','Cold plates':'Thermal','Radiation shield':'Payload','PMAD':'Power','Battery':'Power','Power harness':'Power',
+ 'Solar array blanket':'Power','Array booms & mechanisms':'Structure','Radiator panels':'Thermal','Radiator booms & mechanisms':'Structure',
+ 'Coolant inventory':'Thermal','Pumps & accumulators':'Thermal','Heat pump':'Thermal','ADCS':'GNC','Avionics':'Avionics','Comms (ISL + ground)':'Comms',
+ 'Propulsion hardware':'Propulsion','Core structure':'Structure','Signal harness':'Structure','System margin':'Margin','Propellant':'Propulsion','Propellant tankage':'Propulsion'};
+
+function render(){
+  const r = M.evaluate(P);
+  if(r.infeasible){ $('status').innerHTML=`<div class="msg bad">Infeasible: ${r.infeasible}</div>`; return; }
+  const st=[]; r.viol.forEach(v=>st.push(`<div class="msg bad">Constraint violated: ${v}</div>`)); r.warn.forEach(v=>st.push(`<div class="msg warn">${v}</div>`));
+  if(!r.conv) st.push('<div class="msg warn">Coupled solver did not fully converge.</div>');
+  $('status').innerHTML=st.join('');
+
+  const k=[
+    ['Satellite wet mass', fmt(r.m_wet,0)+' kg', `${fmt(r.kg_per_kW,1)} kg/kW · ${fmt(r.W_per_kg,1)} W/kg`],
+    ['Radiator area', fmt(r.A_rad,0)+' m²', `${fmt(r.q_rad_net,0)} W/m² net · ${fmt(r.A_rad/P.P_IT_kW,2)} m²/kW`],
+    ['Solar array area', fmt(r.A_sa,0)+' m²', `${fmt(r.q_array,0)} W/m² EOL · ${fmt(r.P_array/1e3,1)} kW`],
+    ['Coolant', fmt(r.m_fluid,0)+' kg', `${fmt(r.vol_fluid*1e3,0)} L · ${fmt(r.mdot,2)} kg/s`],
+    ['Satellites', fmt(r.N,0), `${fmt(P.total_GW,2)} GW IT · ${fmt(r.tot_chips/1e6,2)} M accelerators`],
+    ['Launches', fmt(r.launches,0), `${r.sats_per_launch} sats/launch · ${fmt(r.tot_mass_t/1000,1)} kt`],
+    ['Space $/kW-yr', usd(r.usd_per_kWyr), `$${fmt(r.usd_per_gpu_hr,2)} per accelerator-hour`],
+    ['Ground $/kW-yr', usd(r.g_usd_per_kWyr), `space/ground ratio ${fmt(r.usd_per_kWyr/r.g_usd_per_kWyr,2)}×`],
+    ['Time to first power', `${fmt(r.time.T_g_exp,1)} yr ground`, `${fmt(r.time.T_s,1)} yr space · ${fmt(r.time.T_s_full,1)} yr to full fleet`],
+  ];
+  $('kpis').innerHTML=k.map(([l,v,s])=>`<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="s">${s}</div></div>`).join('');
+
+  // chain
+  const nodes=[['Junction (max)',C(r.Tj)],['Hottest coolant',C(r.T_hot)],['Radiator inlet',C(r.T_rin)]];
+  const arrs=[`cold plate (${r.innerTwo?'boiling':'liquid'})<br>${fmt(r.dT_jc,1)} K`, `HX<br>${fmt(P.dT_hx,1)} K`];
+  if(r.lift>0){ nodes.push(['Condenser (heat pump)',C(r.T_cond)]); arrs.push(`+${fmt(r.lift,0)} K lift<br>COP ${fmt(r.COP,1)}`); }
+  else if(!r.twoPhase){ nodes.push(['Radiator outlet',C(r.T_rout)]); arrs.push(`loop<br>${fmt(P.dT_loop,1)} K`); }
+  nodes.push(['Radiating surface (mean)', C((r.lift>0?r.T_cond:(r.T_rin+r.T_rout)/2)-r.dT_film)]); arrs.push(`film ${fmt(r.dT_film,1)} K<br>η_fin ${fmt(r.eta_fin,2)}`);
+  nodes.push(['Effective sink', C(Math.pow(r.qAbs/(P.sides*P.eps*5.670374e-8),0.25))]); arrs.push(`${fmt(r.q_rad_net,0)} W/m²`);
+  $('chain').innerHTML=nodes.map((n,i)=>`<div class="node"><div class="a">${n[0]}</div><div class="b">${fmt(n[1],1)} °C</div></div>${i<arrs.length?`<div class="arr">→<br>${arrs[i]}</div>`:''}`).join('');
+
+  // mass chart
+  const items=Object.entries(r.sub).filter(([_,v])=>v>0.05).sort((a,b)=>b[1]-a[1]).map(([kk,v])=>({k:kk,v,lab:`${fmt(v,0)} kg · ${fmt(v/r.m_wet*100,1)}%`,tipv:`${fmt(v,1)} kg (${fmt(v/r.m_wet*100,1)}% of wet)<br>${fmt(v/P.P_IT_kW,2)} kg per kW IT<br>Discipline: ${MASS_GROUP[kk]}`}));
+  $('massSub').textContent=`${fmt(r.m_dry,0)} kg dry + ${fmt(r.m_prop*(1+P.tank_frac),0)} kg propellant & tanks = ${fmt(r.m_wet,0)} kg wet`;
+  hbar($('massChart'), items);
+
+  // summary
+  const hdr=t=>[`<b>${t}</b>`,''];
+  $('summary').innerHTML=table([
+    hdr('Chip & reliability'),
+    ['Accelerators per satellite', fmt(r.n_chips,0)],
+    ['Cold-plate fluid · regime', `${r.cp_fluid_name} · ${r.innerTwo?'flow boiling':'single-phase'}${r.sepInner?' (inner loop)':''}`],
+    ['Cold-plate h · R conv + cond = total', `${fmt(r.h_cp,0)} W/m²K · ${r.R_conv.toFixed(4)} + ${P.R_coldplate_KW.toFixed(4)} = ${r.R_cp_total.toFixed(4)} K/W`],
+    ['Wetted heat flux · CHF estimate', `${fmt(r.q_wet/1e3,0)} kW/m² · ${isFinite(r.q_chf)?fmt(r.q_chf/1e3,0)+' kW/m²':'n/a'}`],
+    ['Leakage share · power per unit work vs reference', `${fmt(r.leak/r.pw*100,1)}% · ×${fmt(r.pw,3)}`],
+    ['HBM temperature · thermal-runaway loop gain', `${fmt(r.T_hbm-273.15,1)} °C · ${fmt(r.runaway,3)}`],
+    ['Wear-out acceleration · cycling failures', `×${fmt(r.acc,2)} · ${fmt(r.lam_cyc*100,2)}%/yr (${fmt(r.cyc_yr,0)} cycles/yr, ${fmt(r.dT_cyc,0)} K)`],
+    ['Effective compute failure rate · compute duty', `${fmt(r.afr_eff*100,2)}%/yr · ${fmt(r.duty*100,1)}%`],
+    hdr('Power'),
+    ['Total load / generation required', `${fmt(r.P_loads/1e3,1)} / ${fmt(r.P_array/1e3,1)} kW`],
+    ['  pumps · heat pump · thruster', `${fmt(r.P_pump,0)} · ${fmt(r.W_hp,0)} · ${fmt(r.P_thr,0)} W`],
+    ['  ADCS · comms · avionics', `${fmt(r.P_adcs,0)} · ${fmt(r.P_comms,0)} · ${fmt(P.avionics_W,0)} W`],
+    ['Array temperature (energy balance) · efficiency at EOL', `${fmt(r.T_arr-273.15,1)} °C · ${fmt(r.eta_op*r.eol*100,1)}%`],
+    ['Earth view factor, vertical plate · nadir plate', `${fmt(r.Fv,3)} · ${fmt(r.Fn,3)}`],
+    ['Battery: capacity · DoD from cycle life', `${fmt(r.E_batt_kWh,1)} kWh · ${fmt(r.DoD*100,0)}% (${fmt(r.cyc_yr*P.life_yr,0)} cycles)`],
+    ['Power harness (I²R at ' + P.bus_voltage_V + ' V)', fmt(r.m_pharness,1)+' kg'],
+    hdr('Thermal'),
+    ['Heat rejected · net radiator flux', `${fmt(r.Q_rej/1e3,1)} kW · ${fmt(r.q_rad_net,0)} W/m²`],
+    ['Absorbed environment · fin efficiency', `${fmt(r.qAbs,0)} W/m² · ${fmt(r.eta_fin*100,1)}%`],
+    ['Panel areal mass (dry)', fmt(r.panel_kg_m2,2)+' kg/m²'],
+    ['Coolant flow · tube velocity · Re', `${fmt(r.mdot,2)} kg/s · ${fmt(r.vel,2)} m/s · ${fmt(r.Re,0)}`],
+    ['Loop ΔP · operating pressure', `${fmt(r.dP_tot/1e3,0)} kPa · ${fmt(r.P_op/1e5,1)} bar`],
+    ['Tube wall (driver) · pressure · MMOD', `${fmt(r.tw*1e3,2)} mm (${r.tw_driver}) · ${fmt(r.t_press*1e3,2)} · ${fmt(r.t_mmod*1e3,2)} mm`],
+    ['Critical debris size · tube length', `${fmt(r.dcrit_cm*10,2)} mm · ${fmt(r.L_tube,0)} m`],
+    hdr('Structure & control'),
+    ['Solar wing length · boom mass · 1st mode', `${fmt(r.L_sa,1)} m · ${fmt(r.m_boom_sa,0)} kg · ${fmt(r.bs.f,2)} Hz`],
+    ['Radiator wing length · boom mass · 1st mode', `${fmt(r.L_rad,1)} m · ${fmt(r.m_boom_rad,0)} kg · ${fmt(r.br.f,2)} Hz`],
+    ['Torques: gravity gradient · SRP · aero', `${(r.tau_gg*1e3).toFixed(1)} · ${(r.tau_srp*1e3).toFixed(2)} · ${(r.tau_aero*1e3).toFixed(2)} mN·m`],
+    ['Momentum storage · torquer dipole', `${fmt(r.H_req,0)} N·m·s · ${fmt(r.D_mtq,0)} A·m²`],
+    ['Shield (required · used) · mission dose', `${fmt(r.x_req,2)} · ${fmt(r.shield_gcm2,2)} g/cm² · ${fmt(r.mission_dose,0)} rad`],
+    hdr('Comms & orbit'),
+    ['Optical terminals · capacity each · channels', `${r.n_term} · ${fmt(r.cap_term/1e9,0)} Gbps · ${r.ch_used}`],
+    ['Link-budget limit at range', `${fmt(r.R_link/1e9,0)} Gbps`],
+    ['Drag (mean · solar max) · SRP', `${(r.F_drag*1e3).toFixed(3)} · ${(r.F_drag_peak*1e3).toFixed(3)} · ${(r.F_srp*1e3).toFixed(2)} mN`],
+    ['Δv: drag/yr · disposal · total', `${fmt(r.dv_drag_yr,1)} · ${fmt(r.dv_deorbit,0)} · ${fmt(r.dv_tot,0)} m/s`],
+  ]);
+
+  // constellation
+  $('constSub').textContent=`${fmt(r.N,0)} satellites of ${fmt(P.P_IT_kW,0)} kW IT each`;
+  $('constellation').innerHTML=table([
+    ['Total launch mass', fmt(r.tot_mass_t,0)+' t'],
+    ['Total radiator area', fmt(r.tot_rad_km2,2)+' km²'],
+    ['Total solar array area', fmt(r.tot_sa_km2,2)+' km²'],
+    ['Total coolant inventory', fmt(r.tot_fluid_t,0)+' t'],
+    ['Total propellant', fmt(r.tot_prop_t,0)+' t'],
+    ['Accelerators', fmt(r.tot_chips,0)],
+    ['Orbit-raise Δv from parking orbit', fmt(r.dv_raise,0)+' m/s'],
+    ['Effective payload per launch', fmt(r.payload_eff_t,1)+' t'],
+    ['Satellites per launch (limited by)', `${fmt(r.sats_per_launch,0)} (${r.pack_limit}: ${r.by_mass} by mass, ${r.by_vol} by volume)`],
+    ['Stowed volume per satellite', fmt(r.V_stow,1)+' m³'],
+    ['Launches required', fmt(r.launches,0)],
+    ['Launches per year (deploy in 1 life)', fmt(r.launches/P.life_yr,0)],
+    ['Average fleet availability over life', fmt(r.avail*100,1)+'%'],
+  ]);
+
+  // econ
+  const ratio=r.usd_per_kWyr/r.g_usd_per_kWyr;
+  $('econ').innerHTML=table([
+    ['Compute hardware', usd(r.usd_compute), usd(r.usd_compute*r.N)],
+    [`Bus hardware (${usd(r.bus_usd_per_kg)}/kg effective)`, usd(r.usd_bus), usd(r.usd_bus*r.N)],
+    ['Launch (share of launches)', usd(r.usd_launch), usd(r.usd_launch*r.N)],
+    ['Operations over life', usd(r.usd_ops), usd(r.usd_ops*r.N)],
+    ['<b>Total</b>', '<b>'+usd(r.usd_sat)+'</b>', '<b>'+usd(r.usd_sat*r.N)+'</b>'],
+    ['Delivered IT kW-yr', fmt(r.kWyr,0), fmt(r.kWyr*r.N,0)],
+    ['<b>Space $/kW-yr</b>', '<b>'+usd(r.usd_per_kWyr)+'</b>', ''],
+    ['Ground $/kW-yr', usd(r.g_usd_per_kWyr), ''],
+  ],['','Per satellite','Constellation']) + `<div class="msg ${ratio<=1?'ok':'warn'}">${ratio<=1?`Space beats ground by ${fmt((1-ratio)*100,0)}%.`:`Space costs ${fmt(ratio,2)}× ground.`} ${r.be_launch>0?`Break-even launch price: <b>$${fmt(r.be_launch,0)}/kg</b>.`:`No launch price breaks even: compute degradation without repair (${fmt(r.avail*100,0)}% average availability) plus the hardening premium already cost more than the ground energy and facility savings. Lower the compute failure rate or the premium, or lengthen ground-equivalent life, to open a window.`}</div>`;
+
+  renderGeom(r); renderBus(r); renderCP(); renderTime(r); renderSweep(); renderSens();
+}
+function renderCP(){
+  const rows=[];
+  for (const [k,f] of Object.entries(M.FLUIDS)) for (const lp of ['twophase','single']) {
+    if (lp==='twophase' && !(f.hfg>0)) continue;
+    const q=M.evaluate(Object.assign({},P,{cp_fluid:k,cp_loop:lp,dT_hx:Math.max(P.dT_hx,3)}));
+    if (q.infeasible) continue;
+    const notes=[]; if(!f.cu_ok) notes.push('attacks Cu'); if(k==='ammonia') notes.push('toxic, conductive'); if(f.flam) notes.push('flammable '+f.flam); if(k==='water'||k==='pgw') notes.push('conductive'); if(k==='water') notes.push('freezes 0 °C');
+    q.viol.forEach(v=>notes.push('⚠ '+v.slice(0,40)));
+    const Pbar=M.psat(f,q.T_hot)/1e5;
+    rows.push({obj:q.objective, cells:[`${f.name} · ${lp==='twophase'?'boiling':'liquid'}`, fmt(q.h_cp,0), q.R_cp_total.toFixed(4), fmt(q.dT_jc,1), fmt(Pbar,1), fmt(q.A_rad/P.P_IT_kW,3), fmt(q.m_fluid/P.P_IT_kW,3), fmt(q.P_pump/P.P_IT_kW,2), fmt(q.kg_per_kW,2), usd(q.usd_per_kWyr), notes.join('; ')||'—']});
+  }
+  rows.sort((a,b)=>a.obj-b.obj);
+  $('cpCompare').innerHTML=table(rows.map(x=>x.cells),['Fluid · regime','h (W/m²K)','R total (K/W)','Junction→coolant ΔT (K)','P<sub>sat</sub> (bar)','Radiator m²/kW','Coolant kg/kW','Pump W/kW','Wet kg/kW','$/kW-yr','Notes']);
+}
+function renderTime(r){
+  const t=r.time, yrs=x=>isFinite(x)?fmt(x,1)+' yr':'—';
+  const gpw={grid:'grid interconnection',btm:'behind-the-meter gas',existing:'existing powered site'}[P.gnd_power];
+  $('timeTable').innerHTML=table([
+    ['Gating item', `${P.gnd_permit_months+P.gnd_build_months>=t.powerLead?'permitting + construction':gpw}`, 'licensing + first build'],
+    ['Time to first power (no blockage)', yrs(t.T_g), yrs(t.T_s)],
+    ['Expected time to first power', `${yrs(t.T_g_exp)} (${fmt(P.gnd_p_block*100,0)}% block risk)`, yrs(t.T_s)],
+    [`Time to full ${fmt(P.total_GW,2)} GW`, yrs(t.T_g_full)+' per campus', yrs(t.T_s_full)+` (${fmt(r.launches,0)} launches)`],
+    ['Deployment rate', 'site-limited', fmt(t.deploy_GW_yr,2)+' GW/yr'],
+    ['Discounted cost = break-even price', usd(t.lcoc_g)+'/kW-yr', usd(t.lcoc_s)+'/kW-yr'],
+    ['<b>Risk-adjusted NPV per kW</b>', '<b>'+usd(t.npv_g)+'</b>', '<b>'+usd(t.npv_s)+'</b>'],
+    ['Value lost per month of ground delay', usd(t.lost_value_per_month)+'/kW', ''],
+  ],['','Ground','Space']);
+  const b=t.be_delay; let msg, cls;
+  if (b.kind==='space_wins'){ msg='Space already has the higher NPV under these assumptions.'; cls='ok'; }
+  else if (b.kind==='ground_unprofitable'){ msg='The ground project loses money at this compute price, so delay cannot be priced. Raise revenue per kW-year.'; cls='warn'; }
+  else if (b.kind==='never'){ msg=`No ground delay makes space better: space NPV is ${usd(t.npv_s)}/kW, below the −${usd(P.gnd_dev_usd_kW)} floor of a ground project that never gets built. Space needs revenue above <b>${usd(t.lcoc_s)}/kW-yr</b> before NIMBY risk can tip the decision.`; cls='warn'; }
+  else { msg=`Space wins if ground power arrives more than <b>${fmt(b.months,0)} months</b> (${fmt(b.months/12,1)} yr) later than assumed, i.e. a total ground time-to-power above about ${fmt(t.T_g_exp+b.months/12,1)} years.`; cls='ok'; }
+  $('timeMsg').innerHTML=`<div class="msg ${cls}">${msg}</div>`;
+  const xs=[]; for(let m=0;m<=120;m+=4) xs.push(m);
+  lineChart($('delayChart'), xs, [{n:'Ground NPV',y:xs.map(x=>t.ngd(x)),c:'var(--series-1)'},{n:'Space NPV',y:xs.map(()=>t.npv_s),c:'var(--series-2)'}],
+    {xlabel:'Extra ground delay beyond assumptions (months)',yfmt:v=>usd(v),h:200,title:'NPV vs ground delay'});
+  const gTitle=P.gnd_power==='btm'?'gas':'grid';
+  $('otherMetrics').innerHTML=table([
+    ['Water consumed', fmt(t.water_m3_yr/1e6,1)+' million m³/yr', 'none in operation'],
+    ['Land', fmt(t.land_acres,0)+' acres', `none; ${fmt(t.rad_km2_per_GW+t.sa_km2_per_GW,1)} km² of deployed panels in orbit`],
+    [`CO₂ over ${P.life_yr} yr`, fmt(t.co2_g_t/1e6,2)+` Mt (${gTitle} power)`, fmt(t.co2_s_t/1e6,2)+' Mt (launches only)'],
+    ['Local permits &amp; hearings', 'zoning, air (BTM), water, utility commission', 'FCC/ITU licence, launch licence, export control'],
+    ['Exposure', 'local opposition, grid queue, turbine backlog', 'launch cadence, debris rules, no repair'],
+    ['Repairable', 'yes', 'no (failed hardware stays failed)'],
+  ],['','Ground','Space']);
+}
+
+// ---------- geometry render ----------
+function renderGeom(r){
+  const p=P, sb=Math.cbrt(r.V_enc*p.bus_vol_factor), w=p.sa_wing_width_m, wr=p.rad_wing_width_m, Ls=r.L_sa, Lr=r.L_rad, gap=1.0;
+  const polys=[]; // {pts:[[x,y,z]...], fill, stroke, kind}
+  const quad=(a,b,c,d,fill,kind,extra)=>polys.push(Object.assign({pts:[a,b,c,d],fill,kind},extra||{}));
+  // solar wings in z=0 plane along ±Y, stacked along X
+  const nPlus=Math.ceil(p.n_sa_wings/2), nMinus=Math.floor(p.n_sa_wings/2);
+  const saw=[];
+  [[1,nPlus],[-1,nMinus]].forEach(([sgn,n])=>{for(let i=0;i<n;i++){const x0=(i-(n-1)/2)*(w+0.6), y0=sgn*(sb/2+gap), y1=sgn*(sb/2+gap+Ls);
+    saw.push({x0,y0,y1}); quad([x0-w/2,y0,0],[x0+w/2,y0,0],[x0+w/2,y1,0],[x0-w/2,y1,0],'url(#gcell)','sa');}});
+  // radiator wings in x=0 plane along ±Z
+  const rw=[]; for(let i=0;i<p.n_rad_wings;i++){const sgn=i%2?-1:1, k=Math.floor(i/2), xo=k*0.8*(sgn), z0=sgn*(sb/2+gap), z1=sgn*(sb/2+gap+Lr);
+    rw.push({xo,z0,z1}); quad([xo,-wr/2,z0],[xo,wr/2,z0],[xo,wr/2,z1],[xo,-wr/2,z1],'url(#grad)','rad');}
+  // bus cube faces
+  const h=sb/2; const B=(x,y,z)=>[x*h,y*h,z*h];
+  quad(B(-1,-1,1),B(1,-1,1),B(1,1,1),B(-1,1,1),'#c9a43a','bus'); // top
+  quad(B(1,-1,-1),B(1,1,-1),B(1,1,1),B(1,-1,1),'#a9862a','bus'); // +x
+  quad(B(-1,1,-1),B(1,1,-1),B(1,1,1),B(-1,1,1),'#8c6d1f','bus'); // +y
+  // isometric projection: viewer toward (+x,+y,+z)
+  const c30=Math.cos(Math.PI/6), s30=0.5;
+  const prj=([x,y,z])=>[(x-y)*c30,(x+y)*s30-z];
+  const depth=pts=>pts.reduce((s,[x,y,z])=>s+x+y+z,0)/pts.length;
+  // bounds
+  let xs=[],ys=[]; polys.forEach(q=>q.pts.forEach(pt=>{const [a,b]=prj(pt); xs.push(a); ys.push(b);}));
+  const W=Math.max(360,$('geomRender').clientWidth||700), H=380, pad=28;
+  const minx=Math.min(...xs),maxx=Math.max(...xs),miny=Math.min(...ys),maxy=Math.max(...ys);
+  const sc=Math.min((W-2*pad)/(maxx-minx),(H-2*pad-30)/(maxy-miny));
+  const T=([x,y,z])=>{const [a,b]=prj([x,y,z]); return [pad+(a-minx)*sc+((W-2*pad)-(maxx-minx)*sc)/2, pad+(b-miny)*sc];};
+  polys.sort((a,b)=>depth(a.pts)-depth(b.pts));
+  const cellPx=Math.max(3,0.5*sc);
+  let s=`<svg width="${W}" height="${H}" role="img" aria-label="Isometric render of the satellite to scale" style="background:radial-gradient(ellipse at 30% 20%,#1b2433,#05070b);border-radius:8px">
+  <defs>
+   <pattern id="gcell" width="${cellPx}" height="${cellPx}" patternUnits="userSpaceOnUse"><rect width="${cellPx}" height="${cellPx}" fill="#14306a"/><path d="M0 0H${cellPx}V${cellPx}" fill="none" stroke="#3a5a9a" stroke-width="0.5"/></pattern>
+   <linearGradient id="grad" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#eef1f4"/><stop offset="1" stop-color="#b9c0c8"/></linearGradient>
+  </defs>`;
+  // stars
+  let seed=3; const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647; for(let i=0;i<70;i++) s+=`<circle cx="${(rnd()*W).toFixed(1)}" cy="${(rnd()*H).toFixed(1)}" r="${(rnd()*0.9+0.2).toFixed(2)}" fill="#fff" opacity="${(0.3+rnd()*0.6).toFixed(2)}"/>`;
+  for(const q of polys){
+    const d='M'+q.pts.map(pt=>T(pt).map(v=>v.toFixed(1)).join(',')).join('L')+'Z';
+    s+=`<path d="${d}" fill="${q.fill}" stroke="${q.kind==='bus'?'#5a4512':q.kind==='sa'?'#9fb3d9':'#7d8792'}" stroke-width="${q.kind==='bus'?0.8:0.6}"/>`;
+    if(q.kind==='rad'){ // tube lines along wing length, every ~nth tube
+      const [a,b,c,d2]=q.pts, nT=Math.max(1,Math.round((wr/p.tube_pitch_m)/Math.max(1,Math.ceil((wr/p.tube_pitch_m)/14))));
+      for(let i=1;i<nT;i++){const t=i/nT, p1=[a[0],a[1]+(b[1]-a[1])*t,a[2]], p2=[a[0],a[1]+(b[1]-a[1])*t,c[2]]; const [x1,y1]=T(p1),[x2,y2]=T(p2); s+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#9aa4ae" stroke-width="0.5"/>`;}
+    }
+  }
+  // booms (dark) along wing centerlines
+  saw.forEach(({x0,y0,y1})=>{const [x1,yy1]=T([x0,0,0]),[x2,yy2]=T([x0,y1,0]); s+=`<line x1="${x1}" y1="${yy1}" x2="${x2}" y2="${yy2}" stroke="#2b2f36" stroke-width="1.2" opacity="0.8"/>`;});
+  // sun arrow (+Z) and velocity (+X)
+  const o=T([0,0,0]); const zt=T([0,0,(sb/2+gap+Lr)*1.05]); 
+  s+=`<text x="${zt[0]-8}" y="${Math.max(14,zt[1]-6)}" text-anchor="end" style="fill:#ffd36b;font-size:11px">↑ sun (orbit normal)</text>`;
+  const vx=T([ (Math.max(...saw.map(a=>a.x0))+w/2)*1.25,0,0]); s+=`<text x="${vx[0]}" y="${vx[1]+14}" style="fill:#cfd6df;font-size:11px">→ velocity</text>`;
+  // scale bar 10 m
+  const sb10=10*sc*c30; s+=`<line x1="${pad}" y1="${H-14}" x2="${pad+sb10}" y2="${H-14}" stroke="#cfd6df" stroke-width="2"/><text x="${pad+sb10+6}" y="${H-10}" style="fill:#cfd6df;font-size:11px">10 m (along an axis)</text>`;
+  s+=`<text x="${W-pad}" y="${H-10}" text-anchor="end" style="fill:#8f9aa6;font-size:11px">blue: solar array · silver: radiator (edge-on to sun) · gold: bus</text>`;
+  $('geomRender').innerHTML=s+'</svg>';
+  // orthographic views with Starship for scale
+  const spanY=2*(sb/2+gap+Ls), spanX=Math.max(...saw.map(a=>Math.abs(a.x0)+w/2))*2, spanZ=(p.n_rad_wings>1?2:1)*(sb/2+gap+Lr)+(p.n_rad_wings>1?0:sb/2);
+  const VW=Math.max(320,$('geomViews').clientWidth||420), VH=230, m=10;
+  const ship={w:9,h:52};
+  const totW=Math.max(spanX,14)+spanY+ship.w+20, sc2=Math.min((VW-2*m)/totW,(VH-40)/Math.max(spanY,spanZ,ship.h));
+  let v=`<svg width="${VW}" height="${VH}" role="img" aria-label="Orthographic views to scale"><g transform="translate(${m},20)">`;
+  // view from sun: X right, Y down
+  let ox=0, cy=(Math.max(spanY,spanZ,ship.h)*sc2)/2;
+  v+=`<text x="${ox}" y="-6" class="t1" style="font-size:11px">From the sun</text>`;
+  saw.forEach(({x0,y0,y1})=>{const yA=Math.min(y0,y1),yB=Math.max(y0,y1); v+=`<rect x="${ox+(x0-w/2+spanX/2)*sc2}" y="${cy+yA*sc2}" width="${w*sc2}" height="${(yB-yA)*sc2}" fill="#14306a" stroke="#9fb3d9" stroke-width="0.6"/>`;});
+  v+=`<rect x="${ox+(spanX/2-sb/2)*sc2}" y="${cy-sb/2*sc2}" width="${sb*sc2}" height="${sb*sc2}" fill="#c9a43a"/>`;
+  rw.forEach(({xo})=>{v+=`<line x1="${ox+(spanX/2+xo)*sc2}" y1="${cy-wr/2*sc2}" x2="${ox+(spanX/2+xo)*sc2}" y2="${cy+wr/2*sc2}" stroke="#b9c0c8" stroke-width="2"/>`;});
+  // view along velocity (ram): Y right, Z up
+  ox+=Math.max(spanX*sc2,84)+16;
+  v+=`<text x="${ox}" y="-6" class="t1" style="font-size:11px">Along velocity</text>`;
+  const cx2=ox+spanY/2*sc2;
+  v+=`<line x1="${ox}" y1="${cy}" x2="${ox+spanY*sc2}" y2="${cy}" stroke="#4d6fb5" stroke-width="2"/>`;
+  rw.forEach(({z0,z1})=>{const zA=Math.min(z0,z1),zB=Math.max(z0,z1); v+=`<rect x="${cx2-wr/2*sc2}" y="${cy-zB*sc2}" width="${wr*sc2}" height="${(zB-zA)*sc2}" fill="#d9dee4" stroke="#7d8792" stroke-width="0.6"/>`;});
+  v+=`<rect x="${cx2-sb/2*sc2}" y="${cy-sb/2*sc2}" width="${sb*sc2}" height="${sb*sc2}" fill="#c9a43a"/>`;
+  // Starship for scale
+  ox+=Math.max(spanY*sc2,80)+16;
+  v+=`<text x="${ox}" y="-6" class="t1" style="font-size:11px">Starship</text>`;
+  v+=`<path d="M${ox} ${cy+ship.h/2*sc2} V${cy-ship.h/2*sc2+ship.w*sc2} Q${ox+ship.w/2*sc2} ${cy-ship.h/2*sc2-2} ${ox+ship.w*sc2} ${cy-ship.h/2*sc2+ship.w*sc2} V${cy+ship.h/2*sc2} Z" fill="var(--surface-2)" stroke="var(--text-muted)"/>`;
+  v+=`</g><line x1="${m}" y1="${VH-10}" x2="${m+10*sc2}" y2="${VH-10}" stroke="var(--text-secondary)" stroke-width="2"/><text x="${m+10*sc2+6}" y="${VH-6}">10 m</text></svg>`;
+  $('geomViews').innerHTML=v;
+  $('geomSub').textContent=`Drawn from the current design. Dawn–dusk attitude: solar wings face the sun; radiator wings are edge-on to it, normal to ${p.rad_orient==='ram'?'the velocity':'nadir'}. Deployed span about ${fmt(spanY,0)} m × ${fmt(spanX,0)} m × ${fmt(spanZ,0)} m.`;
+  $('geomTable').innerHTML=table([
+    ['Solar array', `${fmt(r.A_sa,0)} m² in ${p.n_sa_wings} wings of ${fmt(w,1)} × ${fmt(Ls,1)} m`],
+    ['Radiator', `${fmt(r.A_rad,0)} m² in ${p.n_rad_wings} wings of ${fmt(wr,1)} × ${fmt(Lr,1)} m (both faces radiate)`],
+    ['Solar ÷ radiator area', fmt(r.A_sa/r.A_rad,1)+'×'],
+    ['Bus', `${fmt(sb,1)} m cube; compute enclosure ${fmt(r.V_enc,1)} m³`],
+    ['Wing first bending mode', `solar ${fmt(r.bs.f,2)} Hz · radiator ${fmt(r.br.f,2)} Hz`],
+    ['Stowed volume', `${fmt(r.V_stow,1)} m³ → ${r.sats_per_launch} per launch (${r.pack_limit}-limited)`],
+    ['For comparison', 'ISS solar arrays: ~2,500 m² in 8 wings (approx.)'],
+  ]);
+}
+const GROUP_COLOR={Power:'var(--series-2)',Thermal:'var(--series-1)'};
+function renderBus(r){
+  const b=r.busCost, simple=P.cost_mode!=='bottomup';
+  $('busSub').innerHTML = simple
+    ? `Using the single $/kg input (${usd(P.bus_usd_kg)}/kg). For reference, the bottom-up model below gives ${usd(b.total)} per satellite = ${usd(b.total/r.m_noncompute)}/kg. Switch “Satellite cost method” to use it.`
+    : `${usd(b.total)} per satellite = <b>${usd(r.bus_usd_per_kg)}/kg</b> of non-compute dry mass, ${usd(b.total/P.P_IT_kW)} per kW IT. Fleet-average learning factor ×${b.learning_factor.toFixed(2)} (${fmt(r.N,0)} units, ${Math.round(P.learning_rate*100)}% curve, unit costs set at unit ${fmt(P.ref_qty,0)}). Bars: blue = thermal, orange = power, grey = other.`;
+  const items=b.items.filter(i=>i.v>1).sort((a,c)=>c.v-a.v).map(i=>({k:i.k,v:i.v,c:GROUP_COLOR[i.grp]||'var(--text-muted)',lab:`${usd(i.v)} · ${fmt(i.v/b.total*100,1)}%`,tipv:`${usd(i.v)} per satellite (${fmt(i.v/b.total*100,1)}%)<br>${usd(i.v/P.P_IT_kW)} per kW IT<br>Driver: ${i.drv}${b.learning_factor!==1?` × learning ${b.learning_factor.toFixed(2)}`:''}<br>Group: ${i.grp}`}));
+  hbar($('busChart'), items);
+}
+
+// sweep
+function renderSweep(){
+  const key=$('sweepVar').value, v=M.DESIGN_VARS.find(d=>d.key===key);
+  const xs=M.gridVals(v,v.lo,v.hi,48);
+  const rs=xs.map(x=>M.evaluate(Object.assign({},P,{[key]:x})));
+  const om=P.objective, obj=om==='mass';
+  const y=rs.map(r=>r.infeasible?NaN:(om==='mass'?r.kg_per_kW:om==='npv'?r.time.npv_s:r.usd_per_kWyr));
+  const bad=rs.map(r=>!r.infeasible&&r.viol.length>0);
+  lineChart($('sweepChart'), xs, [{n:om==='mass'?'Wet kg/kW':om==='npv'?'Space NPV $/kW':'$/delivered kW-yr',y,c:'var(--series-1)',bad}], {xlabel:v.label,log:v.log,yfmt:obj?(t=>fmt(t,1)):(t=>usd(t)),mark:P[key],title:'Objective vs '+v.label});
+  $('sweepChart2').innerHTML='';
+  const leg=document.createElement('div'); leg.className='legend'; leg.innerHTML='<span><i style="background:var(--series-1)"></i>Radiator m²/kW</span><span><i style="background:var(--series-2)"></i>Solar array m²/kW</span>';
+  const ch=document.createElement('div'); $('sweepChart2').append(leg,ch);
+  lineChart(ch, xs, [
+    {n:'Radiator m²/kW',y:rs.map(r=>r.infeasible?NaN:r.A_rad/r.p.P_IT_kW),c:'var(--series-1)'},
+    {n:'Solar array m²/kW',y:rs.map(r=>r.infeasible?NaN:r.A_sa/r.p.P_IT_kW),c:'var(--series-2)'},
+  ], {xlabel:v.label,log:v.log,yfmt:t=>fmt(t,2),mark:P[key],h:170,zero:true});
+  $('sweepNote').textContent='Red dots mark points that violate a constraint. Dashed line marks the current value.';
+}
+function renderSens(){
+  const keys=['life_yr','compute_usd_per_kW','launch_usd_kg','afr_compute','Ea_eV','leak_frac_ref','Tj_max_C','R_coldplate_KW','wet_area_factor','die_area_cm2','eps','eta_cell','blanket_kg_m2','compute_kg_per_kW','pmad_kg_per_kW','margin','tid_tol_krad','f_min_Hz','isl_Gbps_per_kW','mmod_F1mm','dose_p_rad_yr','space_premium'].concat(P.cost_mode==='bottomup'?['cell_usd_W','isl_usd_fixed','ait_usd_fixed','cost_reserve','array_usd_m2','rad_fab_usd_m2']:['bus_usd_kg']);
+  const rows=M.sensitivity(P,keys).filter(r=>isFinite(r.lo)&&isFinite(r.hi)).sort((a,b)=>Math.max(Math.abs(b.lo),Math.abs(b.hi))-Math.max(Math.abs(a.lo),Math.abs(a.hi)));
+  $('sensSub').textContent=`Change in ${P.objective==='mass'?'wet kg/kW':P.objective==='npv'?'space NPV (shown as % of |NPV|; positive = worse)':'$/delivered kW-yr'} when each input moves ±20% (junction temperature in °C). Penalties are not applied here; ⚠ marks inputs whose ±20% move crosses a constraint (hover for which).`;
+  tornado($('sensChart'), rows);
+}
+
+// ---------- optimizer ----------
+function buildVarChecks(){
+  const def=M.DESIGN_VARS.map(v=>v.key).filter(k=>k!=='alt_km');
+  $('varChecks').innerHTML=M.DESIGN_VARS.map(v=>`<label><input type="checkbox" value="${v.key}" ${def.includes(v.key)?'checked':''}> ${v.label} <span class="note">[${v.lo}–${v.hi}]</span></label>`).join('');
+  $('sweepVar').innerHTML=M.DESIGN_VARS.map(v=>`<option value="${v.key}">${v.label}</option>`).join('');
+}
+$('runOpt').addEventListener('click',()=>{
+  const act=[...$('varChecks').querySelectorAll('input:checked')].map(i=>i.value);
+  P.objective=$('objSel').value;
+  $('runOpt').disabled=true; $('optOut').innerHTML='<div class="msg">Optimizing…</div>';
+  setTimeout(()=>{
+    const before=M.evaluate(P), o=M.optimize(P,act,{discrete:$('discrete').checked}), a=o.result;
+    const fmtv=(k,x)=>typeof x==='number'?sig(x):k==='cp_mat'?(M.CP_MATS[x]?.name||x):(M.FLUIDS[x]?.name||M.FIN_MATS[x]?.name||x);
+    const rows=[...act,'fluid','loop','cp_fluid','cp_loop','fin_mat','rad_orient','cp_mat'].map(k=>[LABEL[k]||k, fmtv(k,P[k]), fmtv(k,o.x[k])]);
+    const kp=(lab,f,b,aa)=>[lab,f(b),f(aa)];
+    rows.push(['<b>Outcomes</b>','','']);
+    rows.push(kp('$ / delivered kW-yr',x=>usd(x),before.usd_per_kWyr,a.usd_per_kWyr));
+    rows.push(kp('Wet kg / kW IT',x=>fmt(x,2),before.kg_per_kW,a.kg_per_kW));
+    rows.push(kp('Space NPV / kW',x=>usd(x),before.time.npv_s,a.time.npv_s));
+    rows.push(kp('Radiator m² / kW',x=>fmt(x,3),before.A_rad/before.p.P_IT_kW,a.A_rad/a.p.P_IT_kW));
+    rows.push(kp('Coolant kg / kW',x=>fmt(x,3),before.m_fluid/before.p.P_IT_kW,a.m_fluid/a.p.P_IT_kW));
+    rows.push(kp('Satellites · launches',x=>x,`${fmt(before.N)} · ${fmt(before.launches)}`,`${fmt(a.N)} · ${fmt(a.launches)}`));
+    rows.push(kp('Constraint violations',x=>x,before.viol.length,a.viol.length));
+    $('optOut').innerHTML=table(rows,['Variable','Current','Optimum'])+`<div class="row" style="margin-top:8px"><button class="primary" id="applyOpt">Apply optimum to inputs</button><span class="note">${fmt(o.evals,0)} coupled evaluations</span></div>`+(a.viol.length?`<div class="msg bad">Optimum still violates: ${a.viol.join('; ')}</div>`:'');
+    $('applyOpt').onclick=()=>{ P=Object.assign({},o.x); syncInputs(); render(); };
+    $('runOpt').disabled=false;
+  },30);
+});
+$('objSel').addEventListener('change',()=>{P.objective=$('objSel').value; render();});
+$('sweepVar').addEventListener('change',renderSweep);
+$('presetSel').innerHTML=Object.entries(PR).map(([k,v])=>`<option value="${k}"${k===presetKey?' selected':''}>${v._name}</option>`).join('');
+$('presetSel').onchange=e=>{presetKey=e.target.value; P=presetVals(presetKey); $('objSel').value=P.objective; syncInputs(); render();};
+$('reset').onclick=()=>{P=presetVals(presetKey); $('objSel').value=P.objective; syncInputs(); render();};
+$('export').onclick=()=>{ const t=JSON.stringify(P,null,1); const box=$('copybox'); box.value=t; box.style.display='block'; box.select(); try{navigator.clipboard.writeText(t).then(()=>{$('export').textContent='Copied';setTimeout(()=>$('export').textContent='Copy inputs (JSON)',1500);}).catch(()=>{});}catch(e){} };
+$('theme').onclick=()=>{ const root=document.documentElement; const dark=root.getAttribute('data-theme')? root.getAttribute('data-theme')==='dark' : matchMedia('(prefers-color-scheme: dark)').matches; root.setAttribute('data-theme',dark?'light':'dark'); };
+let tmr=null; function schedule(){ clearTimeout(tmr); tmr=setTimeout(render,120); }
+addEventListener('resize',schedule);
+
+// ---------- DSM ----------
+(function(){
+  const d=['Compute','Power','Thermal','Coolant','Structure','ADCS','Propulsion','Comms','Launch','Cost'];
+  const X={ 'Compute':['Power','Thermal','Coolant','Structure','Comms','Cost'], 'Power':['Thermal','Structure','ADCS','Propulsion','Cost'], 'Thermal':['Coolant','Power','Structure','ADCS','Propulsion'],
+   'Coolant':['Power','Thermal','Structure'], 'Structure':['Propulsion','Launch','Cost','ADCS'], 'ADCS':['Power','Structure'], 'Propulsion':['Power','Structure','Thermal'],
+   'Comms':['Power','Thermal','Structure'], 'Launch':['Cost'], 'Cost':[] };
+  const why={'Compute→Power':'IT load','Compute→Thermal':'heat & T_junction','Compute→Coolant':'cold-plate inventory, ΔP','Compute→Structure':'mass, shield area','Compute→Comms':'scale-out bandwidth','Compute→Cost':'hardware $, failures',
+   'Power→Thermal':'PMAD losses','Power→Structure':'array, battery mass','Power→ADCS':'array area → inertia','Power→Propulsion':'array → drag area','Power→Cost':'bus mass',
+   'Thermal→Coolant':'flow, tube length','Thermal→Power':'heat-pump work','Thermal→Structure':'radiator mass','Thermal→ADCS':'radiator area','Thermal→Propulsion':'drag area',
+   'Coolant→Power':'pump power','Coolant→Thermal':'film ΔT','Coolant→Structure':'fluid mass','Structure→Propulsion':'Δv → propellant','Structure→Launch':'sats per launch','Structure→Cost':'$/kg','Structure→ADCS':'',
+   'ADCS→Power':'wheel power','ADCS→Structure':'ADCS mass','Propulsion→Power':'thruster power','Propulsion→Structure':'prop + tank mass','Propulsion→Thermal':'PPU heat',
+   'Comms→Power':'terminal power','Comms→Thermal':'terminal heat','Comms→Structure':'terminal mass','Launch→Cost':'launch $'};
+  let h='<table class="dsm"><tr><th></th>'+d.map(c=>`<th>${c}</th>`).join('')+'</tr>';
+  d.forEach((r,i)=>{ h+=`<tr><th style="text-align:right">${r}</th>`+d.map((c,j)=>{ if(i===j) return `<td class="d">■</td>`; const on=X[r].includes(c); return on?`<td class="x" title="${why[r+'→'+c]||''}">${(why[r+'→'+c]||'●')}</td>`:'<td></td>'; }).join('')+'</tr>'; });
+  $('dsm').innerHTML=h+'</table>';
+})();
+
+// ---------- notes ----------
+$('notes').innerHTML=`<ul>
+<li><b>Chip physics.</b> Leakage doubles every Δ<sub>L</sub> kelvin, so electrical power per unit of work is pw = 1 − f<sub>L</sub> + f<sub>L</sub>·2<sup>(Tj−Tref)/Δ<sub>L</sub></sup>. "Useful IT power" sets the chip count, compute mass and compute cost, while actual draw = useful × pw sets power and heat. The junction chain is T<sub>coolant,hot</sub> = Tj − R·TDP·pw, and HBM = coolant + R<sub>HBM</sub>·P<sub>HBM</sub>, which must stay under its limit. Thermal-runaway loop gain = (dP<sub>leak</sub>/dT)·R.</li>
+<li><b>Cold plate.</b> Junction-to-coolant resistance = conduction (TIM, lid, base; input) + 1/(h·A<sub>wet</sub>), with A<sub>wet</sub> = die area × microchannel enhancement. Two-phase h comes from the Cooper nucleate-boiling correlation, h = 55·p<sub>r</sub><sup>0.12</sup>(−log₁₀p<sub>r</sub>)<sup>−0.55</sup>M<sup>−0.5</sup>q<sup>0.67</sup>. That captures each fluid's reduced pressure and molar mass, which is why refrigerants near 30–40% of critical pressure boil so well. Single-phase uses laminar microchannel Nu·k/D<sub>h</sub>. CHF uses the Zuber–Kutateladze estimate (conservative for flow boiling). A separate inner cold-plate loop, with its own fluid, regime, flow and inventory, couples to the radiator loop through the intermediate HX. Properties are single-point near 50–60 °C.</li>
+<li><b>Reliability.</b> Wear-out follows Arrhenius: λ = λ<sub>ref</sub>[f<sub>th</sub>·e<sup>(Ea/k)(1/Tref − 1/Tj)</sup> + (1 − f<sub>th</sub>)]. When compute throttles in eclipse it adds Coffin–Manson thermal cycling: λ<sub>cyc</sub> = λ<sub>c,ref</sub>·(N/N<sub>ref</sub>)·(ΔT/ΔT<sub>ref</sub>)<sup>n</sup>. Average delivered fraction = (1 − e<sup>−λL</sup>)/(λL) × compute duty.</li>
+<li><b>Eclipses.</b> Inclined LEO uses cylindrical shadow at β = 0: f = asin(R<sub>E</sub>/a)/π. A dawn–dusk orbit has short seasonal eclipses (inputs). "Throttle" powers only housekeeping in eclipse and loses duty. "Ride through" sizes the battery for full load over the longest eclipse and oversizes the array to recharge in the remaining sunlight.</li>
+<li><b>Solar array.</b> Cell temperature comes from an energy balance: α·S − η·S + (ε<sub>f</sub>+ε<sub>b</sub>)·F<sub>v</sub>·237 + albedo = (ε<sub>f</sub>+ε<sub>b</sub>)σT⁴. Efficiency is then corrected by the temperature coefficient. Degradation scales with the altitude dose factor.</li>
+<li><b>Battery.</b> Depth of discharge comes from cycle life N = N<sub>ref</sub>·DoD<sup>−k</sup>, solved for the cycles flown over the design life.</li>
+<li><b>Power harness.</b> Conductor mass to hold I²R loss at fraction f: m = ρ<sub>m</sub>ρ<sub>e</sub>L²P/(fV²) × insulation, where L is the round-trip length set by wing length. Voltage is capped by a plasma-arcing limit.</li>
+<li><b>Radiator environment.</b> Earth view factors are computed from geometry. A plate with normal ⟂ radial has F = [atan(1/√(H²−1)) − √(H²−1)/H²]/π. A nadir-facing plate has F = 1/H², where H = r/R<sub>E</sub>. Orientation trades Earth loading against drag area.</li>
+<li><b>Radiator.</b> A single-phase radiator is integrated along the coolant path: A = ∫ṁc<sub>p</sub>dT/(nη<sub>fin</sub>εσT⁴ − q<sub>abs</sub>). Fin efficiency = tanh(mL)/mL with m = √(4εσT³/kt). The film ΔT uses Dittus–Boelter (or Nu = 4.36 for laminar flow).</li>
+<li><b>Tube wall.</b> Thickness is the maximum of three requirements:
+  <ul><li>pressure containment, with Clausius–Clapeyron vapour pressure;</li>
+  <li>an MMOD ballistic limit, the Cour-Palais single wall divided by the facesheet bumper factor, at the critical particle size where expected penetrations = −ln(PNP) over the vulnerable tube area and life;</li>
+  <li>minimum gauge.</li></ul></li>
+<li><b>Coolant.</b> ṁ = Q/(c<sub>p</sub>ΔT) for single-phase, or Q/(h<sub>fg</sub>x) for two-phase. ΔP uses Darcy friction, and pump power = V̇ΔP/η. Ammonia in copper cold plates without an intermediate loop is flagged as incompatible.</li>
+<li><b>Deployables.</b> Each wing is a uniform cantilever on booms. The required stiffness is EI = (2πf<sub>min</sub>/3.516)²·m′L⁴, so boom mass per length is a fraction of the total: m′<sub>b</sub> = a(m′<sub>w</sub> + m′<sub>b</sub>), with a = kL⁴·2ρ/(Er²), floored at minimum gauge. Because the boom must stiffen itself, the L⁴ growth sets a physical size limit per wing.</li>
+<li><b>ADCS.</b> Momentum storage is sized from three torques:
+  <ul><li>gravity gradient, 1.5μ/r³·I·sin2θ, cyclic, so H = τT/4π;</li>
+  <li>solar pressure, F·offset;</li>
+  <li>aero, F<sub>drag,max</sub>·offset, both secular over one orbit and dumped by magnetorquers with D = τ/(0.5B).</li></ul>
+  Wheels are 4 × H/2 at a given specific momentum.</li>
+<li><b>Radiation.</b> A two-component dose–depth curve, D(x) = [D<sub>e</sub>e<sup>−x/λe</sup> + D<sub>p</sub>e<sup>−x/λp</sup>]·(h/650)<sup>k</sup>, is solved for the thickness that keeps D·L·RDM below the weakest part's TID tolerance. The defaults are placeholder calibrations, roughly consistent with ~150 rad/yr behind modest shielding at 650 km. Replace them with SPENVIS/SHIELDOSE output for your orbit.</li>
+<li><b>Optical links.</b> Received power P<sub>rx</sub> = P<sub>tx</sub>G²(λ/4πd)²η, capped at P<sub>tx</sub>η in the near field, where G = (πD/λ)². The rate limit is P<sub>rx</sub>/(hν·photons per bit). Terminal capacity = min(link limit, channels × rate). Terminal mass and power scale with aperture and channels.</li>
+<li><b>Orbit.</b> Drag = ½ρv²C<sub>D</sub>A, using projected areas from array tilt and radiator orientation. Thrusters are sized for solar-max density. Propellant comes from the rocket equation. Launch packing takes the minimum of mass and fairing-volume limits, with payload derated for orbit raising.</li>
+<li><b>Time to power &amp; NPV.</b> Ground first power T<sub>g</sub> = max(permitting + construction, power lead time), where the power lead is the interconnection wait, the turbine lead time, or zero for an existing site. With probability p the site is blocked and restarts after a further delay, losing its development cost. Space first power T<sub>s</sub> = licensing + first-unit build + slip, then satellites deploy uniformly over launches ÷ cadence. NPV per kW = Σ discounted [revenue × delivered fraction − energy/ops] − capex, using continuous discounting at ρ = ln(1 + WACC). Revenue decays at the failure rate λ in space and stays at constant availability on the ground. The facility is paid mid-construction, compute at first power. The discounted cost per delivered kW-yr equals the revenue at which NPV = 0. Break-even delay is the extra ground delay at which ground NPV falls to space NPV. Water, land and CO₂ are per GW of IT. Space CO₂ counts launches only, not manufacturing.</li>
+<li><b>Satellite cost.</b> Each line is priced on its physical driver (W, m², m of tube, kg by material, N·m·s, A·m², channels). Integration & test and a reserve are added, then a Wright learning curve.</li>
+<li><b>Still parametric.</b> Compute board kg/kW, PMAD kg/kW and efficiency, pump and heat-pump specific masses, core structure fraction (launch-load path), MMOD flux and dose calibrations, and all unit costs. These are technology-level inputs, not derived.</li>
+</ul>`;
+
+buildInputs(); buildVarChecks(); render();
+})();
+</script>
+</body>
+</html>

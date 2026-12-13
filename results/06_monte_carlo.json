@@ -1,0 +1,120 @@
+{
+ "N": 3000,
+ "ranges": {
+  "afr_compute": [
+   0.02,
+   0.1,
+   true
+  ],
+  "Ea_eV": [
+   0.5,
+   0.9,
+   false
+  ],
+  "launch_usd_kg": [
+   50,
+   600,
+   true
+  ],
+  "cell_usd_W": [
+   0.25,
+   2.0,
+   true
+  ],
+  "compute_usd_per_kW": [
+   18000,
+   35000,
+   false
+  ],
+  "blanket_kg_m2": [
+   0.4,
+   1.0,
+   false
+  ],
+  "core_kg_m2": [
+   0.4,
+   1.2,
+   false
+  ],
+  "learning_rate": [
+   0.8,
+   0.92,
+   false
+  ],
+  "ops_usd_sat_yr": [
+   2000,
+   30000,
+   true
+  ],
+  "gnd_usd_kWh": [
+   0.04,
+   0.12,
+   false
+  ],
+  "gnd_facility_usd_kW": [
+   8000,
+   16000,
+   false
+  ],
+  "gnd_interconnect_months": [
+   24,
+   84,
+   false
+  ],
+  "value_usd_kWyr": [
+   9000,
+   18000,
+   false
+  ]
+ },
+ "stats": {
+  "SpaceX-aligned (hot, Tj 95 \u00b0C)": {
+   "p10": 1.4153926163726611,
+   "p50": 1.5969608066389287,
+   "p90": 1.8514517466934248,
+   "P_cheaper": 0.0,
+   "P_npv_pos": 0.44866666666666666,
+   "P_beats_ground_npv": 0.0,
+   "frac_violating": 0.0,
+   "spearman": {
+    "afr_compute": 0.6026183994020443,
+    "Ea_eV": 0.03326703747411527,
+    "launch_usd_kg": 0.5016441632937959,
+    "cell_usd_W": 0.13021918113546455,
+    "compute_usd_per_kW": -0.30919572813285867,
+    "blanket_kg_m2": 0.1083895564877285,
+    "core_kg_m2": 0.03381683664631518,
+    "learning_rate": 0.1151907830211981,
+    "ops_usd_sat_yr": 0.07085629453958828,
+    "gnd_usd_kWh": -0.34854755428306156,
+    "gnd_facility_usd_kW": -0.18454904050544893,
+    "gnd_interconnect_months": 0.00690725987858443,
+    "value_usd_kWyr": -0.02315208746134305
+   }
+  },
+  "Cost optimum (cool)": {
+   "p10": 1.296471167126803,
+   "p50": 1.4343393413297405,
+   "p90": 1.6293156508379192,
+   "P_cheaper": 0.0,
+   "P_npv_pos": 0.585,
+   "P_beats_ground_npv": 0.0003333333333333333,
+   "frac_violating": 0.0,
+   "spearman": {
+    "afr_compute": 0.34574416063824,
+    "Ea_eV": -0.030689361632151288,
+    "launch_usd_kg": 0.6359478106608677,
+    "cell_usd_W": 0.14363460707051187,
+    "compute_usd_per_kW": -0.32740125948902876,
+    "blanket_kg_m2": 0.05123231458136828,
+    "core_kg_m2": 0.039534780837197865,
+    "learning_rate": 0.1892635854737317,
+    "ops_usd_sat_yr": 0.10527245125249457,
+    "gnd_usd_kWh": -0.41714341568260166,
+    "gnd_facility_usd_kW": -0.2161403195711466,
+    "gnd_interconnect_months": 0.011388479043164338,
+    "value_usd_kWyr": -0.02582222998024777
+   }
+  }
+ }
+}
