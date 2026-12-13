@@ -32,7 +32,7 @@ def main():
         r_opt = o['result']
         for lab, r in [('Hot preset design', r_hot), ('Re-optimised design', r_opt)]:
             t = r.time
-            rows.append([name, lab, fmt(r.usd_per_kWyr), f'{r.space_over_ground:.2f}×', fmt(t.npv_s), fmt(t.npv_g),
+            rows.append([name, lab, ' · '.join(r.viol) or 'Pass', fmt(r.usd_per_kWyr), f'{r.space_over_ground:.2f}×', fmt(t.npv_s), fmt(t.npv_g),
                          be_text(t), fmt(r.p['Tj_max_C']), fmt(r.p['P_IT_kW'])])
             ratios[lab].append(r.space_over_ground)
             js.setdefault(name, {})[lab] = dict(usd=r.usd_per_kWyr, ratio=r.space_over_ground, npv_s=t.npv_s,
@@ -65,7 +65,7 @@ The re-optimised design maximises space NPV per kW (SLSQP). Ground NPV includes 
 interconnection time (preset: 48-month interconnect, 30 % chance of a 24-month block). "Ground delay to break even"
 is the extra delay on the ground at which ground and orbit have equal NPV.
 
-{md_table(rows, ['Scenario', 'Design', '$/kW-yr', 'Space ÷ ground', 'Space NPV $/kW', 'Ground NPV $/kW', 'Ground delay to break even', 'Tj °C', 'kW/sat'])}
+{md_table(rows, ['Scenario', 'Design', 'Screening', '$/kW-yr', 'Space ÷ ground', 'Space NPV $/kW', 'Ground NPV $/kW', 'Ground delay to break even', 'Tj °C', 'kW/sat'])}
 
 ![scenarios](../figures/08_scenarios.png)
 """)

@@ -24,10 +24,10 @@ Each design below is re-optimised (SLSQP) including formation range, aperture or
 
 | Mode | $/kW-yr | Space ÷ ground | kW/sat | Tj °C | Compute sat kg | Power-sat kg per client | System kg/kW | Receiver / array m² | Power-sat array or mirror m² | Power-sat radiator m² | Beam capture | Sunlight → compute DC | Range km | Violations |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Onboard solar | 9,530 | 1.44× | 111 | 63 | 1,751 | 0 | 15.7 | 472 | 0 | 0 | — | 18.2 % | — | — |
-| Laser beaming | 11,966 | 1.80× | 111 | 63 | 1,493 | 5,859 | 66.0 | 94 | 2,094 | 413 | 95 % | 4.1 % | 1.0 | — |
-| Microwave beaming | 11,284 | 1.70× | 143 | 64 | 1,762 | 4,837 | 46.1 | 92 | 1,277 | 81 | 95 % | 8.6 % | 0.5 | — |
-| Mirror (concentrated sunlight) | 9,284 | 1.40× | 111 | 61 | 1,576 | 99 | 15.1 | 265 | 0 | 0 | 95 % | 11.6 % | 0.3 | — |
+| Onboard solar | 9,620 | 1.45× | 111 | 60 | 1,816 | 0 | 16.3 | 471 | 0 | 0 | — | 18.2 % | — | — |
+| Laser beaming | 12,171 | 1.83× | 111 | 60 | 1,594 | 5,846 | 66.9 | 93 | 2,089 | 412 | 95 % | 4.1 % | 1.0 | — |
+| Microwave beaming | 10,274 | 1.55× | 253 | 69 | 3,188 | 4,671 | 31.1 | 164 | 2,276 | 144 | 95 % | 8.6 % | 0.2 | — |
+| Mirror (concentrated sunlight) | 9,458 | 1.43× | 111 | 60 | 1,704 | 78 | 16.1 | 301 | 0 | 0 | 95 % | 12.2 % | 0.3 | — |
 
 ![cost by mode](../figures/09a_power_modes_cost.png)
 
@@ -36,7 +36,7 @@ Each design below is re-optimised (SLSQP) including formation range, aperture or
 | Mode | Array (sun → DC) | PMAD | Transmitter | Capture | Receiver | DC → DC | Sunlight → compute DC | Power-sat array m²/kW | Power-sat radiator m²/kW |
 |---|---|---|---|---|---|---|---|---|---|
 | Laser beaming | 18.2 % | 95 % | 45 % | 95 % | 55 % | 23.5 % | 4.1 % | 18.8 | 3.71 |
-| Microwave beaming | 18.2 % | 95 % | 65 % | 95 % | 80 % | 49.4 % | 8.6 % | 8.9 | 0.57 |
+| Microwave beaming | 18.2 % | 95 % | 65 % | 95 % | 80 % | 49.4 % | 8.6 % | 9.0 | 0.57 |
 
 Onboard needs 4.2 m² of array per kW. Each conversion in the beam chain turns a large share of its input
 into heat that needs its own radiator, so the power satellites need about
@@ -51,10 +51,10 @@ Compute-satellite life (chip refresh) varies; power satellites stay at 15 years.
 
 | Mode | 2-yr compute life | 3-yr compute life | 5-yr compute life | 7-yr compute life |
 |---|---|---|---|---|
-| Onboard solar | 21,861 | 15,005 | 9,531 | 7,195 |
-| Laser beaming | 24,139 | 17,327 | 11,959 | 9,762 |
-| Microwave beaming | 22,837 | 16,393 | 11,282 | 9,190 |
-| Mirror (concentrated sunlight) | 21,235 | 14,611 | 9,321 | 6,991 |
+| Onboard solar | 22,079 | 15,141 | 9,620 | 7,257 |
+| Laser beaming | 24,446 | 17,581 | 12,164 | 10,040 |
+| Microwave beaming | 22,255 | 15,648 | 10,404 | 8,155 |
+| Mirror (concentrated sunlight) | 21,516 | 14,874 | 9,458 | 7,167 |
 
 ![refresh](../figures/09b_refresh_interval.png)
 
@@ -75,30 +75,18 @@ beaming needs cheap receivers as much as it needs efficiency.
 
 ![mirror](../figures/09d_mirror_concentration.png)
 
-## What this says
+## Interpretation
 
-1. **Beaming electricity loses to onboard solar.** A solar array is already the cheapest, lightest way to turn
-   sunlight into DC, and it radiates its own waste heat for free. A laser or microwave link adds two more
-   conversions at roughly 45–80 % each, so the power satellites need about 2× (microwave) to 4.5× (laser) the array
-   area of onboard solar, plus radiators for the transmitter losses. Laser beaming optimises to $11,966/kW-yr and microwave to
-   $11,284/kW-yr, against $9,530 for onboard solar.
-2. **The grid analogy breaks on efficiency, not on lifetime.** The ground grid works because transmission loses a few
-   percent. Here the "transmission" loses half (microwave) to three quarters (laser) of the DC. A 15-year power
-   satellite does not pay for that. Refreshing chips faster does help the grid model, as the analogy predicts: laser
-   beaming goes from about 26 % more expensive than onboard at a 5-year refresh to about 10 % at 2 years, and
-   microwave from 18 % to 4 %. But neither crosses over.
-3. **Mirrors are the exception.** Reflecting sunlight has no conversion loss, and a 0.2 kg/m² mirror is far lighter
-   and cheaper than an array. Concentrating 2.2 suns onto a smaller compute array optimises to
-   $9,284/kW-yr (1.40× ground vs 1.44× onboard). Limits: arrays
-   heat up under concentration (cell temperature caps it near 2–3 suns without active cooling), and reflected
-   sunlight spreads at 9.3 mrad, so mirrors must fly within about 1 km of the compute satellite.
-   Geometry that works: in a dawn-dusk orbit the Sun is roughly normal to the orbit plane. Mirrors fly on the
-   anti-Sun side, offset out of the array's shadow, and bounce light almost straight back onto the **rear face of
-   bifacial cells** (heterojunction silicon, which SpaceX is tooling up for, is naturally ~90 % bifacial). The model's
-   0.85 mirror factor is that bifaciality times a near-normal incidence. Radiation pressure on a 0.2 kg/m² mirror is
-   about 3×10⁻⁵ m/s², but it points mostly out of the orbit plane, which in relative orbital motion only shifts the
-   mirror's equilibrium position by about 30 m rather than demanding continuous thrust.
-4. **Where beaming could still win** is outside this cost model: power on demand for satellites whose load is spiky,
-   tiny compute satellites that cannot carry large wings, operation through eclipse from power satellites in
-   different orbits, or receivers that are actively cooled at much higher flux. For a steady GW-scale compute
-   fleet, generating power where it is used wins.
+| Architecture | Screening | Cost per kW-year |
+|---|---|---|
+| Onboard solar | Pass | $9,620 |
+| Laser beaming | Pass | $12,171 |
+| Microwave beaming | Pass | $10,274 |
+| Mirror (concentrated sunlight) | Pass | $9,458 |
+
+Mirror (concentrated sunlight) has the lowest cost among the 4 passing designs.
+
+The comparison includes power satellite hardware, launches and operations. Laser and microwave
+systems lose energy during conversion and transmission. Mirror concentration increases array
+temperature. The sweeps illustrate sensitivity to these assumptions. A cost crossover alone does
+not establish thermal feasibility, formation stability or continuous service.

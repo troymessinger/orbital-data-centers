@@ -43,8 +43,10 @@ def save(fig, name):
 
 
 def dump(name, obj):
+    # Undefined statistics and infinite break-even delays have no JSON number.
+    clean = json.loads(json.dumps(obj, default=_json_default), parse_constant=lambda _: None)
     with open(os.path.join(RESULTS, name), 'w') as f:
-        json.dump(obj, f, indent=1, default=_json_default)
+        json.dump(clean, f, indent=1, allow_nan=False)
 
 
 def load(name):

@@ -1,6 +1,6 @@
 # 03 — Optimizer comparison
 
-Problem: minimise $ per delivered kW-yr, starting from the SpaceX-aligned preset (start: $10,574,
+Problem: minimise $ per delivered kW-yr, starting from the SpaceX-aligned preset (start: $10,577,
 1.59× ground). All 15 design variables are free (power per satellite, junction temperature,
 altitude, wing counts and widths, tube pitch and diameter, fin thickness, boom diameter, bus voltage, loop ΔT,
 HX ΔT, heat-pump lift) plus 252 discrete branches (radiator fluid × loop type × fin material × orientation ×
@@ -8,9 +8,9 @@ cold-plate fluid; ammonia in the electronics bay excluded). One model evaluation
 
 | Method | $/kW-yr | Space ÷ ground | Evaluations | Seconds | kW/sat | Tj °C | kg/kW | Sats per launch (continuous → whole) | Branch | Violations |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Coordinate descent (browser) | 9,503 | 1.43× | 38,806 | 41 | 111 | 63 | 15.7 | 54.02 → 54 | r1234ze/twophase, al fins, ram, direct | 0 |
-| SLSQP per branch | 9,540 | 1.44× | 107,259 | 125 | 143 | 59 | 14.7 | 44.75 → 44 | r1234ze/twophase, cfrp fins, ram, direct | 0 |
-| CMA-ES (3 branches) | 9,563 | 1.44× | 18,000 | 19 | 128 | 61 | 15.0 | 49.02 → 49 | r1234ze/twophase, cfrp fins, nadir, direct | 0 |
+| Coordinate descent (browser) | 9,603 | 1.45× | 38,806 | 38 | 111 | 60 | 16.6 | 51.02 → 51 | ammonia/twophase, al fins, ram, inner water/single | 0 |
+| SLSQP per branch | 9,643 | 1.45× | 120,876 | 122 | 159 | 61 | 15.1 | 39.02 → 39 | r1233/twophase, cfrp fins, ram, inner water/single | 0 |
+| CMA-ES (3 branches) | 9,632 | 1.45× | 18,000 | 20 | 112 | 63 | 16.5 | 51.00 → 51 | water/single, al fins, ram, direct | 0 |
 
 Best: **Coordinate descent (browser)**.
 

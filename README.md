@@ -117,3 +117,15 @@ with judgement. Results are for comparing designs and finding what matters, not 
 - 65 % multijunction GaAs laser power converters (2026) — https://www.mdpi.com/2304-6732/13/3/246
 - Fraunhofer ISE 68.9 % GaAs cell under laser light — https://www.materials.fraunhofer.de/en/press/ise---record-efficiency-of-68-9--for-gaas-thin-film-photovoltaic.html
 - DARPA POWER record (800 W over 8.6 km; ~20 % receiver efficiency; >50 % wall-plug industrial lasers) — https://spectrum.ieee.org/darpa-optical-wireless-power
+
+## Local power comparison
+
+After installing requirements, run `python serve_model.py` in the repository root and open
+http://127.0.0.1:8765/. Under **Compare power architectures**, set separation and clients
+per power satellite, then select **Compare four designs**. The local server evaluates
+the current spacecraft inputs in all four modes. Editing the design clears the previous table.
+The static page keeps its onboard-only behavior. Stop the local server with Ctrl+C.
+
+The table uses the spacecraft model's lifetime cost and launch assumptions. It excludes
+fleet replacements, workload utilization and additional packing reserves. Analysis 09
+optimizes each architecture separately, so its results can differ from this fixed-input comparison.

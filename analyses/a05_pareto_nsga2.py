@@ -67,8 +67,7 @@ SpaceX-aligned cost and technology inputs. Population 100, 80 generations ({res[
 * The SpaceX-aligned preset sits off the front: with the same inputs there are designs that are cheaper and no
   heavier, mostly by choosing a different power per satellite and wing layout.
 * If failed chips are replaced (servicing, fast satellite turnover) or simply fail less, the cost optimum moves
-  toward the hot, light end. Analysis 07: at 0.5 %/yr the cost-optimal Tj rises to about 80 °C and running at 95 °C
-  costs only 0.3 % more.
+  toward the hot, light end. See [analysis 07](07_hot_vs_cool_chips.md) for the temperature sweep.
 """)
     print('a05 done', len(front))
 

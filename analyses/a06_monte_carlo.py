@@ -84,6 +84,7 @@ def main():
     rows = [[n, f"{s['p10']:.2f}×", f"{s['p50']:.2f}×", f"{s['p90']:.2f}×", f"{100 * s['P_feasible']:.1f} %", f"{100 * s['P_cheaper_given_feasible']:.1f} %", f"{100 * s['P_cheaper']:.1f} %",
              f"{100 * s['P_npv_pos']:.0f} %", f"{100 * s['P_beats_ground_npv']:.0f} %"] for n, s in stats.items()]
     rng_rows = [[k, f'{lo:g}', f'{hi:g}', 'log-uniform' if lg else 'uniform'] for k, (lo, hi, lg) in UNCERTAIN.items()]
+    rows = [['—' if value.startswith('nan') else value for value in row] for row in rows]
     top = sorted(sp.items(), key=lambda kv: -abs(kv[1]))[:4]
     write_md('06_monte_carlo.md', f"""
 # 06 — Monte Carlo: the odds that orbit beats ground
@@ -92,7 +93,7 @@ Each design is held fixed while {len(UNCERTAIN)} uncertain inputs vary independe
 ({N:,} samples, same samples for both designs). The ground NPV includes the permitting and power-interconnect delay,
 so "beats ground on NPV" captures the time-to-power argument as well as cost.
 
-{md_table(rows, ['Design', 'P10', 'Median', 'P90', 'P(feasible)', 'P(cheaper | feasible)', 'P(feasible and cheaper)', 'P(space NPV > 0)', 'P(space NPV > ground NPV)'])}
+{md_table(rows, ['Design', 'P10', 'Median', 'P90', 'P(feasible)', 'P(cheaper given feasible)', 'P(feasible and cheaper)', 'P(space NPV > 0)', 'P(space NPV > ground NPV)'])}
 
 ![monte carlo](../figures/06_monte_carlo.png)
 
@@ -107,7 +108,7 @@ Inputs that move the answer most (rank correlation with space ÷ ground, cool de
 
 * Percentiles and rank correlations are conditional on engineering feasibility.
 * All unconditional success probabilities count infeasible samples as failures.
-* NaN indicates no feasible sample or undefined conditional statistic. Re-optimize the designs before drawing conclusions.
+* A dash indicates no feasible sample or undefined conditional statistic. Re-optimize the designs before drawing conclusions.
 """)
     print('a06 done', {k: (round(v['p50'], 2), round(v['P_beats_ground_npv'], 2)) for k, v in stats.items()})
 

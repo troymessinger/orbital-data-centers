@@ -32,7 +32,8 @@ def main():
                'Cost-optimised (from SpaceX preset)': evaluate(best)}
     S = {k: summary(r) for k, r in designs.items()}
 
-    rows = []
+    rows = [['Constraint screening'] + ['Fail' if r.viol else 'Pass' for r in designs.values()]]
+    flags = '\n'.join(f'- **{name}** — {issue}' for name, r in designs.items() for issue in r.viol)
     metrics = [('$ per delivered kW-yr', 'usd_per_kWyr', 0), ('Space ÷ ground', 'ratio', 2), ('IT power per satellite, kW', 'P_IT_kW', 0),
                ('Junction temperature, °C', 'Tj_C', 0), ('Wet mass, kg', 'm_wet_kg', 0), ('kg per kW', 'kg_per_kW', 1),
                ('kW per tonne', 'kW_per_t', 0), ('Solar array, m²', 'A_sa', 0), ('Array W/m² (end of life)', 'q_array', 0),
@@ -77,6 +78,11 @@ def main():
     write_md('02_spacex_vs_baseline.md', f"""
 # 02 — SpaceX AI1-aligned preset vs the generic baseline
 
+{flags or 'All three designs pass the implemented screens.'}
+
+Costs for failed designs are diagnostic only. The critical heat flux screen still needs
+validation under microgravity forced-flow conditions.
+
 ## How well the preset reproduces SpaceX's published AI1 numbers
 
 {md_table(pub, ['Quantity', 'SpaceX (published)', 'Model, SpaceX-aligned preset'])}
@@ -101,7 +107,7 @@ reaching 1,400 W/m² needs about Tj 105 °C, which puts HBM at about 108 °C, pa
 
 ## What the comparison says
 
-* With SpaceX-style launch and cell costs, orbit falls from about 2.1× ground (generic baseline) to about 1.6×.
+* The baseline costs {S['Generic baseline (defaults)']['ratio']:.2f}× ground and the SpaceX-aligned preset costs {sx['ratio']:.2f}× ground under the selected assumptions.
 * The hot design (Tj 95 °C) keeps the radiator small, but chips fail at about
   {S['SpaceX AI1-aligned preset']['afr'] * 100:.1f} %/yr. With no repair, average availability over life is
   {S['SpaceX AI1-aligned preset']['avail'] * 100:.0f} %.

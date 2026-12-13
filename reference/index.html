@@ -142,6 +142,15 @@ html{scroll-behavior:smooth} @media(prefers-reduced-motion:reduce){html{scroll-b
       <label>Mass / volume growth (%)<input id="studioGrowth" type="number" min="0" max="100" value="10" step="1"></label>
     </div>
     <div id="studioResults" aria-live="polite"></div>
+    <details id="powerPanel" hidden><summary>Compare power architectures</summary><div class="fields">
+      <p class="sub">Uses current spacecraft inputs and Python defaults for power hardware. Fleet settings and reserve packing are excluded. Costs for failed designs are diagnostic only.</p>
+      <div class="studio-controls">
+        <label>Separation (km)<input id="powerRange" type="number" min="0.01" max="100" value="1" step="0.01"></label>
+        <label>Clients per power satellite<input id="powerClients" type="number" min="1" max="100" value="4"></label>
+        <button type="button" id="powerRun">Compare four designs</button>
+      </div>
+      <div id="powerOutput" aria-live="polite" style="overflow:auto"></div>
+    </div></details>
     <details open><summary>Fleet deployment &amp; workload economics</summary><div class="fields">
       <p class="sub">Monthly expected-value simulation. Uses current spacecraft cost, survival, launch cadence, and the reserve packing above. No servicing or external power assets.</p>
       <div class="studio-controls">
@@ -1257,7 +1266,43 @@ function renderStudio(r){
     `<div class="grid2"><div class="kpi"><div class="l">Communication per step</div><div class="v">${fmt(comm,3)} s</div></div><div class="kpi"><div class="l">Satellites / launch with reserve</div><div class="v">${packed}</div><div class="s">vs ${r.sats_per_launch} nominal • mass and volume only</div></div></div>`;
   renderFleet(r, packed, efficiency);
 }
+let powerRevision = 0;
+if(document.documentElement.dataset.power==='local'){
+  $('powerPanel').hidden=false;
+  $('powerPanel').oninput=clearPower;
+  $('powerRun').onclick=async()=>{
+    const out=$('powerOutput'), revision=++powerRevision;
+    out.textContent='Evaluating…';
+    try{
+      const response=await fetch('/compare',{method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({inputs:P,distance:Number($('powerRange').value),clients:Number($('powerClients').value)})});
+      if(!response.ok) throw Error();
+      const rows=await response.json();
+      if(revision!==powerRevision)return;
+      const table=document.createElement('table');
+      const header=table.createTHead().insertRow();
+      for(const name of ['Source','System kg/kW','Power satellites','Total launches','Cost/kW-year','Screening']){
+        const th=document.createElement('th'); th.textContent=name; header.append(th);
+      }
+      const body=table.createTBody();
+      for(const values of rows){
+        const row=body.insertRow();
+        for(const value of values)row.insertCell().textContent=value;
+        row.lastElementChild.style.whiteSpace='normal';
+        row.lastElementChild.style.color=values.at(-1)==='Pass'?'#148568':'#c55634';
+      }
+      out.replaceChildren(table);
+    }catch{
+      if(revision===powerRevision)out.textContent='Check the local Python server, separation (0.01–100 km) and client count (1–100 whole satellites).';
+    }
+  };
+}
+function clearPower(){
+  powerRevision++;
+  $('powerOutput').replaceChildren();
+}
 function render(){
+  clearPower();
   const r = M.evaluate(P);
   if(r.infeasible){ $('status').textContent='Infeasible: '+r.infeasible; $('status').className='studio-status bad-state'; $('kpis').innerHTML=''; $('studioResults').textContent='No converged design.'; $('fleetResults').textContent='No converged design.'; $('fleetChart').innerHTML=''; document.querySelectorAll('main > .card, main > .grid2').forEach(el=>{if(el.id!=='architecture')el.hidden=true}); return; }
   $('status').className='';
