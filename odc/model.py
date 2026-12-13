@@ -57,7 +57,7 @@ def psat(fl, T):
 
 
 def kutateladze(fl, T):
-    """Zuber/Kutateladze pool-boiling critical heat flux, W/m^2 (microchannel flow boiling usually exceeds it)."""
+    """Zuber/Kutateladze pool-boiling critical heat flux, W/m^2 (unvalidated for orbital flow boiling)."""
     P = psat(fl, T)
     rv = P * fl['M'] / (R_GAS * T)
     sigma = fl.get('sigma') or 0.01
@@ -219,6 +219,8 @@ def evaluate(pin=None, **kw):
     cap_term = min(R_link, p.isl_channels * p.isl_ch_Gbps * 1e9)
     isl_bps = p.isl_Gbps_per_kW * p.P_IT_kW * 1e9
     n_term = max(p.isl_min_terms, math.ceil(isl_bps / cap_term))
+    if p.get('paired_ring'):
+        n_term += n_term % 2
     ch_used = min(p.isl_channels, math.ceil(isl_bps / n_term / (p.isl_ch_Gbps * 1e9)))
     m_term = p.isl_kg_fixed + p.isl_kg_per_m2_ap * Dap * Dap
     P_term = p.isl_W_fixed + p.isl_W_per_ch * ch_used + p.isl_tx_W / p.isl_wallplug

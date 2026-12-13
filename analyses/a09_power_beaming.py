@@ -157,14 +157,18 @@ def main():
     save(fig, '09d_mirror_concentration.png')
 
     dump('09_power_beaming.json', dict(designs={m: dict(x={k: v for k, v in X[m].items() if not callable(v)},
-                                                         usd=R[m].usd_per_kWyr, ratio=R[m].space_over_ground,
+                                                         violations=R[m].viol, usd=R[m].usd_per_kWyr, ratio=R[m].space_over_ground,
                                                          ps={k: v for k, v in (R[m].ps or {}).items() if not isinstance(v, dict)})
                                                 for m in MODES},
                                        refresh=dict(lives=lives, usd=life_res), laser_breakeven=be,
                                        mirror_sweep=dict(conc=list(concs), T_arr=mt, usd=mc)))
     life_rows = [[LABEL[m]] + [fmt(v) if v else 'infeasible' for v in life_res[m]] for m in MODES]
     be_txt = ', '.join(f"{L}-yr power satellites: {'%.0f %%' % (100 * v) if v else 'not reached below 80 %'}" for L, v in be.items())
-    rm, rl, rw, ro = R['mirror'], R['laser'], R['microwave'], R['onboard']
+    passing = [m for m in MODES if not R[m].viol]
+    ranking = 'No candidate passed screening. All costs are diagnostic.'
+    if passing:
+        winner = min(passing, key=lambda m: R[m].usd_per_kWyr)
+        ranking = f'{LABEL[winner]} has the lowest cost among the {len(passing)} passing designs.'
     write_md('09_power_beaming.md', f"""
 # 09 — Separate power satellites: beaming power to generic compute satellites
 
@@ -230,33 +234,16 @@ beaming needs cheap receivers as much as it needs efficiency.
 
 ![mirror](../figures/09d_mirror_concentration.png)
 
-## What this says
+## Interpretation
 
-1. **Beaming electricity loses to onboard solar.** A solar array is already the cheapest, lightest way to turn
-   sunlight into DC, and it radiates its own waste heat for free. A laser or microwave link adds two more
-   conversions at roughly 45–80 % each, so the power satellites need about 2× (microwave) to 4.5× (laser) the array
-   area of onboard solar, plus radiators for the transmitter losses. Laser beaming optimises to ${rl.usd_per_kWyr:,.0f}/kW-yr and microwave to
-   ${rw.usd_per_kWyr:,.0f}/kW-yr, against ${ro.usd_per_kWyr:,.0f} for onboard solar.
-2. **The grid analogy breaks on efficiency, not on lifetime.** The ground grid works because transmission loses a few
-   percent. Here the "transmission" loses half (microwave) to three quarters (laser) of the DC. A 15-year power
-   satellite does not pay for that. Refreshing chips faster does help the grid model, as the analogy predicts: laser
-   beaming goes from about 26 % more expensive than onboard at a 5-year refresh to about 10 % at 2 years, and
-   microwave from 18 % to 4 %. But neither crosses over.
-3. **Mirrors are the exception.** Reflecting sunlight has no conversion loss, and a 0.2 kg/m² mirror is far lighter
-   and cheaper than an array. Concentrating {rm.p['mir_conc']:.1f} suns onto a smaller compute array optimises to
-   ${rm.usd_per_kWyr:,.0f}/kW-yr ({rm.space_over_ground:.2f}× ground vs {ro.space_over_ground:.2f}× onboard). Limits: arrays
-   heat up under concentration (cell temperature caps it near 2–3 suns without active cooling), and reflected
-   sunlight spreads at 9.3 mrad, so mirrors must fly within about 1 km of the compute satellite.
-   Geometry that works: in a dawn-dusk orbit the Sun is roughly normal to the orbit plane. Mirrors fly on the
-   anti-Sun side, offset out of the array's shadow, and bounce light almost straight back onto the **rear face of
-   bifacial cells** (heterojunction silicon, which SpaceX is tooling up for, is naturally ~90 % bifacial). The model's
-   0.85 mirror factor is that bifaciality times a near-normal incidence. Radiation pressure on a 0.2 kg/m² mirror is
-   about 3×10⁻⁵ m/s², but it points mostly out of the orbit plane, which in relative orbital motion only shifts the
-   mirror's equilibrium position by about 30 m rather than demanding continuous thrust.
-4. **Where beaming could still win** is outside this cost model: power on demand for satellites whose load is spiky,
-   tiny compute satellites that cannot carry large wings, operation through eclipse from power satellites in
-   different orbits, or receivers that are actively cooled at much higher flux. For a steady GW-scale compute
-   fleet, generating power where it is used wins.
+{md_table([[LABEL[m], ' · '.join(R[m].viol) or 'Pass', f"${R[m].usd_per_kWyr:,.0f}"] for m in MODES], ['Architecture', 'Screening', 'Cost per kW-year'])}
+
+{ranking}
+
+The comparison includes power satellite hardware, launches and operations. Laser and microwave
+systems lose energy during conversion and transmission. Mirror concentration increases array
+temperature. The sweeps illustrate sensitivity to these assumptions. A cost crossover alone does
+not establish thermal feasibility, formation stability or continuous service.
 """)
     print('a09 done')
 

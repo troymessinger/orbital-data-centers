@@ -1,5 +1,10 @@
 # 02 — SpaceX AI1-aligned preset vs the generic baseline
 
+- **SpaceX AI1-aligned preset** — Cold-plate heat flux 222 kW/m² is above 80% of estimated CHF 230 kW/m²
+
+Costs for failed designs are diagnostic only. The critical heat flux screen still needs
+validation under microgravity forced-flow conditions.
+
 ## How well the preset reproduces SpaceX's published AI1 numbers
 
 | Quantity | SpaceX (published) | Model, SpaceX-aligned preset |
@@ -7,7 +12,7 @@
 | Compute power | 150 kW peak / 120 kW average | 150 kW |
 | Solar array specific power | ~250 W/m² | 248 W/m² |
 | Radiator flux | ~1,400 W/m² (110 m²) | 1,248 W/m² |
-| Radiator area | 110 m² (later reports 160–230 m²) | 130 m² |
+| Radiator area | 110 m² (later reports 160–230 m²) | 131 m² |
 | Deployed span | 70 m | 70 m |
 | Power per mass | 70 kW/t | 66 kW/t |
 
@@ -25,23 +30,24 @@ reaching 1,400 W/m² needs about Tj 105 °C, which puts HBM at about 108 °C, pa
 
 | Metric | Generic baseline (defaults) | SpaceX AI1-aligned preset | Cost-optimised (from SpaceX preset) |
 |---|---|---|---|
-| $ per delivered kW-yr | 13,634 | 10,574 | 9,503 |
-| Space ÷ ground | 2.06 | 1.59 | 1.43 |
+| Constraint screening | Pass | Fail | Pass |
+| $ per delivered kW-yr | 13,697 | 10,577 | 9,603 |
+| Space ÷ ground | 2.06 | 1.59 | 1.45 |
 | IT power per satellite, kW | 100 | 150 | 111 |
-| Junction temperature, °C | 90 | 95 | 63 |
-| Wet mass, kg | 2,155 | 2,272 | 1,736 |
-| kg per kW | 21.6 | 15.1 | 15.7 |
-| kW per tonne | 46 | 66 | 64 |
+| Junction temperature, °C | 90 | 95 | 60 |
+| Wet mass, kg | 2,161 | 2,275 | 1,839 |
+| kg per kW | 21.6 | 15.2 | 16.6 |
+| kW per tonne | 46 | 66 | 60 |
 | Solar array, m² | 329 | 664 | 470 |
 | Array W/m² (end of life) | 330 | 248 | 242 |
-| Radiator, m² | 100 | 130 | 139 |
-| Radiator net W/m² | 1,068 | 1,248 | 807 |
-| Radiator m² per kW | 1.00 | 0.87 | 1.25 |
+| Radiator, m² | 101 | 131 | 169 |
+| Radiator net W/m² | 1,068 | 1,248 | 669 |
+| Radiator m² per kW | 1.01 | 0.88 | 1.53 |
 | Span, m | 44 | 70 | 35 |
-| HBM temperature, °C | 91 | 97 | 61 |
+| HBM temperature, °C | 91 | 97 | 53 |
 | Compute failure rate, %/yr | 5.1 | 6.0 | 3.1 |
 | Average availability over life | 0.822 | 0.804 | 0.864 |
-| Space NPV, $/kW | -7,318 | -2,205 | 411 |
+| Space NPV, $/kW | -7,377 | -2,213 | 136 |
 | Ground NPV, $/kW | 7,176 | 7,176 | 7,176 |
 
 Ground ($/kW-yr) is the same in every column because the ground assumptions are the same: $6,633.
@@ -50,10 +56,10 @@ Ground ($/kW-yr) is the same in every column because the ground assumptions are 
 
 ## What the comparison says
 
-* With SpaceX-style launch and cell costs, orbit falls from about 2.1× ground (generic baseline) to about 1.6×.
+* The baseline costs 2.06× ground and the SpaceX-aligned preset costs 1.59× ground under the selected assumptions.
 * The hot design (Tj 95 °C) keeps the radiator small, but chips fail at about
   6.0 %/yr. With no repair, average availability over life is
   80 %.
-* Re-optimising from the SpaceX preset runs the chips cooler (about 63 °C), spends more on radiator
-  (1.25 vs 0.87 m²/kW) and
-  lands at about 1.43× ground. With no in-orbit repair, the model prefers keeping chips alive over saving radiator area.
+* Re-optimising from the SpaceX preset runs the chips cooler (about 60 °C), spends more on radiator
+  (1.53 vs 0.88 m²/kW) and
+  lands at about 1.45× ground. With no in-orbit repair, the model prefers keeping chips alive over saving radiator area.

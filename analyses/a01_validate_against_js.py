@@ -1,9 +1,9 @@
-"""Check the Python port against the browser (JavaScript) model on 302 designs (random designs across every
-discrete option, the generic baseline and the SpaceX preset). Reference outputs: reference/js_reference_cases.json,
-generated with node from model.js."""
+"""Check current Python against current JavaScript using the historical input cases.
+The historical outputs remain untouched; this is implementation verification, not physical validation."""
 import json
 import math
 import os
+import subprocess
 from common import ROOT, write_md, md_table
 from odc import evaluate
 
@@ -16,13 +16,20 @@ def num(x):
 
 
 def main():
-    ref = json.load(open(os.path.join(ROOT, 'reference', 'js_reference_cases.json')))
+    with open(os.path.join(ROOT, 'reference', 'js_reference_cases.json'), encoding='utf-8') as file:
+        cases = [entry['c'] for entry in json.load(file)]
+    result = subprocess.run(['node', os.path.join(ROOT, 'reference', 'evaluate_cases.js')],
+                            input=json.dumps(cases), text=True, capture_output=True, check=True)
+    ref = json.loads(result.stdout)
     worst, bad, infeas = {}, 0, 0
     for e in ref:
         r = evaluate(e['c'])
         if 'inf' in e:
             infeas += 1
             bad += 0 if r.get('infeasible') else 1
+            continue
+        if r.get('infeasible'):
+            bad += 1
             continue
         t = r.time
         py = dict(m_wet=r.m_wet, A_sa=r.A_sa, A_rad=r.A_rad, T_hbm=r.T_hbm, dT_jc=r.dT_jc, afr_eff=r.afr_eff,
@@ -32,6 +39,9 @@ def main():
         bad += t.be_delay['kind'] != e['o']['be']
         for k in KEYS:
             jv, pv = num(e['o'][k]), py[k]
+            if math.isnan(jv) or math.isnan(pv):
+                bad += 1
+                continue
             if math.isinf(jv) or math.isinf(pv):
                 bad += jv != pv
                 continue
@@ -50,9 +60,11 @@ orbit, eclipse strategy, ground power, objective) with random continuous inputs,
 
 {md_table(rows, ['Output', 'Max relative difference'])}
 
-Differences are floating-point round-off; the two implementations are the same model.
+This checks agreement between current implementations, not flight validity. Nonzero mismatch counts require investigation.
 """)
     print('validation mismatches:', bad)
+    if bad:
+        raise AssertionError(f'{bad} Python / JavaScript mismatches')
 
 
 if __name__ == '__main__':

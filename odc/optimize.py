@@ -226,7 +226,13 @@ class _Problem:
             self.evals += 1
             m = margins(r)
             g = np.array([m.get(k, -1.0) for k in self.ckeys])
-            self.cache[key] = (smooth_metric(r, self.obj), g)
+            # An unpackable power satellite can make launch cost infinite.
+            # Keep invalid trials outside the feasible set and gradients finite.
+            score = smooth_metric(r, self.obj)
+            if not np.isfinite(score):
+                score = 1e9
+                g = np.minimum(g, -1.0)
+            self.cache[key] = (score, np.nan_to_num(g, nan=-1., neginf=-1., posinf=1.))
             if len(self.cache) > 20000:
                 self.cache.clear()
         return self.cache[key]

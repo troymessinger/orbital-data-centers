@@ -4,15 +4,15 @@ Each design is held fixed while 13 uncertain inputs vary independently over wide
 (3,000 samples, same samples for both designs). The ground NPV includes the permitting and power-interconnect delay,
 so "beats ground on NPV" captures the time-to-power argument as well as cost.
 
-| Design | P10 | Median | P90 | P(cheaper per kW-yr) | P(space NPV > 0) | P(space NPV > ground NPV) |
-|---|---|---|---|---|---|---|
-| SpaceX-aligned (hot, Tj 95 °C) | 1.42× | 1.60× | 1.85× | 0.0 % | 45 % | 0 % |
-| Cost optimum (cool) | 1.30× | 1.43× | 1.63× | 0.0 % | 58 % | 0 % |
+| Design | P10 | Median | P90 | P(feasible) | P(cheaper given feasible) | P(feasible and cheaper) | P(space NPV > 0) | P(space NPV > ground NPV) |
+|---|---|---|---|---|---|---|---|---|
+| SpaceX-aligned (hot, Tj 95 °C) | — | — | — | 0.0 % | — | 0.0 % | 0 % | 0 % |
+| Cost optimum (cool) | 1.31× | 1.45× | 1.65× | 100.0 % | 0.0 % | 0.0 % | 57 % | 0 % |
 
 ![monte carlo](../figures/06_monte_carlo.png)
 
 Inputs that move the answer most (rank correlation with space ÷ ground, cool design):
-launch_usd_kg (+0.64), gnd_usd_kWh (-0.42), afr_compute (+0.35), compute_usd_per_kW (-0.33).
+launch_usd_kg (+0.65), gnd_usd_kWh (-0.41), compute_usd_per_kW (-0.33), afr_compute (+0.33).
 
 ## Input ranges
 
@@ -34,11 +34,6 @@ launch_usd_kg (+0.64), gnd_usd_kWh (-0.42), afr_compute (+0.35), compute_usd_per
 
 ## Reading it
 
-* On cost per kW-yr alone, orbit almost never beats ground in these ranges: the chips cost the same in both places,
-  and orbit adds bus and launch while losing failed chips.
-* Orbit's case therefore rests on time to power, but with today's technology the delays sampled here (24–84-month
-  interconnect, plus the permitting-block risk) are not enough: orbit's NPV is positive about half the time, yet it
-  never beats the ground NPV. Space has its own lead time too (licensing, build, slip: 4 years in the preset).
-  Analysis 08 shows how much extra ground delay orbit needs, and how that shrinks by 2030–2035.
-* Launch price is the biggest single uncertainty in this range (it is sampled from $50 to $600/kg), then ground
-  electricity price, chip failure rate and chip cost.
+* Percentiles and rank correlations are conditional on engineering feasibility.
+* All unconditional success probabilities count infeasible samples as failures.
+* A dash indicates no feasible sample or undefined conditional statistic. Re-optimize the designs before drawing conclusions.

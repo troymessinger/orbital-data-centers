@@ -9,6 +9,7 @@ from odc.architecture import (eclipse_fraction, thermal_area, multi_loop_area,
                               useful_compute, survival, packing_with_growth)
 from odc.robust import scenario_score
 from odc.fleet import simulate_fleet
+from odc.study import evaluate_system
 
 
 class EngineeringTests(unittest.TestCase):
@@ -38,6 +39,16 @@ class EngineeringTests(unittest.TestCase):
         r = simulate_fleet(2, 12, 2, 1, 2, 100, 0, 0, 0, 12)
         self.assertAlmostEqual(r['pv_output'], 200)
         self.assertEqual(sum(row['launched'] for row in r['monthly']), 2)
+        self.assertEqual(sum(row['produced'] for row in r['monthly']), 2)
+
+    def test_integrated_system(self):
+        r = evaluate_system(preset('baseline'), beta_deg=90, nodes=2,
+                            gradient_bytes=1e9, link_Gbps=8, compute_s=1,
+                            mass_growth=.1, utilization=.8)
+        self.assertFalse(r['spacecraft'].get('infeasible'))
+        self.assertEqual(r['spacecraft'].f_avg, 0)
+        self.assertAlmostEqual(r['workload_factor'], .4)
+        self.assertLessEqual(r['reserve_sats_per_launch'], r['spacecraft'].sats_per_launch)
 
     def test_risk(self):
         with patch('odc.robust.evaluate', side_effect=[

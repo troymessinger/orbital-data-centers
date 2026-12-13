@@ -49,6 +49,8 @@ details[open]>summary::after{content:"−"}
 .f label small{color:var(--text-muted)}
 .f input,.f select{width:100%;font:12.5px var(--mono);padding:4px 6px;border:1px solid var(--border);border-radius:5px;background:var(--surface-0);color:var(--text-primary)}
 .f select{font-family:inherit}
+.f:has(select){grid-template-columns:minmax(0,1fr);gap:3px;margin:8px 0}
+.studio-controls select{width:100%;min-width:0;font:inherit;color:var(--text-primary);background:var(--surface-0);padding:8px;border:1px solid var(--border);border-radius:7px}
 .toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 10px}
 button{font:inherit;font-size:13px;padding:6px 11px;border-radius:6px;border:1px solid var(--border);background:var(--surface-2);color:var(--text-primary);cursor:pointer}
 button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
@@ -117,7 +119,7 @@ html{scroll-behavior:smooth} @media(prefers-reduced-motion:reduce){html{scroll-b
 <div class="layout">
 <aside>
   <div class="toolbar">
-    <select id="presetSel" title="Input preset"></select>
+    <select aria-label="Input preset" id="presetSel" title="Input preset"></select>
     <button id="reset">Reset to preset</button>
     <button id="export">Copy inputs (JSON)</button>
     <button id="theme">Toggle theme</button>
@@ -132,8 +134,10 @@ html{scroll-behavior:smooth} @media(prefers-reduced-motion:reduce){html{scroll-b
   <div class="kpis" id="kpis"></div>
   <div class="card" id="architecture">
     <h2>Architecture explorer</h2>
-    <p class="sub">Independent screening calculations, not coupled optimizer constraints. Explore orbit illumination, ring collective communication and launch reserves. The spacecraft model retains its existing eclipse inputs.</p>
+    <p class="sub">Coupled mode resizes the fleet scenario for fixed solar beta and two dedicated ring directions. Switching power is additional to optical terminals at full line rate. The overview, power comparison and optimizer retain the original spacecraft inputs.</p>
     <div class="studio-controls">
+      <label>Fleet sizing<select id="studioMode"><option value="original">Original spacecraft</option><option value="ring">Coupled ring</option></select></label>
+      <label>Switch energy (pJ/bit)<input id="studioEnergy" type="number" min="0" step="1" value="0"></label>
       <label>Solar beta angle (°)<input id="studioBeta" type="number" min="-90" max="90" value="75" step="1"></label>
       <label>Compute nodes<input id="studioNodes" type="number" min="1" max="1000000" value="64" step="1"></label>
       <label>Gradient size (GB)<input id="studioGradient" type="number" min="0" value="1" step=".1"></label>
@@ -142,6 +146,26 @@ html{scroll-behavior:smooth} @media(prefers-reduced-motion:reduce){html{scroll-b
       <label>Mass / volume growth (%)<input id="studioGrowth" type="number" min="0" max="100" value="10" step="1"></label>
     </div>
     <div id="studioResults" aria-live="polite"></div>
+    <details id="powerPanel" hidden><summary>Compare power architectures</summary><div class="fields">
+      <p class="sub">Uses current spacecraft inputs and Python defaults for power hardware. Fleet settings and reserve packing are excluded. Costs for failed designs are diagnostic only.</p>
+      <div class="studio-controls">
+        <label>Separation (km)<input id="powerRange" type="number" min="0.01" max="100" value="1" step="0.01"></label>
+        <label>Clients per power satellite<input id="powerClients" type="number" min="1" max="100" value="4"></label>
+        <button type="button" id="powerRun">Compare four designs</button>
+      </div>
+      <div id="powerOutput" aria-live="polite" style="overflow:auto"></div>
+    </div></details>
+    <details open><summary>Fleet deployment &amp; workload economics</summary><div class="fields">
+      <p class="sub">Monthly expected-value simulation. Uses current spacecraft cost, survival, launch cadence, and the reserve packing above. No servicing or external power assets.</p>
+      <div class="studio-controls">
+        <label>Horizon (years)<input id="fleetYears" type="number" min="1" max="30" value="10" step="1"></label>
+        <label>Manufacturing (sat/month)<input id="fleetProduction" type="number" min="0" value="500" step="25"></label>
+        <label>Workload utilization (%)<input id="fleetUtil" type="number" min="0" max="100" value="85" step="5"></label>
+        <label>Replenish failed units<select id="fleetReplenish"><option value="yes">Yes</option><option value="no">No</option></select></label>
+      </div>
+      <div id="fleetResults" aria-live="polite"></div>
+      <div id="fleetChart" style="overflow:hidden"></div>
+    </div></details>
   </div>
 
   <div class="card">
@@ -482,7 +506,8 @@ function evaluate(pin) {
   const R_link = P_rx / (H_PL * C / lam * p.isl_ppb);
   const cap_term = Math.min(R_link, p.isl_channels * p.isl_ch_Gbps * 1e9);
   const isl_bps = p.isl_Gbps_per_kW * p.P_IT_kW * 1e9;
-  const n_term = Math.max(p.isl_min_terms, Math.ceil(isl_bps / cap_term));
+  const requiredTerms = Math.max(p.isl_min_terms, Math.ceil(isl_bps / cap_term));
+  const n_term = p.paired_ring ? 2*Math.ceil(requiredTerms/2) : requiredTerms;
   const ch_used = Math.min(p.isl_channels, Math.ceil(isl_bps / n_term / (p.isl_ch_Gbps * 1e9)));
   const m_term = p.isl_kg_fixed + p.isl_kg_per_m2_ap * Dap * Dap;
   const P_term = p.isl_W_fixed + p.isl_W_per_ch * ch_used + p.isl_tx_W / p.isl_wallplug;
@@ -1198,23 +1223,112 @@ const MASS_GROUP = {'Compute boards':'Payload','Cold plates':'Thermal','Radiatio
  'Coolant inventory':'Thermal','Pumps & accumulators':'Thermal','Heat pump':'Thermal','ADCS':'GNC','Avionics':'Avionics','Comms (ISL + ground)':'Comms',
  'Propulsion hardware':'Propulsion','Core structure':'Structure','Signal harness':'Structure','System margin':'Margin','Propellant':'Propulsion','Propellant tankage':'Propulsion'};
 
+function renderFleet(r, packed, efficiency){
+  const read=id=>$(id).valueAsNumber;
+  const years=read('fleetYears'), rate=read('fleetProduction'), util=read('fleetUtil')/100;
+  const replenish=$('fleetReplenish').value==='yes';
+  if(![years,rate,util].every(Number.isFinite)||years<1||years>30||rate<0||util<0||util>1||!packed||r.viol.length){
+    $('fleetResults').textContent=r.viol.length?'Fleet economics withheld: spacecraft fails screening constraints.':'Enter valid fleet inputs and a nonzero launch capacity.';
+    $('fleetChart').innerHTML='';return;
+  }
+  const p=r.p, hazard=-Math.log1p(-p.afr_bus)-Math.log1p(-r.afr_eff);
+  const life=Math.max(1,Math.round(p.life_yr*12)), interval=hazard?-Math.expm1(-hazard/12)/hazard:1/12;
+  let cohorts=[],inventory=0,pc=0,lc=0,total=0,pvCost=0,pvOutput=0,active=0;
+  const rows=[];
+  for(let t=0;t<Math.round(years*12);t++){
+    cohorts=cohorts.filter(([born])=>t-born<life);
+    const available=cohorts.reduce((s,[born,n])=>s+n*Math.exp(-hazard*(t-born)/12),0);
+    const need=Math.max(0,Math.ceil(r.N-(replenish?available:total)));
+    pc+=rate; const productionSlots=Math.floor(pc);pc-=productionSlots;
+    const produced=Math.min(productionSlots,Math.max(0,need-inventory));inventory+=produced;
+    lc+=p.launch_cadence_yr/12;const slots=Math.floor(lc);lc-=slots;
+    const launched=Math.min(need,inventory,slots*packed);inventory-=launched;total+=launched;
+    if(launched)cohorts.push([t,launched]);
+    active=available+launched;
+    const output=active*interval*p.P_IT_kW*r.duty*util*efficiency;
+    const cost=produced*(r.usd_compute+r.usd_bus)+Math.ceil(launched/packed)*p.launch_usd_kg*p.launch_payload_t*1000+active*interval*p.ops_usd_sat_yr;
+    pvCost+=cost/Math.pow(1+p.wacc,t/12);pvOutput+=output/Math.pow(1+p.wacc,(t+.5)/12);
+    rows.push(active*p.P_IT_kW*r.duty*util*efficiency/1e6);
+  }
+  const target=r.N*p.P_IT_kW/1e6;
+  $('fleetResults').innerHTML=`<div class="kpis"><div class="kpi"><div class="l">Discounted cost / useful ref. kW-year</div><div class="v">${pvOutput?usd(pvCost/pvOutput):'—'}</div></div><div class="kpi"><div class="l">Total satellites launched</div><div class="v">${fmt(total,0)}</div></div><div class="kpi"><div class="l">Final expected useful capacity</div><div class="v">${fmt(rows.at(-1),3)} GW</div></div></div>`;
+  const x=i=>42+i*534/Math.max(1,rows.length-1), y=v=>132-110*v/Math.max(target,...rows,1e-9);
+  const points=rows.map((v,i)=>x(i)+','+y(v)).join(' ');
+  $('fleetChart').innerHTML=`<svg viewBox="0 0 600 160" role="img" aria-label="Expected useful capacity over time in gigawatts" style="width:100%;height:auto"><line x1="42" y1="132" x2="576" y2="132" stroke="var(--border)"/><line x1="42" y1="${y(target)}" x2="576" y2="${y(target)}" stroke="var(--text-muted)" stroke-dasharray="5 4"/><text x="42" y="12" fill="var(--text-secondary)" font-size="10">Nominal target ${fmt(target,2)} GW</text><polygon points="42,132 ${points} 576,132" fill="var(--series-1)" opacity=".12"/><polyline points="${points}" fill="none" stroke="var(--series-1)" stroke-width="2.5"/><text x="42" y="148" fill="var(--text-muted)" font-size="10">Month 1</text><text x="576" y="148" text-anchor="end" fill="var(--text-muted)" font-size="10">${years} years</text></svg>`;
+}
 function renderStudio(r){
-  const read=id=>Number($(id).value);
+  const read=id=>$(id).valueAsNumber;
   const b=read('studioBeta'), n=read('studioNodes'), g=read('studioGradient'), link=read('studioLink'), step=read('studioStep'), growth=read('studioGrowth')/100;
+  const coupled=$('studioMode').value==='ring', energy=read('studioEnergy');
+  $('studioEnergy').disabled=!coupled;
+  $('fleetResults').textContent='Fleet results unavailable for these inputs.';
+  $('fleetChart').replaceChildren();
+  if (n>r.N || (coupled && (n<2 || energy<0 || !Number.isFinite(energy)))){
+    $('studioResults').textContent='Check the fleet size, ring node count and switching energy.';return;
+  }
   if (![b,n,g,link,step,growth].every(Number.isFinite) || Math.abs(b)>90 || n<1 || !Number.isInteger(n) || g<0 || link<=0 || step<=0 || growth<0 || growth>1){
     $('studioResults').textContent='Enter valid architecture inputs.'; return;
   }
   const ratio=6371/(6371+P.alt_km), beta=b*Math.PI/180;
   const eclipse=Math.abs(Math.sin(beta))>=ratio?0:Math.acos(Math.min(1,Math.sqrt(1-ratio*ratio)/Math.cos(beta)))/Math.PI;
+  const switchW=coupled?2*link*energy/1000:0;
+  if(coupled){
+    r=M.evaluate({...P,ecl_frac_override:eclipse,isl_Gbps_per_kW:2*link/P.P_IT_kW,
+      isl_min_terms:Math.max(2,P.isl_min_terms),paired_ring:true,avionics_W:P.avionics_W+switchW});
+    if(r.infeasible){$('studioResults').textContent=r.infeasible;return;}
+  }
   const comm=2*(n-1)/n*g*8/link, efficiency=step/(step+comm);
   const packed=Math.floor(Math.min(r.payload_eff_t*1000/(r.m_wet*(1+growth)), P.fairing_m3/(r.V_stow*(1+growth))));
   const bar=(label,value)=>`<div class="metric-line"><span>${label}</span><b>${fmt(value*100,1)}%</b></div><div class="meter"><span style="width:${Math.max(0,Math.min(100,value*100))}%"></span></div>`;
   $('studioResults').innerHTML=bar('Sunlit orbit fraction',1-eclipse)+bar('Ring all-reduce efficiency (no overlap or latency)',efficiency)+
     `<div class="grid2"><div class="kpi"><div class="l">Communication per step</div><div class="v">${fmt(comm,3)} s</div></div><div class="kpi"><div class="l">Satellites / launch with reserve</div><div class="v">${packed}</div><div class="s">vs ${r.sats_per_launch} nominal • mass and volume only</div></div></div>`;
+  if(coupled){
+    const note=document.createElement('p');
+    note.textContent=[r.n_term+' terminals',fmt(switchW,1)+' W switching',fmt(r.Q_rej/1000,2)+' kW heat',
+      fmt(r.A_rad,1)+' m² radiator',fmt(r.A_sa,1)+' m² solar',fmt(r.m_wet,0)+' kg wet',...r.viol].join(' · ');
+    $('studioResults').append(note);
+  }
+  renderFleet(r, packed, efficiency);
+}
+let powerRevision = 0;
+if(document.documentElement.dataset.power==='local'){
+  $('powerPanel').hidden=false;
+  $('powerPanel').oninput=clearPower;
+  $('powerRun').onclick=async()=>{
+    const out=$('powerOutput'), revision=++powerRevision;
+    out.textContent='Evaluating…';
+    try{
+      const response=await fetch('/compare',{method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({inputs:P,distance:Number($('powerRange').value),clients:Number($('powerClients').value)})});
+      if(!response.ok) throw Error();
+      const rows=await response.json();
+      if(revision!==powerRevision)return;
+      const table=document.createElement('table');
+      const header=table.createTHead().insertRow();
+      for(const name of ['Source','System kg/kW','Power satellites','Total launches','Cost/kW-year','Screening']){
+        const th=document.createElement('th'); th.textContent=name; header.append(th);
+      }
+      const body=table.createTBody();
+      for(const values of rows){
+        const row=body.insertRow();
+        for(const value of values)row.insertCell().textContent=value;
+        row.lastElementChild.style.whiteSpace='normal';
+        row.lastElementChild.style.color=values.at(-1)==='Pass'?'#148568':'#c55634';
+      }
+      out.replaceChildren(table);
+    }catch{
+      if(revision===powerRevision)out.textContent='Check the local Python server, separation (0.01–100 km) and client count (1–100 whole satellites).';
+    }
+  };
+}
+function clearPower(){
+  powerRevision++;
+  $('powerOutput').replaceChildren();
 }
 function render(){
+  clearPower();
   const r = M.evaluate(P);
-  if(r.infeasible){ $('status').textContent='Infeasible: '+r.infeasible; $('status').className='studio-status bad-state'; $('kpis').innerHTML=''; $('studioResults').textContent='No converged design.'; document.querySelectorAll('main > .card, main > .grid2').forEach(el=>{if(el.id!=='architecture')el.hidden=true}); return; }
+  if(r.infeasible){ $('status').textContent='Infeasible: '+r.infeasible; $('status').className='studio-status bad-state'; $('kpis').innerHTML=''; $('studioResults').textContent='No converged design.'; $('fleetResults').textContent='No converged design.'; $('fleetChart').innerHTML=''; document.querySelectorAll('main > .card, main > .grid2').forEach(el=>{if(el.id!=='architecture')el.hidden=true}); return; }
   $('status').className='';
   document.querySelectorAll('main > .card, main > .grid2').forEach(el=>el.hidden=false);
   const st=[]; r.viol.forEach(v=>st.push(`<div class="msg bad">Constraint violated: ${v}</div>`)); r.warn.forEach(v=>st.push(`<div class="msg warn">${v}</div>`));
@@ -1256,7 +1370,7 @@ function render(){
     ['Accelerators per satellite', fmt(r.n_chips,0)],
     ['Cold-plate fluid · regime', `${r.cp_fluid_name} · ${r.innerTwo?'flow boiling':'single-phase'}${r.sepInner?' (inner loop)':''}`],
     ['Cold-plate h · R conv + cond = total', `${fmt(r.h_cp,0)} W/m²K · ${r.R_conv.toFixed(4)} + ${P.R_coldplate_KW.toFixed(4)} = ${r.R_cp_total.toFixed(4)} K/W`],
-    ['Wetted heat flux · CHF estimate', `${fmt(r.q_wet/1e3,0)} kW/m² · ${isFinite(r.q_chf)?fmt(r.q_chf/1e3,0)+' kW/m²':'n/a'}`],
+    ['Wetted heat flux · allowable (80% of screened CHF)', `${fmt(r.q_wet/1e3,0)} kW/m² · ${isFinite(r.q_chf)?fmt(0.8*r.q_chf/1e3,0)+' kW/m²':'n/a'}`],
     ['Leakage share · power per unit work vs reference', `${fmt(r.leak/r.pw*100,1)}% · ×${fmt(r.pw,3)}`],
     ['HBM temperature · thermal-runaway loop gain', `${fmt(r.T_hbm-273.15,1)} °C · ${fmt(r.runaway,3)}`],
     ['Wear-out acceleration · cycling failures', `×${fmt(r.acc,2)} · ${fmt(r.lam_cyc*100,2)}%/yr (${fmt(r.cyc_yr,0)} cycles/yr, ${fmt(r.dT_cyc,0)} K)`],
@@ -1554,7 +1668,7 @@ addEventListener('resize',schedule);
 // ---------- notes ----------
 $('notes').innerHTML=`<ul>
 <li><b>Chip physics.</b> Leakage doubles every Δ<sub>L</sub> kelvin, so electrical power per unit of work is pw = 1 − f<sub>L</sub> + f<sub>L</sub>·2<sup>(Tj−Tref)/Δ<sub>L</sub></sup>. "Useful IT power" sets the chip count, compute mass and compute cost, while actual draw = useful × pw sets power and heat. The junction chain is T<sub>coolant,hot</sub> = Tj − R·TDP·pw, and HBM = coolant + R<sub>HBM</sub>·P<sub>HBM</sub>, which must stay under its limit. Thermal-runaway loop gain = (dP<sub>leak</sub>/dT)·R.</li>
-<li><b>Cold plate.</b> Junction-to-coolant resistance = conduction (TIM, lid, base; input) + 1/(h·A<sub>wet</sub>), with A<sub>wet</sub> = die area × microchannel enhancement. Two-phase h comes from the Cooper nucleate-boiling correlation, h = 55·p<sub>r</sub><sup>0.12</sup>(−log₁₀p<sub>r</sub>)<sup>−0.55</sup>M<sup>−0.5</sup>q<sup>0.67</sup>. That captures each fluid's reduced pressure and molar mass, which is why refrigerants near 30–40% of critical pressure boil so well. Single-phase uses laminar microchannel Nu·k/D<sub>h</sub>. CHF uses the Zuber–Kutateladze estimate (conservative for flow boiling). A separate inner cold-plate loop, with its own fluid, regime, flow and inventory, couples to the radiator loop through the intermediate HX. Properties are single-point near 50–60 °C.</li>
+<li><b>Cold plate.</b> Junction-to-coolant resistance = conduction (TIM, lid, base; input) + 1/(h·A<sub>wet</sub>), with A<sub>wet</sub> = die area × microchannel enhancement. Two-phase h comes from the Cooper nucleate-boiling correlation, h = 55·p<sub>r</sub><sup>0.12</sup>(−log₁₀p<sub>r</sub>)<sup>−0.55</sup>M<sup>−0.5</sup>q<sup>0.67</sup>. That captures each fluid's reduced pressure and molar mass, which is why refrigerants near 30–40% of critical pressure boil so well. Single-phase uses laminar microchannel Nu·k/D<sub>h</sub>. The critical heat flux (CHF) screen uses a derated Earth-gravity pool-boiling estimate. Its accuracy and conservatism for orbital flow boiling are unknown. A separate inner cold-plate loop, with its own fluid, regime, flow and inventory, couples to the radiator loop through the intermediate HX. Properties are single-point near 50–60 °C.</li>
 <li><b>Reliability.</b> Wear-out follows Arrhenius: λ = λ<sub>ref</sub>[f<sub>th</sub>·e<sup>(Ea/k)(1/Tref − 1/Tj)</sup> + (1 − f<sub>th</sub>)]. When compute throttles in eclipse it adds Coffin–Manson thermal cycling: λ<sub>cyc</sub> = λ<sub>c,ref</sub>·(N/N<sub>ref</sub>)·(ΔT/ΔT<sub>ref</sub>)<sup>n</sup>. Average delivered fraction = (1 − e<sup>−λL</sup>)/(λL) × compute duty.</li>
 <li><b>Eclipses.</b> Inclined LEO uses cylindrical shadow at β = 0: f = asin(R<sub>E</sub>/a)/π. A dawn–dusk orbit has short seasonal eclipses (inputs). "Throttle" powers only housekeeping in eclipse and loses duty. "Ride through" sizes the battery for full load over the longest eclipse and oversizes the array to recharge in the remaining sunlight.</li>
 <li><b>Solar array.</b> Cell temperature comes from an energy balance: α·S − η·S + (ε<sub>f</sub>+ε<sub>b</sub>)·F<sub>v</sub>·237 + albedo = (ε<sub>f</sub>+ε<sub>b</sub>)σT⁴. Efficiency is then corrected by the temperature coefficient. Degradation scales with the altitude dose factor.</li>
@@ -1582,7 +1696,7 @@ $('notes').innerHTML=`<ul>
 </ul>`;
 
 buildInputs(); buildVarChecks(); render();
-document.querySelectorAll('.studio-controls input').forEach(el=>el.addEventListener('input',()=>{const r=M.evaluate(P); if(!r.infeasible)renderStudio(r); }));
+document.querySelectorAll('.studio-controls input, .studio-controls select').forEach(el=>el.addEventListener('input',()=>{const r=M.evaluate(P); if(!r.infeasible)renderStudio(r); }));
 })();
 </script>
 </body>

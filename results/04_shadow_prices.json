@@ -2,79 +2,78 @@
  "rows": [
   {
    "change": "Cold plate: junction-to-coolant drop \u22121 K",
-   "spacex_fixed": -16.301458168087265,
-   "optimum_fixed": -8.632788402621372,
-   "optimum_reoptimised": -11.990069225468687,
-   "design_response": "Tj 63\u219262 \u00b0C, radiator 1.26\u21921.26 m\u00b2/kW"
+   "spacex_fixed": -16.3538026502265,
+   "optimum_fixed": -9.181720197719187,
+   "optimum_reoptimised": -11.43867208357915,
+   "design_response": "Tj 61\u219261 \u00b0C, radiator 1.53\u21921.51 m\u00b2/kW"
   },
   {
    "change": "Cold plate: junction-to-coolant drop \u22125 K",
-   "spacex_fixed": -44.4116274513126,
-   "optimum_fixed": -51.023747544764774,
-   "optimum_reoptimised": -51.733616323792376,
-   "design_response": "Tj 63\u219263 \u00b0C, radiator 1.26\u21921.17 m\u00b2/kW"
+   "spacex_fixed": -44.66356739344519,
+   "optimum_fixed": -54.08209688966963,
+   "optimum_reoptimised": -54.87371932814858,
+   "design_response": "Tj 61\u219261 \u00b0C, radiator 1.53\u21921.43 m\u00b2/kW"
   },
   {
    "change": "HBM temperature limit +5 \u00b0C",
    "spacex_fixed": 0.0,
    "optimum_fixed": 0.0,
-   "optimum_reoptimised": -0.1451889823874808,
-   "design_response": "Tj 63\u219263 \u00b0C, radiator 1.26\u21921.26 m\u00b2/kW"
+   "optimum_reoptimised": -1.762034365465297,
+   "design_response": "Tj 61\u219261 \u00b0C, radiator 1.53\u21921.52 m\u00b2/kW"
   },
   {
    "change": "Chip failure rate \u22121 point (/yr)",
-   "spacex_fixed": -300.97160883058496,
-   "optimum_fixed": -137.69882696042987,
-   "optimum_reoptimised": -138.74583503097165,
-   "design_response": "Tj 63\u219264 \u00b0C, radiator 1.26\u21921.25 m\u00b2/kW"
+   "spacex_fixed": -301.1017184135344,
+   "optimum_fixed": -135.29088353467523,
+   "optimum_reoptimised": -138.9558512293588,
+   "design_response": "Tj 61\u219261 \u00b0C, radiator 1.53\u21921.52 m\u00b2/kW"
   },
   {
    "change": "Launch \u2212$50/kg",
-   "spacex_fixed": -197.05919320105568,
-   "optimum_fixed": -193.2017749197621,
-   "optimum_reoptimised": -194.09163052573422,
-   "design_response": "Tj 63\u219263 \u00b0C, radiator 1.26\u21921.26 m\u00b2/kW"
+   "spacex_fixed": -197.3438697241163,
+   "optimum_fixed": -204.47632406341472,
+   "optimum_reoptimised": -202.95529934627666,
+   "design_response": "Tj 61\u219261 \u00b0C, radiator 1.53\u21921.52 m\u00b2/kW"
   },
   {
    "change": "Solar cells \u2212$0.10/W",
-   "spacex_fixed": -32.845736811654206,
-   "optimum_fixed": -27.2838398376025,
-   "optimum_reoptimised": -27.300747634981235,
-   "design_response": "Tj 63\u219263 \u00b0C, radiator 1.26\u21921.26 m\u00b2/kW"
+   "spacex_fixed": -32.84635350581448,
+   "optimum_fixed": -27.256251974184124,
+   "optimum_reoptimised": -29.154405190714897,
+   "design_response": "Tj 61\u219261 \u00b0C, radiator 1.53\u21921.52 m\u00b2/kW"
   },
   {
    "change": "Solar blanket \u22120.1 kg/m\u00b2",
-   "spacex_fixed": -78.9729104554699,
-   "optimum_fixed": -30.407121443708093,
-   "optimum_reoptimised": -32.13756213166016,
-   "design_response": "Tj 63\u219263 \u00b0C, radiator 1.26\u21921.26 m\u00b2/kW"
+   "spacex_fixed": -78.97771745333739,
+   "optimum_fixed": -30.371401315920593,
+   "optimum_reoptimised": -32.77034436776739,
+   "design_response": "Tj 61\u219261 \u00b0C, radiator 1.53\u21921.53 m\u00b2/kW"
   },
   {
    "change": "Radiator panel core \u22120.1 kg/m\u00b2",
-   "spacex_fixed": -5.413713902782547,
-   "optimum_fixed": -7.449743719129401,
-   "optimum_reoptimised": -7.505864393868251,
-   "design_response": "Tj 63\u219263 \u00b0C, radiator 1.26\u21921.26 m\u00b2/kW"
+   "spacex_fixed": -5.468386764112438,
+   "optimum_fixed": -9.062870937430489,
+   "optimum_reoptimised": -10.56739325178205,
+   "design_response": "Tj 61\u219260 \u00b0C, radiator 1.53\u21921.52 m\u00b2/kW"
   },
   {
    "change": "Radiator emissivity +0.02",
-   "spacex_fixed": -15.891619903462924,
-   "optimum_fixed": -7.439902462232567,
-   "optimum_reoptimised": -11.364339669729816,
-   "design_response": "Tj 63\u219262 \u00b0C, radiator 1.26\u21921.26 m\u00b2/kW"
+   "spacex_fixed": -15.965707289893544,
+   "optimum_fixed": -8.692164954560212,
+   "optimum_reoptimised": -10.89086344243151,
+   "design_response": "Tj 61\u219261 \u00b0C, radiator 1.53\u21921.50 m\u00b2/kW"
   },
   {
    "change": "Compute hardware \u2212$1,000/kW",
-   "spacex_fixed": -248.71478779624704,
-   "optimum_fixed": -231.55986356164067,
-   "optimum_reoptimised": -231.63410579064293,
-   "design_response": "Tj 63\u219263 \u00b0C, radiator 1.26\u21921.26 m\u00b2/kW"
+   "spacex_fixed": -248.71478779624886,
+   "optimum_fixed": -231.42983914455363,
+   "optimum_reoptimised": -233.48502723006095,
+   "design_response": "Tj 61\u219261 \u00b0C, radiator 1.53\u21921.52 m\u00b2/kW"
   }
  ],
  "multipliers_at_optimum": {
-  "bus_voltage": 0.013227147152059216,
-  "launch_fit": 0.004011414248458974
+  "bus_voltage": 0.0033520840212584997
  },
- "reference_usd_per_kWyr": 9516.059338862462,
- "spacex_usd_per_kWyr": 10571.258502963805
+ "reference_usd_per_kWyr": 9606.919817289297,
+ "spacex_usd_per_kWyr": 10575.828442435528
 }
