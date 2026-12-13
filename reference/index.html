@@ -142,6 +142,17 @@ html{scroll-behavior:smooth} @media(prefers-reduced-motion:reduce){html{scroll-b
       <label>Mass / volume growth (%)<input id="studioGrowth" type="number" min="0" max="100" value="10" step="1"></label>
     </div>
     <div id="studioResults" aria-live="polite"></div>
+    <details open><summary>Fleet deployment &amp; workload economics</summary><div class="fields">
+      <p class="sub">Monthly expected-value simulation. Uses current spacecraft cost, survival, launch cadence, and the reserve packing above. No servicing or external power assets.</p>
+      <div class="studio-controls">
+        <label>Horizon (years)<input id="fleetYears" type="number" min="1" max="30" value="10" step="1"></label>
+        <label>Manufacturing (sat/month)<input id="fleetProduction" type="number" min="0" value="500" step="25"></label>
+        <label>Workload utilization (%)<input id="fleetUtil" type="number" min="0" max="100" value="85" step="5"></label>
+        <label>Replenish failed units<select id="fleetReplenish"><option value="yes">Yes</option><option value="no">No</option></select></label>
+      </div>
+      <div id="fleetResults" aria-live="polite"></div>
+      <div id="fleetChart" style="overflow:hidden"></div>
+    </div></details>
   </div>
 
   <div class="card">
@@ -1198,6 +1209,39 @@ const MASS_GROUP = {'Compute boards':'Payload','Cold plates':'Thermal','Radiatio
  'Coolant inventory':'Thermal','Pumps & accumulators':'Thermal','Heat pump':'Thermal','ADCS':'GNC','Avionics':'Avionics','Comms (ISL + ground)':'Comms',
  'Propulsion hardware':'Propulsion','Core structure':'Structure','Signal harness':'Structure','System margin':'Margin','Propellant':'Propulsion','Propellant tankage':'Propulsion'};
 
+function renderFleet(r, packed, efficiency){
+  const read=id=>Number($(id).value);
+  const years=read('fleetYears'), rate=read('fleetProduction'), util=read('fleetUtil')/100;
+  const replenish=$('fleetReplenish').value==='yes';
+  if(![years,rate,util].every(Number.isFinite)||years<1||years>30||rate<0||util<0||util>1||!packed||r.viol.length){
+    $('fleetResults').textContent=r.viol.length?'Fleet economics withheld: spacecraft fails screening constraints.':'Enter valid fleet inputs and a nonzero launch capacity.';
+    $('fleetChart').innerHTML='';return;
+  }
+  const p=r.p, hazard=-Math.log1p(-p.afr_bus)-Math.log1p(-r.afr_eff);
+  const life=Math.max(1,Math.round(p.life_yr*12)), interval=hazard?-Math.expm1(-hazard/12)/hazard:1/12;
+  let cohorts=[],inventory=0,pc=0,lc=0,total=0,pvCost=0,pvOutput=0,active=0;
+  const rows=[];
+  for(let t=0;t<Math.round(years*12);t++){
+    cohorts=cohorts.filter(([born])=>t-born<life);
+    const available=cohorts.reduce((s,[born,n])=>s+n*Math.exp(-hazard*(t-born)/12),0);
+    const need=Math.max(0,Math.ceil(r.N-(replenish?available:total)));
+    pc+=rate; const productionSlots=Math.floor(pc);pc-=productionSlots;
+    const produced=Math.min(productionSlots,Math.max(0,need-inventory));inventory+=produced;
+    lc+=p.launch_cadence_yr/12;const slots=Math.floor(lc);lc-=slots;
+    const launched=Math.min(need,inventory,slots*packed);inventory-=launched;total+=launched;
+    if(launched)cohorts.push([t,launched]);
+    active=available+launched;
+    const output=active*interval*p.P_IT_kW*r.duty*util*efficiency;
+    const cost=produced*(r.usd_compute+r.usd_bus)+Math.ceil(launched/packed)*p.launch_usd_kg*p.launch_payload_t*1000+active*interval*p.ops_usd_sat_yr;
+    pvCost+=cost/Math.pow(1+p.wacc,t/12);pvOutput+=output/Math.pow(1+p.wacc,(t+.5)/12);
+    rows.push(active*p.P_IT_kW*r.duty*util*efficiency/1e6);
+  }
+  const target=r.N*p.P_IT_kW/1e6;
+  $('fleetResults').innerHTML=`<div class="kpis"><div class="kpi"><div class="l">Discounted cost / useful ref. kW-year</div><div class="v">${pvOutput?usd(pvCost/pvOutput):'—'}</div></div><div class="kpi"><div class="l">Total satellites launched</div><div class="v">${fmt(total,0)}</div></div><div class="kpi"><div class="l">Final expected useful capacity</div><div class="v">${fmt(rows.at(-1),3)} GW</div></div></div>`;
+  const x=i=>42+i*534/Math.max(1,rows.length-1), y=v=>132-110*v/Math.max(target,...rows,1e-9);
+  const points=rows.map((v,i)=>x(i)+','+y(v)).join(' ');
+  $('fleetChart').innerHTML=`<svg viewBox="0 0 600 160" role="img" aria-label="Expected useful capacity over time in gigawatts" style="width:100%;height:auto"><line x1="42" y1="132" x2="576" y2="132" stroke="var(--border)"/><line x1="42" y1="${y(target)}" x2="576" y2="${y(target)}" stroke="var(--text-muted)" stroke-dasharray="5 4"/><text x="42" y="12" fill="var(--text-secondary)" font-size="10">Nominal target ${fmt(target,2)} GW</text><polygon points="42,132 ${points} 576,132" fill="var(--series-1)" opacity=".12"/><polyline points="${points}" fill="none" stroke="var(--series-1)" stroke-width="2.5"/><text x="42" y="148" fill="var(--text-muted)" font-size="10">Month 1</text><text x="576" y="148" text-anchor="end" fill="var(--text-muted)" font-size="10">${years} years</text></svg>`;
+}
 function renderStudio(r){
   const read=id=>Number($(id).value);
   const b=read('studioBeta'), n=read('studioNodes'), g=read('studioGradient'), link=read('studioLink'), step=read('studioStep'), growth=read('studioGrowth')/100;
@@ -1211,10 +1255,11 @@ function renderStudio(r){
   const bar=(label,value)=>`<div class="metric-line"><span>${label}</span><b>${fmt(value*100,1)}%</b></div><div class="meter"><span style="width:${Math.max(0,Math.min(100,value*100))}%"></span></div>`;
   $('studioResults').innerHTML=bar('Sunlit orbit fraction',1-eclipse)+bar('Ring all-reduce efficiency (no overlap or latency)',efficiency)+
     `<div class="grid2"><div class="kpi"><div class="l">Communication per step</div><div class="v">${fmt(comm,3)} s</div></div><div class="kpi"><div class="l">Satellites / launch with reserve</div><div class="v">${packed}</div><div class="s">vs ${r.sats_per_launch} nominal • mass and volume only</div></div></div>`;
+  renderFleet(r, packed, efficiency);
 }
 function render(){
   const r = M.evaluate(P);
-  if(r.infeasible){ $('status').textContent='Infeasible: '+r.infeasible; $('status').className='studio-status bad-state'; $('kpis').innerHTML=''; $('studioResults').textContent='No converged design.'; document.querySelectorAll('main > .card, main > .grid2').forEach(el=>{if(el.id!=='architecture')el.hidden=true}); return; }
+  if(r.infeasible){ $('status').textContent='Infeasible: '+r.infeasible; $('status').className='studio-status bad-state'; $('kpis').innerHTML=''; $('studioResults').textContent='No converged design.'; $('fleetResults').textContent='No converged design.'; $('fleetChart').innerHTML=''; document.querySelectorAll('main > .card, main > .grid2').forEach(el=>{if(el.id!=='architecture')el.hidden=true}); return; }
   $('status').className='';
   document.querySelectorAll('main > .card, main > .grid2').forEach(el=>el.hidden=false);
   const st=[]; r.viol.forEach(v=>st.push(`<div class="msg bad">Constraint violated: ${v}</div>`)); r.warn.forEach(v=>st.push(`<div class="msg warn">${v}</div>`));
@@ -1582,7 +1627,7 @@ $('notes').innerHTML=`<ul>
 </ul>`;
 
 buildInputs(); buildVarChecks(); render();
-document.querySelectorAll('.studio-controls input').forEach(el=>el.addEventListener('input',()=>{const r=M.evaluate(P); if(!r.infeasible)renderStudio(r); }));
+document.querySelectorAll('.studio-controls input, .studio-controls select').forEach(el=>el.addEventListener('input',()=>{const r=M.evaluate(P); if(!r.infeasible)renderStudio(r); }));
 })();
 </script>
 </body>
