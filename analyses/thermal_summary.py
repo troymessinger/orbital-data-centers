@@ -70,15 +70,28 @@ def main():
               '| Scenario | Minimum cold end °C | Margin above operating floor K | Heater kWh | Capacity |',
               '|---|---:|---:|---:|---:|']
     for label,kw in [('Nominal',{}),('One isolated zone',dict(failed_zones=1)),
-                     ('5% rejection',dict(idle_fraction=.05)),('8% rejection',dict(idle_fraction=.08)),
-                     ('8% with 8 kW heater',dict(idle_fraction=.08,heater_W=8000))]:
+                     ('5% rejection',dict(idle_fraction=.05)),('8% rejection',dict(idle_fraction=.08))]:
         t = transient(r,**kw)
         table.append(f"| {label} | {t['min_K']-273.15:.1f} | {t['freeze_margin_K']:.1f} | {t['heater_kWh']:.2f} | {t['capacity']:.0%} |")
     table += ['', 'Negative margins indicate failure. After crossing the floor the simulated temperature is '
-              'an extrapolation without ice physics. The 8 kW rescue case is a diagnostic and needs separate power sizing.',
-              '', '| Nominal phase end | Elapsed s | Cold end °C |','|---|---:|---:|']
-    for mode,s,temp,_ in transient(r)['trace']:
-        table.append(f'| {mode} | {s:.0f} | {temp:.2f} |')
+              'an extrapolation without ice physics. The operating floor includes a design margin.',
+              '', '### Additional freeze protection at 8% residual rejection', '',
+              'The two lowest-cost nominal configurations are resized for extra eclipse and recharge power. '
+              'The heater runs only as needed. Shutdown assumes the bus remains powered. '
+              'Costs on failed rows are diagnostic. This is a sensitivity test outside the main search.',
+              '', '| Fluid | Heater kW | Battery kWh | Heater use kWh | Minimum margin K | $/useful kW-year |',
+              '|---|---:|---:|---:|---:|---:|']
+    for row in good[:2]:
+        for watts in (0,3000,6000,8000):
+            pair,_ = check(dict(design(row),reserve_W=watts))
+            if pair:
+                candidate = pair[0]
+                case = transient(candidate,idle_fraction=.08)
+                table.append(f"| {row['fluid']} | {watts/1000:g} | {candidate.E_batt_kWh:.2f} | "
+                             f"{case['heater_kWh']:.2f} | {case['freeze_margin_K']:.1f} | {lifecycle(candidate)['cost']:,.0f} |")
+    table += ['', '| Phase end | Elapsed s | Nominal cold end °C | 5% cold end °C |','|---|---:|---:|---:|']
+    for (mode,s,temp,_),(_,_,cold,_) in zip(transient(r)['trace'],transient(r,idle_fraction=.05)['trace']):
+        table.append(f'| {mode} | {s:.0f} | {temp:.2f} | {cold:.2f} |')
     table += ['', '### Reliability sensitivity', '',
               'Only zoning and redundancy are reselected below. Other variables stay at the winning values.',
               '', '| Assumptions | Zones | Spares | $/useful kW-year |','|---|---:|---:|---:|']

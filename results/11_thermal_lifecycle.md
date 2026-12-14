@@ -29,17 +29,31 @@
 | One isolated zone | 27.7 | 22.9 | 0.00 | 75% |
 | 5% rejection | 7.2 | 2.3 | 0.00 | 100% |
 | 8% rejection | -8.6 | -13.5 | 0.00 | 100% |
-| 8% with 8 kW heater | 6.9 | 2.0 | 2.97 | 100% |
 
-Negative margins indicate failure. After crossing the floor the simulated temperature is an extrapolation without ice physics. The 8 kW rescue case is a diagnostic and needs separate power sizing.
+Negative margins indicate failure. After crossing the floor the simulated temperature is an extrapolation without ice physics. The operating floor includes a design margin.
 
-| Nominal phase end | Elapsed s | Cold end °C |
-|---|---:|---:|
-| sun | 300 | 27.75 |
-| eclipse | 1500 | 27.75 |
-| shutdown | 5100 | 27.75 |
-| startup | 5400 | 27.75 |
-| recovery | 6000 | 27.75 |
+### Additional freeze protection at 8% residual rejection
+
+The two lowest-cost nominal configurations are resized for extra eclipse and recharge power. The heater runs only as needed. Shutdown assumes the bus remains powered. Costs on failed rows are diagnostic. This is a sensitivity test outside the main search.
+
+| Fluid | Heater kW | Battery kWh | Heater use kWh | Minimum margin K | $/useful kW-year |
+|---|---:|---:|---:|---:|---:|
+| water | 0 | 1.60 | 0.00 | -13.5 | 15,487 |
+| water | 3 | 3.49 | 2.34 | -1.6 | 15,527 |
+| water | 6 | 5.39 | 2.97 | 2.0 | 15,538 |
+| water | 8 | 6.66 | 2.97 | 2.0 | 15,545 |
+| pgw | 0 | 1.62 | 0.00 | 27.0 | 15,960 |
+| pgw | 3 | 3.52 | 0.00 | 27.0 | 16,001 |
+| pgw | 6 | 5.41 | 0.00 | 27.0 | 16,012 |
+| pgw | 8 | 6.68 | 0.00 | 27.0 | 16,020 |
+
+| Phase end | Elapsed s | Nominal cold end °C | 5% cold end °C |
+|---|---:|---:|---:|
+| sun | 300 | 27.75 | 27.75 |
+| eclipse | 1500 | 27.75 | 20.68 |
+| shutdown | 5100 | 27.75 | 7.17 |
+| startup | 5400 | 27.75 | 25.79 |
+| recovery | 6000 | 27.75 | 27.75 |
 
 ### Reliability sensitivity
 
