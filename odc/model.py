@@ -112,6 +112,15 @@ def evaluate(pin=None, **kw):
     if pin:
         p.update(pin)
     p.update(kw)
+    advanced = p.get('thermal_v2', False)
+    if advanced:
+        from .thermal import properties, exchanger, condenser, hardware
+        for k,v in dict(zones=4, spares=1, transport='pumped', reserve_W=0).items():
+            p.setdefault(k,v)
+        if p.hp_lift_K or p.power_mode != 'onboard':
+            raise ValueError('Thermal study requires onboard solar and no heat pump')
+        if p.zones < 1 or int(p.zones)!=p.zones or p.spares not in (0,1) or p.reserve_W < 0:
+            raise ValueError('Invalid thermal controls')
     fl, fm = FLUIDS[p.fluid], FIN_MATS[p.fin_mat]
     cpm = CP_MATS.get(p.cp_mat, CP_MATS['al'])
     twoPhase = p.loop == 'twophase' and fl['hfg'] > 0
@@ -142,15 +151,21 @@ def evaluate(pin=None, **kw):
     P_IT_ref = p.P_IT_kW * 1e3                            # useful IT power at reference temperature
     P_IT = P_IT_ref * pw                                  # actual electrical draw at design junction temperature
     chipQ = p.chip_TDP_W * pw
-    sepInner = p.cp_fluid != 'same' and p.cp_fluid in FLUIDS and p.cp_fluid != p.fluid
+    sepInner = p.cp_fluid != 'same' and p.cp_fluid in FLUIDS and (advanced or p.cp_fluid != p.fluid)
     fin_ = FLUIDS[p.cp_fluid] if sepInner else fl
     innerTwo = (p.cp_loop == 'twophase' and fin_['hfg'] > 0) if sepInner else twoPhase
     A_wet = p.die_area_cm2 * 1e-4 * p.wet_area_factor
     q_wet = chipQ / A_wet
     T_cool, h_cp, R_conv, dT_jc = Tj - 20, 0.0, 0.0, 0.0
-    for _ in range(6):
+    inner_key = p.cp_fluid if sepInner else p.fluid
+    for _ in range(12 if advanced else 6):
+        if advanced:
+            temp = max(278.15,min(T_cool,368.15))
+            fin_ = properties(inner_key,temp)
+            if not innerTwo:
+                fin_ = properties(inner_key,temp,fin_['P']+2e5)
         if innerTwo:   # Cooper nucleate boiling (q in W/m^2, M in g/mol)
-            pr = min(0.9, max(1e-4, psat(fin_, T_cool) / fin_['Pc']))
+            pr = min(0.9, max(1e-4, (fin_['P'] if advanced else psat(fin_, T_cool)) / fin_['Pc']))
             h_cp = 55 * pr ** 0.12 * (-math.log10(pr)) ** -0.55 * (fin_['M'] * 1000) ** -0.5 * q_wet ** 0.67
         else:          # laminar developed microchannel flow
             h_cp = p.mc_Nu * fin_['k'] / (p.mc_Dh_mm / 1e3)
@@ -162,8 +177,31 @@ def evaluate(pin=None, **kw):
     T_hbm = T_hot + p.R_hbm_KW * p.hbm_W_per_chip
     runaway = chipQ * leak / pw * math.log(2) / p.leak_double_K * R_cp_total
     dT_hx_eff = max(p.dT_hx, p.hx_min_K) if sepInner else p.dT_hx
+    lmtd = 0
+    extra_kg = extra_usd = ua = modules = 0
+    if advanced:
+        if not 278.15 <= T_hot <= 368.15:
+            return _infeasible(p,'Chip outlet outside property grid')
+        if sepInner and not innerTwo and T_hot-p.dT_cp_K < 278.15:
+            return _infeasible(p,'Chip inlet outside property grid')
+        if innerTwo and not fin_['sigma']:
+            return _infeasible(p,'No surface tension for boiling screen')
+        if sepInner:
+            dT_hx_eff, cold_end, lmtd = exchanger(0 if innerTwo else p.dT_cp_K,
+                0 if twoPhase else p.dT_loop,p.hx_min_K,p.dT_hx)
+        else:
+            dT_hx_eff = 0
     T_rin = T_hot - dT_hx_eff
     T_rout = T_rin if twoPhase else T_rin - p.dT_loop
+    if advanced:
+        if not 278.15 <= T_rout <= T_rin <= 368.15:
+            return _infeasible(p,'Radiator outside property grid')
+        sat = properties(p.fluid,T_rin)
+        operating = sat['P'] + (0 if twoPhase else 2e5)
+        try:
+            fl = sat if twoPhase else properties(p.fluid,(T_rin+T_rout)/2,operating)
+        except ValueError as e:
+            return _infeasible(p,str(e))
     lift = max(0, p.hp_lift_K)
     T_evap = (T_rin + T_rout) / 2
     T_cond = T_evap + lift
@@ -302,6 +340,8 @@ def evaluate(pin=None, **kw):
         P_bus_in = P_loads / p.pmad_eff
         P_gen = P_bus_in / (1 - p.harness_loss_frac)
         P_ecl = P_loads if ride else P_house
+        if advanced:
+            P_ecl += p.reserve_W
         P_array = P_gen + (P_ecl / p.pmad_eff) * (f_max / max(1e-6, 1 - f_max)) / p.batt_rt_eff
         A_sa = P_array / q_array
 
@@ -334,7 +374,9 @@ def evaluate(pin=None, **kw):
         else:
             mdot_in = 0.0
         Vdot = mdot / fl['rho']
-        L_tube = A_rad / p.tube_pitch_m
+        # Passive spreaders replace a fraction of parallel pumped runs.
+        coverage = {'pumped':1.,'heat_pipe':.6,'loop_heat_pipe':.4}[p.transport] if advanced else 1.
+        L_tube = A_rad * coverage / p.tube_pitch_m
         n_par = max(1, L_tube / p.tube_run_m)
         A_x = math.pi * d * d / 4
         vel = Vdot / n_par / A_x
@@ -342,19 +384,42 @@ def evaluate(pin=None, **kw):
         Pr = fl['mu'] * fl['cp'] / fl['k']
         f = 64 / max(Re, 1) if Re < 2300 else 0.316 * Re ** -0.25
         dP_rad = (2 if twoPhase else 1) * f * (p.tube_run_m / d) * fl['rho'] * vel * vel / 2
+        if advanced:
+            extra_kg,extra_usd,ua,modules,spread = hardware(p,Q_rej,lmtd,p.pump_kg_fixed+p.pump_kg_per_kW_heat*Q_cold/1e3)
+            if twoPhase:
+                dP_rad, h_cond = condenser(fl,vel*fl['rho'],d,p.tube_run_m,p.x_exit_2ph)
         dP_cp = p.dP_coldplate_kPa * 1e3 * (0 if sepInner else 1)
+        inner_dp = p.dP_coldplate_kPa*1000*(2 if innerTwo else 1)
+        if advanced and innerTwo:
+            # Parallel chip channels, all perimeter wetted. Add acceleration
+            # pressure loss for evaporation under a homogeneous slip assumption.
+            length = p.pkg_side_mm*.001
+            dh = p.mc_Dh_mm*.001
+            g = (mdot_in if sepInner else mdot)/(n_chips*A_wet*dh/(4*length))
+            friction, _ = condenser(fin_,g,dh,length,p.x_exit_2ph)
+            inner_dp = (p.dP_coldplate_kPa*1000 + friction +
+                        g*g*p.x_exit_2ph*(1/fin_['rv']-1/fin_['rho']))
+            if not sepInner:
+                dP_cp = inner_dp
         dP_tot = (dP_rad + dP_cp) * 1.3
-        P_pump_in = ((mdot_in / fin_['rho']) * p.dP_coldplate_kPa * 1e3 * (2 if innerTwo else 1) * 1.3 / p.pump_eff
+        P_pump_in = ((mdot_in / fin_['rho']) * inner_dp * 1.3 / p.pump_eff
                      if sepInner else 0.0)
         P_pump = Vdot * dP_tot / p.pump_eff + P_pump_in
         Nu = 4.36 if Re < 2300 else 0.023 * Re ** 0.8 * Pr ** 0.4
+        if advanced and not twoPhase and 2300 < Re < 10000:
+            Nu = 4.36 + (Nu-4.36)*(Re-2300)/7700
         h_in = p.h_cond_2ph if twoPhase else Nu * fl['k'] / d
-        q_wall = (Q_rej / A_rad) * p.tube_pitch_m / (math.pi * d)
-        dT_film = 0.5 * dT_film + 0.5 * (q_wall / h_in)
+        if advanced and twoPhase:
+            h_in = h_cond
+        q_wall = (Q_rej / A_rad) * p.tube_pitch_m / (math.pi * d * coverage)
+        target_film = q_wall / h_in + (spread if advanced else 0)
+        dT_film = 0.5 * dT_film + 0.5 * target_film
 
         # tube wall: pressure containment vs MMOD ballistic limit vs minimum gauge
         T_max_loop = T_cond if lift > 0 else T_rin
         P_op = max(2e5, psat(fl, T_max_loop) * p.press_margin)
+        if advanced:
+            P_op = max(2e5,(operating+dP_tot)*p.press_margin)
         t_press = p.burst_factor * P_op * (d / 2) / (p.tube_yield_MPa * 1e6)
         A_vuln = L_tube * (d + 2 * tw) * 2
         F_req = -math.log(p.pnp_target) / (A_vuln * life)
@@ -375,7 +440,9 @@ def evaluate(pin=None, **kw):
             m_fluid = (vol_rad + vol_cp) * p.plumbing_factor * fl['rho'] * (0.55 if twoPhase else 1)
         m_facesheet = 2 * fm['rho'] * t_fin * A_rad
         m_tubes = 2700 * math.pi * (d + tw) * tw / p.tube_pitch_m * A_rad
-        m_rad_panel = m_facesheet + m_tubes + p.core_kg_m2 * A_rad
+        m_tubes *= coverage
+        panel_options = modules*({'heat_pipe':.12,'loop_heat_pipe':.65}.get(p.get('transport'),0)) if advanced else 0
+        m_rad_panel = m_facesheet + m_tubes + p.core_kg_m2 * A_rad + panel_options
         m_rad_hinge = m_rad_panel * p.rad_hinge_frac
         m_pump = p.pump_kg_fixed + p.pump_kg_per_kW_heat * Q_cold / 1e3
         m_hp = W_hp / 1e3 * p.hp_kg_per_kWe
@@ -435,6 +502,8 @@ def evaluate(pin=None, **kw):
         core = {'Compute boards': m_compute, 'Cold plates': m_coldplate, 'Radiation shield': m_shield, 'PMAD': m_pmad,
                 'Battery': m_batt, 'Coolant inventory': m_fluid, 'Pumps & accumulators': m_pump, 'Heat pump': m_hp,
                 'ADCS': m_adcs, 'Avionics': p.avionics_kg, 'Comms (ISL + ground)': m_comms, 'Propulsion hardware': m_thr}
+        if advanced:
+            core['Thermal options'] = extra_kg-panel_options
         m_core = sum(core.values())
         sub = dict(core)
         sub.update({'Solar array blanket': m_blanket, 'Array booms & mechanisms': m_boom_sa + m_sa_mech,
@@ -449,7 +518,7 @@ def evaluate(pin=None, **kw):
         sub['Propellant'] = m_prop
         sub['Propellant tankage'] = m_prop * p.tank_frac
         m_wet = m_dry_new + m_prop * (1 + p.tank_frac)
-        current = (m_dry_new, tw_new, q_wall / h_in, P_pump, P_thr, P_adcs, W_hp)
+        current = (m_dry_new, tw_new, target_film, P_pump, P_thr, P_adcs, W_hp)
         scales = (1.0, 1e-3, 1.0, 1.0, 1.0, 1.0, 1.0)
         residual = max(abs(new - old) / max(abs(new), abs(old), scale)
                        for new, old, scale in zip(current, previous, scales))
@@ -473,6 +542,16 @@ def evaluate(pin=None, **kw):
 
     # --- Checks / constraints ---
     r.viol, r.warn = viol, warn
+    if advanced:
+        r.update(UA=ua, lmtd=lmtd, modules=modules, extra_usd=extra_usd,
+                 extra_kg=extra_kg, radiator_dp=dP_rad)
+        if innerTwo and inner_dp > .25*fin_['P']:
+            viol.append('Boiling pressure loss exceeds 25% of saturation pressure')
+        if twoPhase and dP_rad > .1*operating:
+            viol.append('Condenser pressure drop exceeds 10% of saturation pressure')
+        if innerTwo:
+            r.q_chf = (.131*fin_['hfg']*math.sqrt(fin_['rv'])*
+                (fin_['sigma']*9.81*(fin_['rho']-fin_['rv']))**.25*p.get('chf_screen_factor',.5))
     if r.sepInner:
         fi = FLUIDS[p.cp_fluid]
         if r.T_hot > fi['Tmax']:
@@ -517,7 +596,7 @@ def evaluate(pin=None, **kw):
     r_park = RE + p.launch_park_km * 1e3
     dv_raise = hohmann_dv(r_park, a) if a > r_park else 0
     payload_eff_t = p.launch_payload_t * math.exp(-dv_raise / (p.upper_isp_s * G0))
-    V_stow = r.V_enc * p.bus_vol_factor + r.A_sa * p.sa_stow_m + r.A_rad * p.rad_panel_thick_m * p.stow_pack_factor
+    V_stow = extra_kg/500 + r.V_enc * p.bus_vol_factor + r.A_sa * p.sa_stow_m + r.A_rad * p.rad_panel_thick_m * p.stow_pack_factor
     by_mass = math.floor(payload_eff_t * 1000 / r.m_wet)
     by_vol = math.floor(p.fairing_m3 / V_stow)
     sats_per_launch = max(0, min(by_mass, by_vol))
@@ -555,6 +634,8 @@ def evaluate(pin=None, **kw):
     bus = bus_cost(p, r, fl, fm, N)
     usd_bus = bus['total'] if p.cost_mode == 'bottomup' else m_noncompute * p.bus_usd_kg
     usd_launch = launches * usd_per_launch / N if math.isfinite(launches) else INF
+    if advanced and p.cost_mode == 'bottomup':
+        usd_bus += extra_usd
     usd_ops = p.ops_usd_sat_yr * life
     usd_power_capex = usd_power_ops = 0.0
     if r.ps:   # share of power-satellite capital, amortised straight-line over the power satellite's longer life

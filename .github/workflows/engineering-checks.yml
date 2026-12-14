@@ -26,3 +26,12 @@ jobs:
         run: |
           python -c "import re,pathlib; s=pathlib.Path('reference/index.html').read_text(); pathlib.Path('/tmp/browser.js').write_text('\n'.join(re.findall(r'<script>(.*?)</script>',s,re.S)))"
           node --check /tmp/browser.js
+      - name: Generate thermophysical reference tables
+        run: |
+          python -m pip install CoolProp==8.1.0
+          python analyses/build_thermal_data.py
+          git diff --exit-code -- odc/thermal_data.json
+      - name: Verify thermal lifecycle sweep
+        run: |
+          python -m analyses.a11_thermal_lifecycle
+          python -m analyses.thermal_summary --check

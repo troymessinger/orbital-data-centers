@@ -1,5 +1,9 @@
 # Orbital AI Data Center — conceptual design & optimization model (Python)
 
+**[Thermal lifecycle study](results/11_thermal_lifecycle.md)** · [Equations, assumptions and reproduction](docs/thermal-lifecycle.md)
+
+Study 11 adds a Python-only design search with counterflow exchanger sizing, variable fluid properties, failure-aware lifecycle cost and a shutdown test. The browser and studies 01–10 retain their historical equations.
+
 A first-principles, multidisciplinary model of an AI data center built from many identical free-flying satellites,
 ported from the interactive browser model (`reference/index.html`) and extended with better optimizers and
 uncertainty analysis.
