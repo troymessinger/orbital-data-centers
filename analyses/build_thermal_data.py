@@ -25,7 +25,7 @@ def build():
                 raise ValueError((fluid,c))
             def liquid(offset):
                 return [val(k,'P',p+offset) for k in ('D','C','V','L')]
-            sat = [p] + liquid(1)
+            sat = [p] + (liquid(0) if glycol else [val(k,'Q',0) for k in ('D','C','V','L')])
             if not glycol:
                 sat += [val('H','Q',1)-val('H','Q',0),val('D','Q',1),
                         val('V','Q',1),val('I','Q',0)]
