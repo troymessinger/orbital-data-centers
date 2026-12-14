@@ -1,0 +1,325 @@
+fluid,loop,cp_fluid,cp_loop,transport,Tj_max_C,P_IT_kW,zones,spares,dT_cp_K,dT_loop,reserve_W,cost,pv_usd,pv_useful_kWyr,cooling_eol,kg,rad_m2,pump_W,UA_W_K,margin_K,heater_kWh,modules,Re,attempts,passing_nominal,rejection
+water,single,same,single,pumped,60,111,4,1,10,5,0,15487.444775392078,4680240.972918667,302.1958134988851,0.9247764654665449,1903.4651770211417,173.01694857465242,1046.2979394440013,0,22.896220875248503,0.0,0,4801.152902856858,99,99,
+pgw,single,same,single,pumped,70,95,4,1,10,5,0,15959.91072127694,4080904.5004533045,255.69720105093387,0.9247764654665449,1756.0282973168023,178.6972923846675,1204.6138793544785,0,58.71607987940638,0.0,0,831.0711043898348,99,81,
+water,single,same,single,heat_pipe,70,111,4,1,10,5,0,16083.971208893752,4771721.692698822,296.67559278272415,0.9019436531800484,1833.5931332757932,157.36178554306974,1430.477119933554,0,32.85589804547186,0.0,232,10926.036949003472,99,99,
+water,single,same,single,loop_heat_pipe,70,111,4,1,10,8,0,16171.33910780142,4797641.615897436,296.67559278272415,0.9019436531800484,1824.1201118273325,165.9191120809674,823.3898992934744,0,29.50078897729793,0.0,48,9379.345127267292,99,99,
+ammonia,single,water,single,pumped,70,111,4,1,5,15,0,16317.790355835663,4848136.552558983,297.10741753862305,0.894389661096227,1912.009614291712,168.8282447428306,881.0449835328563,16922.452319819648,32.71644532313866,0.0,0,9548.679403237184,108,108,
+ammonia,twophase,water,single,pumped,60,111,4,1,10,15,0,16358.259783923388,4897349.240059672,299.380820744313,0.894389661096227,1984.3429966457,200.7904792675852,425.30150282192494,16610.695621362454,14.751588456025615,0.0,0,503.99549194312294,96,96,
+r1234ze,single,water,single,pumped,60,111,4,1,5,15,0,16378.456080880434,4903395.624018668,299.380820744313,0.894389661096227,2019.7187190186112,196.15616715766893,935.4050708025688,16690.238944249322,22.896220875248503,0.0,0,17141.027957841907,108,108,
+r1234ze,twophase,water,single,pumped,70,111,4,1,10,15,0,16381.621105466957,4867101.141741491,297.10741753862305,0.894389661096227,1939.6522954119494,178.70183789101313,442.89446745161354,16854.137006807738,23.383657523322825,0.0,0,3119.4126847889165,96,96,
+r1233,twophase,water,single,pumped,70,111,4,1,10,15,0,16382.288953765192,4867299.564424687,297.10741753862305,0.894389661096227,1940.2855831943507,178.01241288507293,447.62400714264373,16854.873643718587,23.34098974066268,0.0,0,1752.178609316457,96,78,
+r1233,single,water,single,pumped,60,111,4,1,5,15,0,16383.575076278305,4904928.153062269,299.380820744313,0.894389661096227,2026.7113069243533,196.60176516740742,971.548509747871,16695.876030825737,22.896220875248503,0.0,0,12996.667091034124,108,108,
+water,single,water,single,pumped,70,111,4,1,10,5,0,16441.980361359612,4885034.32438431,297.10741753862305,0.894389661096227,1934.328247787422,169.5542176193464,636.6337128226066,22587.78407864011,23.184444782457888,0.0,0,5149.980354745572,108,108,
+hfe,single,water,single,pumped,70,111,4,1,5,15,0,16461.017708383028,4890690.461395225,297.10741753862305,0.894389661096227,1995.2501453875705,179.82552726162152,997.8009225108839,16940.67509325932,32.85589804547186,0.0,0,8318.233525343698,108,108,
+pgw,single,water,single,pumped,70,111,4,1,5,15,0,16525.038784967503,4909711.59812728,297.10741753862305,0.894389661096227,2024.370198944573,197.16789453013706,911.2091669779085,16927.194698952284,32.757708938651945,0.0,0,341.70597340438184,108,108,
+ammonia,single,pgw,single,pumped,70,111,4,1,5,15,0,16616.15845497148,4918370.028462288,295.9992251994163,0.894389661096227,2022.6378790305407,202.93904650167366,986.9375216803975,16939.012200294208,58.71607987940638,0.0,0,7228.824094032874,108,72,
+ammonia,twophase,pgw,single,pumped,70,111,4,1,5,15,0,16650.02422079117,4928394.268905701,295.9992251994163,0.894389661096227,1991.41908279366,196.37248867583816,978.2422223498411,22659.101088295218,58.71607987940638,0.0,0,545.4955056679205,96,78,
+r1234ze,single,pgw,single,pumped,70,111,4,1,5,15,0,16668.89782762759,4933980.841906,295.9992251994163,0.894389661096227,2064.244307204626,205.84011482353668,1057.2282201279675,16949.97788761819,58.71607987940638,0.0,0,16227.61833125052,108,72,
+r1233,single,pgw,single,pumped,70,111,4,1,5,15,0,16674.287329366794,4935576.130245015,295.9992251994163,0.894389661096227,2071.499295916661,206.31699536055228,1092.2443018406552,16955.43924608834,58.71607987940638,0.0,0,12311.740563999074,108,72,
+r1233,twophase,pgw,single,pumped,70,111,4,1,10,15,0,16688.736001702873,4939852.926061655,295.9992251994163,0.894389661096227,2052.985414756332,212.38713084812295,500.836427669978,16863.218262736595,50.32582754378109,0.0,0,1234.2086742361553,96,60,
+r1234ze,twophase,pgw,single,pumped,70,111,4,1,10,15,0,16689.099026967982,4939960.381258856,295.9992251994163,0.894389661096227,2054.0812007613554,213.65458085406632,494.2716417138411,16862.196197733538,50.33613258953119,0.0,0,2120.230460275285,96,78,
+water,single,pgw,single,pumped,70,111,4,1,5,15,0,16737.82311156829,4954382.672549097,295.9992251994163,0.894389661096227,2096.2071545914782,218.68692226286868,985.6591220127718,16938.83416965433,7.716079879406379,0.0,0,1017.3405026868762,108,72,
+pgw,single,same,single,heat_pipe,70,111,4,1,10,5,0,16738.834680098258,4947455.991691668,295.5675282207056,0.9019436531800484,2052.290287704748,238.44719846014016,1604.4350470865359,0,58.71607987940638,0.0,236,1214.0797142882907,99,81,
+hfe,single,pgw,single,pumped,70,111,4,1,5,8,0,16842.879079074577,4985479.157533533,295.9992251994163,0.894389661096227,2068.1185065806294,196.13125708572608,1619.7350893829757,26846.088980740897,58.71607987940638,0.0,0,12739.730403548418,108,72,
+pgw,single,pgw,single,pumped,70,111,4,1,5,15,0,16893.426024396133,5000441.014184911,295.9992251994163,0.894389661096227,2146.37206335043,232.27096082055485,1037.8896276854812,16947.061009700443,45.71607987940638,0.0,0,178.10389023675975,108,72,
+ammonia,single,water,single,heat_pipe,60,111,4,1,5,15,0,16927.3880641562,5013607.217435947,296.18315586751845,0.8723071016828116,1953.1111124365052,201.442016707761,874.6977305651224,16680.778736311964,22.76171947150209,0.0,228,12162.586176227845,108,108,
+ammonia,twophase,water,single,heat_pipe,70,111,4,1,10,15,0,16954.62531230433,4983718.085106012,293.9444542893686,0.8723071016828116,1907.930511562019,185.14676794811993,433.3945685244485,16852.6641331986,23.799864314903346,0.0,232,1055.9292947449471,96,96,
+r1234ze,single,water,single,heat_pipe,60,111,4,1,5,15,0,16975.237633950866,5027779.454024634,296.18315586751845,0.8723071016828116,1987.2440891516862,206.69082028077543,1036.6707376795673,16706.045094464767,22.896220875248503,0.0,228,27137.978001468353,108,105,
+r1233,single,water,single,heat_pipe,60,111,4,1,5,15,0,16988.558375334207,5031724.833246048,296.18315586751845,0.8723071016828116,1993.5269194987693,207.29421235242313,1117.5167642893334,16718.653676526268,22.896220875248503,0.0,232,20571.83680547536,108,102,
+r1234ze,twophase,water,single,heat_pipe,70,111,4,1,10,15,0,16993.742963804587,4995216.501829336,293.9444542893686,0.8723071016828116,1924.3134827242995,187.9080574866544,459.61232546738734,16856.75645858872,23.067777588993863,0.0,232,4945.072826532869,96,96,
+ammonia,single,water,single,loop_heat_pipe,70,111,4,1,5,15,0,17020.49918488731,5003081.344634343,293.9444542893686,0.8723071016828116,1889.0349227649663,182.32123850641304,921.1533945335273,16928.725322339385,32.77153851639383,0.0,48,22113.226943552316,108,108,
+water,single,water,single,heat_pipe,70,111,4,1,10,5,0,17027.724220671716,5005205.103835212,293.9444542893686,0.8723071016828116,1912.9398714015474,175.68448335588397,904.3011798251841,22643.637564838224,24.747600861463525,0.0,232,8304.281847785904,108,108,
+hfe,single,water,single,heat_pipe,70,111,4,1,5,15,0,17061.04978985306,5015000.970082104,293.9444542893686,0.8723071016828116,1957.0611224860345,186.47393308502447,1165.670145343983,16966.862942781452,32.85589804547186,0.0,232,13390.102700235606,108,105,
+r1234ze,single,water,single,loop_heat_pipe,70,111,4,1,5,15,0,17070.74628100298,5017851.19988169,293.9444542893686,0.8723071016828116,1916.6449957919792,187.61044944110952,1312.9349280682466,16989.830139788097,32.85589804547186,0.0,48,50407.6445945081,108,99,
+ammonia,twophase,water,single,loop_heat_pipe,70,111,4,1,10,15,0,17073.145071723127,5018556.311110877,293.9444542893686,0.8723071016828116,1899.2961095563485,191.4652931953721,433.8699724673936,16852.746739143437,23.60611473392487,0.0,48,1531.6315384672284,96,96,
+r1233,single,water,single,loop_heat_pipe,70,111,4,1,5,15,0,17077.679171119744,5019889.08448371,293.9444542893686,0.8723071016828116,1922.6733165867472,188.33231249289162,1510.2302498345148,17020.599020759608,32.85589804547186,0.0,48,38113.650350035874,108,96,
+r1234ze,twophase,water,single,loop_heat_pipe,70,111,4,1,10,15,0,17082.199529329504,5021217.81871087,293.9444542893686,0.8723071016828116,1913.4742394838865,194.6303416957797,488.03745377165694,16861.198312154662,23.212456610734137,0.0,48,7163.301534810164,96,96,
+pgw,single,same,single,loop_heat_pipe,70,95,4,1,10,8,0,17116.306120051504,4329795.56537291,252.96319982853177,0.9019436531800484,1805.9001426894476,234.7181529372878,808.7695850650625,0,55.71607987940638,0.0,40,928.0661440991156,99,81,
+hfe,single,water,single,loop_heat_pipe,70,111,4,1,5,15,0,17120.041990629274,5032341.400346598,293.9444542893686,0.8723071016828116,1941.934119240032,193.82871466143314,1436.485021762613,17009.10604329063,32.85589804547186,0.0,48,19371.137299607424,108,102,
+water,single,water,single,loop_heat_pipe,70,111,4,1,10,5,0,17125.358733572884,5033904.227449754,293.9444542893686,0.8723071016828116,1903.7400484926332,181.29306427952034,1350.4222494252326,22736.720443036993,24.85589804547186,0.0,48,12120.685513455004,108,108,
+ammonia,single,pgw,single,heat_pipe,70,111,4,1,5,15,0,17259.14169893658,5054394.109136227,292.8531555800166,0.8723071016828116,1991.3182482147206,211.48016264264106,998.3798611796748,16940.808118231773,58.71607987940638,0.0,232,11562.677927705252,108,72,
+ammonia,twophase,pgw,single,heat_pipe,70,111,4,1,5,15,0,17291.854711132113,5063974.217986216,292.8531555800166,0.8723071016828116,1973.6175459872545,206.54234040634387,978.528965707835,22659.17925478462,58.71607987940638,0.0,232,864.3964503742187,96,78,
+pgw,single,water,single,heat_pipe,70,111,4,1,5,15,0,17306.28573090665,5087086.714947241,293.9444542893686,0.8723071016828116,2040.3035728839693,225.30338564921027,930.5549937396092,16930.249626395344,32.747096177346066,0.0,232,498.48049938919496,108,108,
+r1234ze,single,pgw,single,heat_pipe,70,111,4,1,5,15,0,17308.305168483486,5068791.7863323,292.8531555800166,0.8723071016828116,2027.348326392413,217.04053450101628,1155.0220920320733,16965.243816378974,58.71607987940638,0.0,232,25673.416652107255,108,72,
+r1233,single,pgw,single,heat_pipe,70,111,4,1,5,15,0,17313.705852094696,5070373.393570132,292.8531555800166,0.8723071016828116,2033.2619402805383,217.6812532813668,1233.2358295593058,16977.442026152312,58.71607987940638,0.0,232,19473.561717415178,108,69,
+r1234ze,twophase,pgw,single,heat_pipe,70,111,4,1,5,15,0,17339.86892766468,5078035.33281048,292.8531555800166,0.8723071016828116,1992.6064619018512,209.81036442481164,998.7712928789796,22663.408282131044,58.71607987940638,0.0,232,3935.3266947059287,96,78,
+ammonia,single,pgw,single,loop_heat_pipe,70,111,4,1,5,15,0,17357.6819632765,5083251.936499861,292.8531555800166,0.8723071016828116,1976.3549990844376,218.80361082287476,1017.0881661250744,16943.73552879741,58.71607987940638,0.0,48,16766.40217926343,108,72,
+water,single,pgw,single,heat_pipe,70,111,4,1,10,5,0,17359.430882723507,5083764.113078772,292.8531555800166,0.8723071016828116,2013.8710045880955,213.99406053822983,840.2860226886978,22630.351521727593,12.426417066058889,0.0,232,5191.288773444425,108,72,
+hfe,single,pgw,single,heat_pipe,70,111,4,1,5,15,0,17409.44762987443,5098411.675313768,292.8531555800166,0.8723071016828116,2067.8275874407436,226.02869559468098,1194.0488598079148,16971.342197051574,58.71607987940638,0.0,232,9308.642297743458,108,72,
+ammonia,twophase,pgw,single,loop_heat_pipe,70,111,4,1,5,15,0,17415.739803478737,5100254.358209247,292.8531555800166,0.8723071016828116,1962.542752423194,213.87889877402603,978.968656592406,22659.284222123024,58.71607987940638,0.0,48,1252.1241738189503,96,78,
+r1234ze,single,pgw,single,loop_heat_pipe,70,111,4,1,5,15,0,17433.483069849408,5105450.529756195,292.8531555800166,0.8723071016828116,2008.7828379230148,225.36027158146248,1316.3835259977209,16990.419195576098,58.71607987940638,0.0,48,37143.4645138802,108,66,
+r1233,single,pgw,single,loop_heat_pipe,70,111,4,1,5,15,0,17439.985458764553,5107354.774868803,292.8531555800166,0.8723071016828116,2014.8119259967275,226.21976195861,1466.021846666301,17013.7563154622,58.71607987940638,0.0,48,28167.940232875993,108,66,
+r1234ze,twophase,pgw,single,loop_heat_pipe,70,111,4,1,5,15,0,17456.162154696016,5112092.17131919,292.8531555800166,0.8723071016828116,1978.8739009452195,217.61778432481572,1021.2086359293706,22668.103412537872,58.71607987940638,0.0,48,5692.388951349581,96,78,
+hfe,single,pgw,single,loop_heat_pipe,70,111,4,1,5,15,0,17528.205710014237,5133190.353833335,292.8531555800166,0.8723071016828116,2040.9646689662814,233.77062979986414,1394.2406767700763,17002.579919857057,58.71607987940638,0.0,48,13525.392206192742,108,66,
+water,single,pgw,single,loop_heat_pipe,80,111,4,1,10,5,0,17537.10853433559,5063076.775395295,288.7064743587797,0.8723071016828116,1941.6960150707348,191.59958355017184,1381.444014824879,23168.15305182185,22.348753992644163,0.0,48,11102.560983322353,108,72,
+pgw,single,water,single,loop_heat_pipe,70,111,4,1,5,5,0,17628.52772067377,5181807.960778458,293.9444542893686,0.8723071016828116,1992.0939031740554,208.31872437330594,2375.5966605191907,38998.716935934026,32.85589804547186,0.0,48,2931.5211925315675,108,108,
+pgw,single,pgw,single,heat_pipe,70,111,4,1,5,15,0,17770.621530230856,5204182.591746289,292.8531555800166,0.8723071016828116,2153.330387803647,264.874387197353,1065.5993429040652,16951.5546778787,45.71607987940638,0.0,232,260.3707827218091,108,72,
+r1233,twophase,water,single,heat_pipe,95,111,4,1,10,15,0,17943.00372713555,4972928.563318532,277.15139777839295,0.8723071016828116,1854.1453832031991,143.88521702986458,518.6286005112322,17860.063827268797,44.93387674983734,0.0,244,5388.123474378584,96,24,
+pgw,single,pgw,single,loop_heat_pipe,80,111,4,1,5,15,0,18104.669561571234,5226935.318551945,288.7064743587797,0.8723071016828116,2122.3377313708643,269.0605757071448,1081.1537030240006,17271.60397798218,55.34875399264416,0.0,48,584.1919907628812,108,72,
+ammonia,single,water,twophase,pumped,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+ammonia,single,water,twophase,heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+ammonia,single,water,twophase,loop_heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+ammonia,single,hfe,single,pumped,,,,,,,,,,,,,,,,,,,,96,0,Chip outlet outside property grid
+ammonia,single,hfe,single,heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Chip outlet outside property grid
+ammonia,single,hfe,single,loop_heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Chip outlet outside property grid
+ammonia,single,hfe,twophase,pumped,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+ammonia,single,hfe,twophase,heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+ammonia,single,hfe,twophase,loop_heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+ammonia,single,r1234ze,single,pumped,,,,,,,,,,,,,,,,,,,,96,0,Chip outlet outside property grid
+ammonia,single,r1234ze,single,heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Chip outlet outside property grid
+ammonia,single,r1234ze,single,loop_heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Chip outlet outside property grid
+ammonia,single,r1234ze,twophase,pumped,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+ammonia,single,r1234ze,twophase,heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+ammonia,single,r1234ze,twophase,loop_heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+ammonia,single,r1233,single,pumped,,,,,,,,,,,,,,,,,,,,96,0,Chip outlet outside property grid
+ammonia,single,r1233,single,heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Chip outlet outside property grid
+ammonia,single,r1233,single,loop_heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Chip outlet outside property grid
+ammonia,single,r1233,twophase,pumped,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+ammonia,single,r1233,twophase,heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+ammonia,single,r1233,twophase,loop_heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+ammonia,twophase,water,twophase,pumped,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+ammonia,twophase,water,twophase,heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+ammonia,twophase,water,twophase,loop_heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+ammonia,twophase,hfe,single,pumped,,,,,,,,,,,,,,,,,,,,96,0,Chip outlet outside property grid
+ammonia,twophase,hfe,single,heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Chip outlet outside property grid
+ammonia,twophase,hfe,single,loop_heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Chip outlet outside property grid
+ammonia,twophase,hfe,twophase,pumped,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+ammonia,twophase,hfe,twophase,heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+ammonia,twophase,hfe,twophase,loop_heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+ammonia,twophase,r1234ze,single,pumped,,,,,,,,,,,,,,,,,,,,96,0,Chip outlet outside property grid
+ammonia,twophase,r1234ze,single,heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Chip outlet outside property grid
+ammonia,twophase,r1234ze,single,loop_heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Chip outlet outside property grid
+ammonia,twophase,r1234ze,twophase,pumped,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+ammonia,twophase,r1234ze,twophase,heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+ammonia,twophase,r1234ze,twophase,loop_heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+ammonia,twophase,r1233,single,pumped,,,,,,,,,,,,,,,,,,,,96,0,Chip outlet outside property grid
+ammonia,twophase,r1233,single,heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Chip outlet outside property grid
+ammonia,twophase,r1233,single,loop_heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Chip outlet outside property grid
+ammonia,twophase,r1233,twophase,pumped,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+ammonia,twophase,r1233,twophase,heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+ammonia,twophase,r1233,twophase,loop_heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+water,single,water,twophase,pumped,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+water,single,water,twophase,heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+water,single,water,twophase,loop_heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+water,single,hfe,single,pumped,,,,,,,,,,,,,,,,,,,,96,0,Chip outlet outside property grid
+water,single,hfe,single,heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Chip outlet outside property grid
+water,single,hfe,single,loop_heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Chip outlet outside property grid
+water,single,hfe,twophase,pumped,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+water,single,hfe,twophase,heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+water,single,hfe,twophase,loop_heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+water,single,r1234ze,single,pumped,,,,,,,,,,,,,,,,,,,,96,0,Chip outlet outside property grid
+water,single,r1234ze,single,heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Chip outlet outside property grid
+water,single,r1234ze,single,loop_heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Chip outlet outside property grid
+water,single,r1234ze,twophase,pumped,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+water,single,r1234ze,twophase,heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+water,single,r1234ze,twophase,loop_heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+water,single,r1233,single,pumped,,,,,,,,,,,,,,,,,,,,96,0,Chip outlet outside property grid
+water,single,r1233,single,heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Chip outlet outside property grid
+water,single,r1233,single,loop_heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Chip outlet outside property grid
+water,single,r1233,twophase,pumped,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+water,single,r1233,twophase,heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+water,single,r1233,twophase,loop_heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+water,twophase,water,single,pumped,,,,,,,,,,,,,,,,,,,,96,0,Condenser pressure drop exceeds 10% of saturation pressure
+water,twophase,water,single,heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Condenser pressure drop exceeds 10% of saturation pressure
+water,twophase,water,single,loop_heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Condenser pressure drop exceeds 10% of saturation pressure
+water,twophase,same,twophase,pumped,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+water,twophase,water,twophase,pumped,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+water,twophase,same,twophase,heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+water,twophase,water,twophase,heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+water,twophase,same,twophase,loop_heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+water,twophase,water,twophase,loop_heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+water,twophase,pgw,single,pumped,,,,,,,,,,,,,,,,,,,,96,0,Condenser pressure drop exceeds 10% of saturation pressure
+water,twophase,pgw,single,heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Condenser pressure drop exceeds 10% of saturation pressure
+water,twophase,pgw,single,loop_heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Condenser pressure drop exceeds 10% of saturation pressure
+water,twophase,hfe,single,pumped,,,,,,,,,,,,,,,,,,,,96,0,Chip outlet outside property grid
+water,twophase,hfe,single,heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Chip outlet outside property grid
+water,twophase,hfe,single,loop_heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Chip outlet outside property grid
+water,twophase,hfe,twophase,pumped,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+water,twophase,hfe,twophase,heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+water,twophase,hfe,twophase,loop_heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+water,twophase,r1234ze,single,pumped,,,,,,,,,,,,,,,,,,,,96,0,Chip outlet outside property grid
+water,twophase,r1234ze,single,heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Chip outlet outside property grid
+water,twophase,r1234ze,single,loop_heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Chip outlet outside property grid
+water,twophase,r1234ze,twophase,pumped,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+water,twophase,r1234ze,twophase,heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+water,twophase,r1234ze,twophase,loop_heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+water,twophase,r1233,single,pumped,,,,,,,,,,,,,,,,,,,,96,0,Chip outlet outside property grid
+water,twophase,r1233,single,heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Chip outlet outside property grid
+water,twophase,r1233,single,loop_heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Chip outlet outside property grid
+water,twophase,r1233,twophase,pumped,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+water,twophase,r1233,twophase,heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+water,twophase,r1233,twophase,loop_heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+pgw,single,water,twophase,pumped,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+pgw,single,water,twophase,heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+pgw,single,water,twophase,loop_heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+pgw,single,hfe,single,pumped,,,,,,,,,,,,,,,,,,,,96,0,Chip outlet outside property grid
+pgw,single,hfe,single,heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Chip outlet outside property grid
+pgw,single,hfe,single,loop_heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Chip outlet outside property grid
+pgw,single,hfe,twophase,pumped,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+pgw,single,hfe,twophase,heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+pgw,single,hfe,twophase,loop_heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+pgw,single,r1234ze,single,pumped,,,,,,,,,,,,,,,,,,,,96,0,Chip outlet outside property grid
+pgw,single,r1234ze,single,heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Chip outlet outside property grid
+pgw,single,r1234ze,single,loop_heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Chip outlet outside property grid
+pgw,single,r1234ze,twophase,pumped,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+pgw,single,r1234ze,twophase,heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+pgw,single,r1234ze,twophase,loop_heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+pgw,single,r1233,single,pumped,,,,,,,,,,,,,,,,,,,,96,0,Chip outlet outside property grid
+pgw,single,r1233,single,heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Chip outlet outside property grid
+pgw,single,r1233,single,loop_heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Chip outlet outside property grid
+pgw,single,r1233,twophase,pumped,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+pgw,single,r1233,twophase,heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+pgw,single,r1233,twophase,loop_heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+hfe,single,water,twophase,pumped,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+hfe,single,water,twophase,heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+hfe,single,water,twophase,loop_heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+hfe,single,same,single,pumped,,,,,,,,,,,,,,,,,,,,96,0,Chip outlet outside property grid
+hfe,single,hfe,single,pumped,,,,,,,,,,,,,,,,,,,,96,0,Chip outlet outside property grid
+hfe,single,same,single,heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Chip outlet outside property grid
+hfe,single,hfe,single,heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Chip outlet outside property grid
+hfe,single,same,single,loop_heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Chip outlet outside property grid
+hfe,single,hfe,single,loop_heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Chip outlet outside property grid
+hfe,single,hfe,twophase,pumped,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+hfe,single,hfe,twophase,heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+hfe,single,hfe,twophase,loop_heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Chip outlet outside property grid
+hfe,single,r1234ze,single,pumped,,,,,,,,,,,,,,,,,,,,96,0,Chip outlet outside property grid
+hfe,single,r1234ze,single,heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Chip outlet outside property grid
+hfe,single,r1234ze,single,loop_heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Chip outlet outside property grid
+hfe,single,r1234ze,twophase,pumped,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+hfe,single,r1234ze,twophase,heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+hfe,single,r1234ze,twophase,loop_heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+hfe,single,r1233,single,pumped,,,,,,,,,,,,,,,,,,,,96,0,Chip outlet outside property grid
+hfe,single,r1233,single,heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Chip outlet outside property grid
+hfe,single,r1233,single,loop_heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Chip outlet outside property grid
+hfe,single,r1233,twophase,pumped,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+hfe,single,r1233,twophase,heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+hfe,single,r1233,twophase,loop_heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+hfe,twophase,water,single,pumped,,,,,,,,,,,,,,,,,,,,96,0,Condenser pressure drop exceeds 10% of saturation pressure
+hfe,twophase,water,single,heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Condenser pressure drop exceeds 10% of saturation pressure
+hfe,twophase,water,single,loop_heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Condenser pressure drop exceeds 10% of saturation pressure
+hfe,twophase,water,twophase,pumped,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+hfe,twophase,water,twophase,heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+hfe,twophase,water,twophase,loop_heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+hfe,twophase,pgw,single,pumped,,,,,,,,,,,,,,,,,,,,96,0,Condenser pressure drop exceeds 10% of saturation pressure
+hfe,twophase,pgw,single,heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Condenser pressure drop exceeds 10% of saturation pressure
+hfe,twophase,pgw,single,loop_heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Condenser pressure drop exceeds 10% of saturation pressure
+hfe,twophase,hfe,single,pumped,,,,,,,,,,,,,,,,,,,,96,0,Chip outlet outside property grid
+hfe,twophase,hfe,single,heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Chip outlet outside property grid
+hfe,twophase,hfe,single,loop_heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Chip outlet outside property grid
+hfe,twophase,same,twophase,pumped,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+hfe,twophase,hfe,twophase,pumped,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+hfe,twophase,same,twophase,heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+hfe,twophase,hfe,twophase,heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+hfe,twophase,same,twophase,loop_heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+hfe,twophase,hfe,twophase,loop_heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+hfe,twophase,r1234ze,single,pumped,,,,,,,,,,,,,,,,,,,,96,0,Chip outlet outside property grid
+hfe,twophase,r1234ze,single,heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Chip outlet outside property grid
+hfe,twophase,r1234ze,single,loop_heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Chip outlet outside property grid
+hfe,twophase,r1234ze,twophase,pumped,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+hfe,twophase,r1234ze,twophase,heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+hfe,twophase,r1234ze,twophase,loop_heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+hfe,twophase,r1233,single,pumped,,,,,,,,,,,,,,,,,,,,96,0,Chip outlet outside property grid
+hfe,twophase,r1233,single,heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Chip outlet outside property grid
+hfe,twophase,r1233,single,loop_heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Chip outlet outside property grid
+hfe,twophase,r1233,twophase,pumped,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+hfe,twophase,r1233,twophase,heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+hfe,twophase,r1233,twophase,loop_heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+r1234ze,single,water,twophase,pumped,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+r1234ze,single,water,twophase,heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+r1234ze,single,water,twophase,loop_heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+r1234ze,single,hfe,single,pumped,,,,,,,,,,,,,,,,,,,,96,0,Chip outlet outside property grid
+r1234ze,single,hfe,single,heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Chip outlet outside property grid
+r1234ze,single,hfe,single,loop_heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Chip outlet outside property grid
+r1234ze,single,hfe,twophase,pumped,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+r1234ze,single,hfe,twophase,heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+r1234ze,single,hfe,twophase,loop_heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Chip outlet outside property grid
+r1234ze,single,same,single,pumped,,,,,,,,,,,,,,,,,,,,96,0,Chip outlet outside property grid
+r1234ze,single,r1234ze,single,pumped,,,,,,,,,,,,,,,,,,,,96,0,Chip outlet outside property grid
+r1234ze,single,same,single,heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Chip outlet outside property grid
+r1234ze,single,r1234ze,single,heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Chip outlet outside property grid
+r1234ze,single,same,single,loop_heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Chip outlet outside property grid
+r1234ze,single,r1234ze,single,loop_heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Chip outlet outside property grid
+r1234ze,single,r1234ze,twophase,pumped,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+r1234ze,single,r1234ze,twophase,heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+r1234ze,single,r1234ze,twophase,loop_heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+r1234ze,single,r1233,single,pumped,,,,,,,,,,,,,,,,,,,,96,0,Chip outlet outside property grid
+r1234ze,single,r1233,single,heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Chip outlet outside property grid
+r1234ze,single,r1233,single,loop_heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Chip outlet outside property grid
+r1234ze,single,r1233,twophase,pumped,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+r1234ze,single,r1233,twophase,heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+r1234ze,single,r1233,twophase,loop_heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+r1234ze,twophase,water,twophase,pumped,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+r1234ze,twophase,water,twophase,heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+r1234ze,twophase,water,twophase,loop_heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+r1234ze,twophase,hfe,single,pumped,,,,,,,,,,,,,,,,,,,,96,0,Chip outlet outside property grid
+r1234ze,twophase,hfe,single,heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Chip outlet outside property grid
+r1234ze,twophase,hfe,single,loop_heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Chip outlet outside property grid
+r1234ze,twophase,hfe,twophase,pumped,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+r1234ze,twophase,hfe,twophase,heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+r1234ze,twophase,hfe,twophase,loop_heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+r1234ze,twophase,r1234ze,single,pumped,,,,,,,,,,,,,,,,,,,,96,0,Chip outlet outside property grid
+r1234ze,twophase,r1234ze,single,heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Chip outlet outside property grid
+r1234ze,twophase,r1234ze,single,loop_heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Chip outlet outside property grid
+r1234ze,twophase,same,twophase,pumped,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+r1234ze,twophase,r1234ze,twophase,pumped,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+r1234ze,twophase,same,twophase,heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+r1234ze,twophase,r1234ze,twophase,heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+r1234ze,twophase,same,twophase,loop_heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+r1234ze,twophase,r1234ze,twophase,loop_heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+r1234ze,twophase,r1233,single,pumped,,,,,,,,,,,,,,,,,,,,96,0,Chip outlet outside property grid
+r1234ze,twophase,r1233,single,heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Chip outlet outside property grid
+r1234ze,twophase,r1233,single,loop_heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Chip outlet outside property grid
+r1234ze,twophase,r1233,twophase,pumped,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+r1234ze,twophase,r1233,twophase,heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+r1234ze,twophase,r1233,twophase,loop_heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+r1233,single,water,twophase,pumped,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+r1233,single,water,twophase,heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+r1233,single,water,twophase,loop_heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+r1233,single,hfe,single,pumped,,,,,,,,,,,,,,,,,,,,96,0,Chip outlet outside property grid
+r1233,single,hfe,single,heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Chip outlet outside property grid
+r1233,single,hfe,single,loop_heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Chip outlet outside property grid
+r1233,single,hfe,twophase,pumped,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+r1233,single,hfe,twophase,heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+r1233,single,hfe,twophase,loop_heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Chip outlet outside property grid
+r1233,single,r1234ze,single,pumped,,,,,,,,,,,,,,,,,,,,96,0,Chip outlet outside property grid
+r1233,single,r1234ze,single,heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Chip outlet outside property grid
+r1233,single,r1234ze,single,loop_heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Chip outlet outside property grid
+r1233,single,r1234ze,twophase,pumped,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+r1233,single,r1234ze,twophase,heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+r1233,single,r1234ze,twophase,loop_heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+r1233,single,same,single,pumped,,,,,,,,,,,,,,,,,,,,96,0,Chip outlet outside property grid
+r1233,single,r1233,single,pumped,,,,,,,,,,,,,,,,,,,,96,0,Chip outlet outside property grid
+r1233,single,same,single,heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Chip outlet outside property grid
+r1233,single,r1233,single,heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Chip outlet outside property grid
+r1233,single,same,single,loop_heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Chip outlet outside property grid
+r1233,single,r1233,single,loop_heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Chip outlet outside property grid
+r1233,single,r1233,twophase,pumped,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+r1233,single,r1233,twophase,heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+r1233,single,r1233,twophase,loop_heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+r1233,twophase,water,single,loop_heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Condenser pressure drop exceeds 10% of saturation pressure
+r1233,twophase,water,twophase,pumped,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+r1233,twophase,water,twophase,heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+r1233,twophase,water,twophase,loop_heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+r1233,twophase,pgw,single,heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Condenser pressure drop exceeds 10% of saturation pressure
+r1233,twophase,pgw,single,loop_heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Condenser pressure drop exceeds 10% of saturation pressure
+r1233,twophase,hfe,single,pumped,,,,,,,,,,,,,,,,,,,,96,0,Chip outlet outside property grid
+r1233,twophase,hfe,single,heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Chip outlet outside property grid
+r1233,twophase,hfe,single,loop_heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Chip outlet outside property grid
+r1233,twophase,hfe,twophase,pumped,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+r1233,twophase,hfe,twophase,heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+r1233,twophase,hfe,twophase,loop_heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+r1233,twophase,r1234ze,single,pumped,,,,,,,,,,,,,,,,,,,,96,0,Chip outlet outside property grid
+r1233,twophase,r1234ze,single,heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Chip outlet outside property grid
+r1233,twophase,r1234ze,single,loop_heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Chip outlet outside property grid
+r1233,twophase,r1234ze,twophase,pumped,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+r1233,twophase,r1234ze,twophase,heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+r1233,twophase,r1234ze,twophase,loop_heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+r1233,twophase,r1233,single,pumped,,,,,,,,,,,,,,,,,,,,96,0,Chip outlet outside property grid
+r1233,twophase,r1233,single,heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Chip outlet outside property grid
+r1233,twophase,r1233,single,loop_heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Chip outlet outside property grid
+r1233,twophase,same,twophase,pumped,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+r1233,twophase,r1233,twophase,pumped,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+r1233,twophase,same,twophase,heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+r1233,twophase,r1233,twophase,heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+r1233,twophase,same,twophase,loop_heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure
+r1233,twophase,r1233,twophase,loop_heat_pipe,,,,,,,,,,,,,,,,,,,,96,0,Boiling pressure loss exceeds 25% of saturation pressure

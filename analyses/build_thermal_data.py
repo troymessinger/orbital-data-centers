@@ -39,6 +39,4 @@ def build():
 
 if __name__ == '__main__':
     data = build()
-    for key, table in data.items():
-        print('PROPS_'+key+'='+json.dumps(table,separators=(',',':')))
     Path('odc/thermal_data.json').write_text(json.dumps(data,indent=1)+'\n')
